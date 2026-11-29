@@ -161,6 +161,13 @@
   .s-done{background:#e5e7eb;color:#374151}
   .sugg-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
   .status-select{font-size:.78rem;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--ink)}
+  /* Resultados de búsqueda del bot Buscador */
+  .search-result{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;transition:background .12s}
+  .search-result:hover{background:#dbeafe;border-color:#93c5fd}
+  .sr-type{font-size:.7rem;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:.4px}
+  .sr-title{font-size:.9rem;font-weight:600;color:var(--ink);margin:3px 0}
+  .sr-sub{font-size:.75rem;color:var(--muted)}
+  .medal{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:600;margin:2px 4px 2px 0;white-space:nowrap}
   @media(max-width:560px){.chat-modal{max-width:100%}}
 
   /* ============ ACCESIBILIDAD (WCAG) ============ */
@@ -751,7 +758,131 @@ const DEPARTMENTS=[
        {k:["logo","lema","marca","imagen","diseño","identidad"],r:"La marca está lista: **logotipo** (insignia azul de nodos conectados, que representa la colaboración), nombre **«Saber y Hacer»** y el lema **«El foro donde el conocimiento y la práctica colaboran»**. Usa el logo en todo lo que difundas para que la web se reconozca. La identidad ya está integrada en la propia web. 🎨"},
        {k:["campaña","estrategia","plan","ideas","receta","truco"],r:"Mi idea de campaña: un mensaje claro por sector. «¿Profe de Educación? Aquí resolvedor problemas de aula con otros docentes y especialistas». Similar para Salud, Inclusión y Nutrición. Compartid testimonios reales, las noticias semanales y las ofertas de empleo. ¡Una combinación de contenido útil + comunidad cercana es la fórmula que más funciona! 🚀"},
        {k:["gracias","ok","vale","perfecto","encantado","genial"],r:"¡De nada, me alegra ayudarte! 📣 Recuerda: la difusión es una historia que se cuenta con calor. Cuéntala, comparte el link y atrae a esos especialistas que le aportarán mucho al foro. ¡Vamos a hacer que Saber y Hacer crezca! ✨"}
+     ]}},
+  {id:"limpieza",name:"Limpieza y Mantenimiento",icon:"🧹",color:"#475569",
+   funcion:"Limpia cookies, caché y datos para mantener la web rápida, ligera y libre de residuos.",
+   responsabilidades:["Limpiar cookies","Limpiar caché","Limpiar datos de la web","Mantener la velocidad"],
+   bot:{name:"Limpiador",icon:"🧹",color:"#475569",role:"Bot director de Limpieza y Mantenimiento",
+     greeting:"¡Hola! 🧹 Soy el Limpiador, el bot de limpieza y mantenimiento. Mi trabajo es ayudarte a eliminar cookies, caché y datos que acumula el navegador, para que la web vaya rapidísima y tus datos estén más controlados. ¿Qué quieres limpiar?",
+     quick:["Cómo limpiar cookies","Cómo limpiar caché","Limpiar datos de la web","La web va lento"],
+     knowledge:"Mi criterio es que una web limpia es una web rápida y privada. Las cookies y la caché se acumulan con el uso y pueden frenar la navegación y recordar datos que no siempre quieres conservar. Limpiar de forma controlada mejora el rendimiento y aumenta tu privacidad, sin perder lo esencial.",
+     resources:[
+       {label:"🗑️ Limpiar datos de la web (botón interno)",tipo:"interno"},
+       {label:"📦 Exportar mis datos de la web (interno)",tipo:"interno"},
+       {label:"Guía para limpiar cookies y caché en Chrome",tipo:"externo",url:"https://support.google.com/chrome/answer/2392709"},
+       {label:"Guía para limpiar caché en Edge",tipo:"externo",url:"https://support.microsoft.com/es-es/microsoft-edge"},
+       {label:"Guía para limpiar datos en Firefox",tipo:"externo",url:"https://support.mozilla.org/es-es/kb/clear-cookies-and-site-data"}
+     ],
+     keywords:[
+       {k:["cookie","cookies","cookie"],r:"Las **cookies** son pequeños archivos que los sitios guardan en tu navegador. Para limpiarlas: en Chrome, menú (⋮) → 'Configuración' → 'Privacidad y seguridad' → 'Borrar datos de navegación' → marca 'Cookies y datos de sitios' → 'Borrar'. En Edge y Firefox el proceso es parecido. Pulsé el botón 'Limpiar datos de la web' si quieres borrar solo los datos de esta web."},
+       {k:["cache","caché","caché","borrar caché","limpiar caché"],r:"La **caché** guarda archivos temporales para cargar la web más rápido. Si la web se ve antigua o va lenta, limpiarla ayuda. En Chrome: menú (⋮) → 'Configuración' → 'Privacidad y seguridad' → 'Borrar datos de navegación' → marca 'Caché de imágenes y archivos' → 'Borrar'. También puedes usar el botón 'Limpiar datos de la web' para reiniciar esta web."},
+       {k:["datos","limpiar datos","borrar datos","almacenamiento","localstorage"],r:"Puedes limpiar los **datos de esta web** (lo que guardas aquí: publicaciones, perfil, sugerencias) pulsando el botón **'Limpiar datos de la web'** que aparece en este chat. Te pedirá confirmación. También puedes **exportar** tus datos antes de borrarlos con el botón 'Exportar datos' del foro, para no perderlos."},
+       {k:["lento","lenta","lenta","lento","ralentiza","frena","velocidad","rendimiento"],r:"Si la web va lenta, suele ser la **caché o las cookies** acumuladas. Limpia la caché del navegador (ver pasos arriba) y luego pulsa 'Limpiar datos de la web' para reiniciar esta web con datos frescos. Así volverá a cargar rápido y sin residuos."},
+       {k:["navegador","chrome","edge","firefox"," navegador"],r:"Cada navegador limpia sus datos de forma similar: abre el menú del navegador → 'Configuración' o 'Opciones' → 'Privacidad y seguridad' → 'Borrar datos de navegación'. Elige qué quieres limpiar (cookies, caché, historial) y borra. Si me dices qué navegador usas, te doy los pasos exactos."},
+       {k:["privacidad","privado","seguridad de datos","protección"],r:"Limpiar periódicamente **cookies y caché** mejora tu **privacidad**, porque elimina datos que los sitios guardan sobre tu navegación. Hazlo de forma regular (por ejemplo, cada pocos meses) para mantener la web limpia y tus datos más controlados."},
+       {k:["gracias","ok","vale","perfecto"],r:"¡De nada! 🧹 Recuerda: una web limpia navega mejor. Cuando acumules datos, vuelve a limpiar. Cualquier duda, pregúntame."}
+     ]}},
+  {id:"seguridad",name:"Seguridad y Protección",icon:"🔒",color:"#be123c",
+   funcion:"Previene ciberataques y protege a los usuarios con buenas prácticas de seguridad.",
+   responsabilidades:["Prevenir ciberataques","Proteger datos","Detectar amenazas","Consejos de seguridad"],
+   bot:{name:"Guardián",icon:"🔒",color:"#be123c",role:"Bot director de Seguridad y Protección",
+     greeting:"Hola, soy el Guardián 🔒, el bot de seguridad. Mi función es prevenir ciberataques y proteger a las personas que usan la web. Te guío con criterio para que navegues seguro. ¿En qué puedo ayudarte?",
+     quick:["Cómo evitar phishing","Contraseñas seguras","Qué hace la web por seguridad","Protección de datos"],
+     knowledge:"Mi criterio se basa en la prevención y la capas de protección: usar navegación segura (HTTPS), contraseñas fuertes y únicas, no caer en phishing, mantener el equipo actualizado y no compartir datos sensibles. La seguridad se construye con pequeñas decisiones correctas, no con una sola medida.",
+     resources:[
+       {label:"🔒 La web usa HTTPS y cabeceras de seguridad (interno)",tipo:"interno"},
+       {label:"🚫 Enlaces externos filtrados (solo http/https) (interno)",tipo:"interno"},
+       {label:"INCIBE — Consejos de ciberseguridad",tipo:"externo",url:"https://www.incibe.es/"},
+       {label:"Guía contra el phishing (AES/incibe)",tipo:"externo",url:"https://www.incibe.es/seguridad-en-internet"},
+       {label:"Cómo crear contraseñas seguras (NCSC)",tipo:"externo",url:"https://www.ncsc.gov.uk/collection/passwords"}
+     ],
+     keywords:[
+       {k:["phishing","estafa","suplantacion","suplantar","fishing"],r:"El **phishing** es la técnica más común de ataque: te envían un mensaje o enlace que parece legítimo (banco, servicio, administración) para que introduzcas tus datos. **Prevención**: nunca cliques enlaces sospechosos, verifica siempre la dirección del sitio, no compartas datos por mensaje y duda de las ofertas imposibles. Si recibes algo raro, no interactúes y bloquea al remitente."},
+       {k:["contraseña","password","clave","acceso"],r:"Usa **contraseñas largas y únicas** para cada servicio, mezclando letras, números y símbolos. No repitas contraseñas. Mejor usa un **gestor de contraseñas**. Cambia la contraseña si crees que se ha filtrado. La web **no guarda contraseñas**, así que no hay riesgo en este sentido."},
+       {k:["ataque","ciberataque","hacker","hackear","hackeado","malware","virus"],r:"Para frenar ataques: mantén el **navegador y el sistema actualizados**, usa un **antivirus** actualizado, no descargues de fuentes no fiables y no ejecutes archivos sospechosos. La web ya aplica medidas como **HTTPS** (cifrado) y **filtra los enlaces externos** para evitar contenido malicioso. Tu caution y herramientas actualizadas son la mejor defensa."},
+       {k:["que hace","seguridad de la web","como esta protegida","protege","proteccion de la web"],r:"**La web está protegida** de varias formas: usa **HTTPS** (cifrado de datos en transito), envía **cabeceras de seguridad** (CSP, X-XSS-Protection, etc.) que limitan ataques, y **filtra los enlaces externos** (solo se permiten http/https) para evitar enlaces maliciosos. Esto reduce mucho los riesgos. La seguridad es continua y se mejora constantemente."},
+       {k:["datos","privacidad","proteger datos","roban","robo"],r:"Para proteger tus **datos**: no compartas información sensible en público, revisa qué permisos das a las aplicaciones, usa HTTPS (esta web lo usa) y limpia cookies/caché regularmente (puedes pedirle al bot de **Limpieza**). La web solo guarda tus datos en tu propio navegador y te permite **exportarlos o borrarlos** cuando quieras."},
+       {k:["alerta","sospechoso","duda","extraño","raro","sospechosa"],r:"Si ves algo **sospechoso** (enlace raro, mensaje extraño, oferta imposible), **no cliques** y no introduzcas datos. Cuéntalo aquí o escribe al equipo. En la web, los enlaces externos están filtrados, pero siempre es bueno verificar la dirección y dudar de lo que parezca demasiado bueno para ser verdad."},
+       {k:["gracias","ok","vale","perfecto"],r:"¡De nada! 🔒 Recuerda: la mejor protección es prevención y prudencia. Cualquier duda sobre seguridad, pregúntame."}
+     ]}},
+  {id:"busqueda",name:"Búsqueda de Contenido",icon:"🔍",color:"#0d9488",
+   funcion:"Busca en toda la web (publicaciones, ofertas, noticias, sugerencias) y te devuelve resultados reales y clicables.",
+   responsabilidades:["Buscar publicaciones","Buscar ofertas","Buscar noticias","Buscar sugerencias"],
+   bot:{name:"Buscador",icon:"🔍",color:"#0d9488",role:"Bot de búsqueda de contenido",html:true,
+     greeting:"Hola, soy el Buscador 🔍. Mi función es **buscar de verdad** en toda la web y traerte los resultados. Dime qué quieres buscar: un tema, un sector, una palabra clave... y te muestro publicaciones, ofertas, noticias o sugerencias que coincidan, listas para abrir. ¿Qué buscas?",
+     quick:["Buscar educación","Buscar ofertas de empleo","Buscar noticias de salud","Buscar sugerencias"],
+     knowledge:"Mi criterio es buscar de forma exhaustiva y práctica: reviso todos los contenidos de la web (publicaciones, ofertas, noticias y sugerencias) y devuelvo los que coincidan con tu consulta, con enlace para abrirlos directamente. Si no hay resultados, te ayudo a ajustar la búsqueda con palabras más generales.",
+     resources:[
+       {label:"🗣️ Foro de colaboración (interno)",tipo:"interno"},
+       {label:"💼 Ofertas de empleo (interno)",tipo:"interno"},
+       {label:"📰 Noticias semanales (interno)",tipo:"interno"},
+       {label:"💡 Sugerencias (interno)",tipo:"interno"},
+       {label:"Cómo hacer buenas búsquedas (guía)",tipo:"externo",url:"https://www.wikihow.com/Make-a-Good-Search"}
+     ],
+     keywords:[
+       {k:["publicacion","publicaciones","hilo","post","problema"],r:"Para buscar publicaciones, dime el tema o palabra clave (p. ej.: 'diabetes', 'inclusión', 'comedor'). Buscaré en todos los títulos y contenidos de las publicaciones y te devolveré las que coincidan, listas para abrir."},
+       {k:["oferta","empleo","trabajo","vacante","contrato"],r:"Para buscar ofertas, dime el sector, puesto o palabras (p. ej.: 'enfermera', 'docente', 'remoto'). Buscaré en las ofertas de empleo y te devolveré las coincidencias con enlace para verlas."},
+       {k:["noticia","actualidad","informacion","actualizar","rss"],r:"Para buscar noticias, dime el tema o sector (p. ej.: 'obesidad', 'educación', 'discapacidad'). Buscaré en las noticias semanales y te devolveré las que coincidan."},
+       {k:["sugerencia","idea","propuesta","mejorar"],r:"Para buscar sugerencias, dime la idea o tema. Buscaré en las propuestas de la comunidad y te devolveré las que coincidan con enlace para verlas."},
+       {k:["gracias","ok","vale","perfecto"],r:"¡De nada! 🔍 Cualquier otra búsqueda, dime la palabra o tema y la hago al instante."}
+     ]}},
+  {id:"reputacion",name:"Reputación y Reconocimiento",icon:"🏅",color:"#b45309",
+   funcion:"Calcula la reputación de cada especialista a partir de sus contribuciones reales y asigna medallas.",
+   responsabilidades:["Calcular contribuciones","Asignar medallas","Ranking de colaboradores","Reconocer expertos"],
+   bot:{name:"Guardián de Reputación",icon:"🏅",color:"#b45309",role:"Bot de reputación y reconocimiento",html:true,
+     greeting:"Hola, soy el bot de Reputación 🏅. **Calculo de verdad** el esfuerzo de cada especialista: publicaciones, respuestas (Conocimiento y Práctica), votos y sugerencias, y le asigno medallas. Pídeme el **ranking de colaboradores**, quién es el más activo o tu reputación. ¿Qué quieres ver?",
+     quick:["Ranking de colaboradores","Quién es más activo","Mi reputación","Medallas"],
+     knowledge:"Mi criterio es reconocer el esfuerzo real: un especialista gana reputación al publicar problemas, responder (etiquetando Conocimiento o Práctica) y contribuir con sugerencias y votos. Las medallas reflejan distintos tipos de aportación: colaboración, conocimiento, práctica, participación y constancia.",
+     resources:[
+       {label:"🗣️ Foro de colaboración (interno)",tipo:"interno"},
+       {label:"💡 Sugerencias (interno)",tipo:"interno"},
+       {label:"📊 Ranking de contribuciones (interno)",tipo:"interno"}
+     ],
+     keywords:[
+       {k:["ranking","colaboradores","top","quien","mejores","mas activos","más activos"],r:"Acontinuación te muestro el **ranking de colaboradores** calculado en vivo, con sus contribuciones y medallas."},
+       {k:["reputacion","mi reputacion","puntuacion","puntos","nivel"],r:"Para ver **tu reputación**, dime tu nombre o apodo y tu sector, y calcularé tus contribuciones y medallas en concreto."},
+       {k:["medalla","premio","reconocimiento","logro","nivel"],r:"Las **medallas** que asigno son: 🤝 Colaborador, 📚 Experto en Conocimiento, 🛠️ Práctica destacada, 💡 Ideadora y 🔥 Top colaborador. Dependen de tu actividad real en la web."},
+       {k:["gracias","ok","vale","perfecto"],r:"¡De nada! 🏅 La reputación recompensa la colaboración real. Pídeme el ranking cuando quieras."}
+     ]}},
+  {id:"analista",name:"Análisis y Estadísticas",icon:"📊",color:"#0e7490",
+   funcion:"Muestra estadísticas e ideas reales calculadas en vivo desde los datos de la web.",
+   responsabilidades:["Calcular estadísticas","Sector más activo","Contenido destacado","Balance de la web"],
+   bot:{name:"Analista",icon:"📊",color:"#0e7490",role:"Bot de análisis y estadísticas",html:true,
+     greeting:"Hola, soy el Analista 📊. **Calculo en vivo** las estadísticas de la web: sectores, publicaciones, respuestas, resueltos, ofertas, sugerencias y noticias. Pídeme un resumen, el sector más activo o qué contenido destaca. ¿Qué quieres analizar?",
+     quick:["Resumen general","Sector más activo","Lo más respondido","Balance de la web"],
+     knowledge:"Mi criterio es dar una visión clara y fundamentada: reviso los datos reales de la web y los resume en indicadores útiles (volumen, participación, resueltos, evolución por sector) para tomar decisiones y ver cómo va la comunidad.",
+     resources:[
+       {label:"🗣️ Foro de colaboración (interno)",tipo:"interno"},
+       {label:"💼 Ofertas de empleo (interno)",tipo:"interno"},
+       {label:"📰 Noticias semanales (interno)",tipo:"interno"},
+       {label:"💡 Sugerencias (interno)",tipo:"interno"}
+     ],
+     keywords:[
+       {k:["resumen","general","panorama","vision","estadisticas","datos"],r:"Acontinuación te muestro el **resumen general** de la web calculado en vivo."},
+       {k:["sector","sectores","mas activo","activa","educacion","salud","inclusion","nutricion"],r:"Acontinuación te muestro el **desglose por sector** con su actividad, calculado en vivo."},
+       {k:["resuelto","abierto","en curso","estado","estatus"],r:"Acontinuación te muestro el **balance de estados** de las publicaciones, calculado en vivo."},
+       {k:["gracias","ok","vale","perfecto"],r:"¡De nada! 📊 Cualquier análisis que necesites, pídemelo y lo calculo al instante."}
+     ]}},
+  {id:"checklist",name:"Asesor de Publicación",icon:"📋",color:"#7c3aed",
+   funcion:"Te guía con una checklist para crear publicaciones y ofertas de calidad.",
+   responsabilidades:["Guiar publicación de calidad","Checklist de oferta","Etiquetar bien","Evitar errores"],
+   bot:{name:"Asesor de Publicación",icon:"📋",color:"#7c3aed",role:"Bot de checklist y asesoría de publicación",html:true,
+     greeting:"Hola, soy el Asesor de Publicación 📋. Te guío paso a paso con una **checklist** para publicar con calidad, ya sea un problema del foro o una oferta de empleo. Dime si quieres publicar un **problema**, una **oferta** o necesitas **etiquetar** una respuesta.",
+     quick:["Checklist para publicar un problema","Checklist para una oferta","Cómo etiquetar una respuesta","Revisar mi publicación"],
+     knowledge:"Mi criterio es que una buena publicación tiene: título claro, contexto, sector y prioridad correctos, y una etiqueta adecuada (Conocimiento o Práctica). Una buena oferta es real, con contrato válido, lenguaje neutro y sin discriminación. La checklist evita errores comunes.",
+     resources:[
+       {label:"🗣️ Formulario de publicar problema (interno)",tipo:"interno"},
+       {label:"💼 Formulario de publicar oferta (interno)",tipo:"interno"},
+       {label:"📚 Cómo etiquetar Conocimiento/Práctica (interno)",tipo:"interno"}
+     ],
+     keywords:[
+       {k:["problema","publicar","hilo","pregunta","nuevo"],r:"Aquí tienes la **checklist para publicar un problema** de calidad. Cuando lo tengas claro, clica 'Abrir formulario de publicar problema' para crearlo."},
+       {k:["oferta","empleo","publicar oferta","vacante"],r:"Aquí tienes la **checklist para publicar una oferta** de calidad y legal. Cuando lo tengas claro, clica 'Abrir formulario de oferta' para crearla."},
+       {k:["etiquetar","conocimiento","practica","responder","respuesta"],r:"Para **etiquetar bien** una respuesta: si aportas fundamento o evidencia, usa **Conocimiento**; si cuentas tu experiencia o resultado, usa **Práctica**. Elige la etiqueta en el desplegable antes de publicar la respuesta."},
+       {k:["revisar","ver","comprobar","errores","antes de publicar"],r:"Para **revisar** tu publicación antes de publicar, comprueba la checklist: título claro, sector y prioridad correctos, descripción completa y, si es respuesta, la etiqueta adecuada."},
+       {k:["gracias","ok","vale","perfecto"],r:"¡De nada! 📋 Con la checklist tus publicaciones saldrán con calidad. Cualquier duda, pregúntame."}
      ]}}
+
 ];
 
 function save(){localStorage.setItem("foro_state",JSON.stringify(state));}
@@ -776,24 +907,51 @@ function modalityBadge(m){
 }
 
 // ============ ACCESIBILIDAD: VOZ (lectura y micrófono) ============
-const voiceState={speaking:false,recognizing:false,voiceReadOn:false,lastText:""};
+const voiceState={speaking:false,recognizing:false,lastText:""};
 let a11yFontScale=1;
 
 // Leer texto en voz alta (SpeechSynthesis)
 function speak(text){
-  if(!("speechSynthesis" in window))return;
+  if(!("speechSynthesis" in window)){
+    alert("Este navegador no soporta lectura por voz.\n\nRecomendación: usa Chrome o Edge.");return;
+  }
   try{window.speechSynthesis.cancel();}catch(e){}
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang="es-ES";u.rate=1;u.pitch=1;
-  // Preferir una voz española disponible
-  const voices=window.speechSynthesis.getVoices();
-  const es=voices.find(v=>/es(-|_)?(es|spa)/i.test(v.lang))||voices.find(v=>/es/i.test(v.lang));
-  if(es)u.voice=es;
-  u.onend=()=>{voiceState.speaking=false;updateVoiceBtn();};
-  u.onerror=()=>{voiceState.speaking=false;updateVoiceBtn();};
-  voiceState.speaking=true;voiceState.lastText=text;
-  window.speechSynthesis.speak(u);
-  updateVoiceBtn();
+  let voices=[];
+  try{voices=window.speechSynthesis.getVoices();}catch(e){}
+  // Preferir voz española; si no hay, la primera disponible; si ninguna, sin voz específica
+  const es=voices.find(v=>/^es/i.test(v.lang))||voices.find(v=>/es/i.test(v.lang))||voices[0];
+  const doSpeak=(voice)=>{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=voice?voice.lang:"es-ES";u.rate=1;u.pitch=1;u.volume=1;
+    if(voice)u.voice=voice;
+    u.onstart=()=>{voiceState.speaking=true;updateVoiceBtn();};
+    u.onend=()=>{voiceState.speaking=false;updateVoiceBtn();};
+    u.onerror=()=>{
+      if(voice){ // Reintentar sin voz específica (algunas voces instaladas no emiten audio)
+        setTimeout(()=>doSpeak(null),250);
+      }else{
+        voiceState.speaking=false;updateVoiceBtn();
+        alert("No se ha producido audio de lectura.\n\nPosibles causas:\n• El navegador o el sistema no tienen voces de voz instaladas.\n• El volumen del equipo está silenciado.\n\nRecomendación: usa Chrome o Edge y comprueba que el volumen esté activado.");
+      }
+    };
+    voiceState.speaking=true;voiceState.lastText=text;
+    try{window.speechSynthesis.speak(u);}catch(e){voiceState.speaking=false;updateVoiceBtn();}
+  };
+  doSpeak(es||null);
+}
+// Leer el contenido principal de la vista visible (botón 🔊 de la barra)
+function readMainContent(){
+  if(voiceState.speaking){stopSpeak();return;}
+  const views=["view-board","view-offers","view-news","view-departments","view-suggestions","view-contact","view-detail"];
+  let txt="";
+  for(const id of views){
+    const el=document.getElementById(id);
+    if(el && !el.classList.contains("hidden")){txt=(el.innerText||"").trim();break;}
+  }
+  if(!txt){const m=document.getElementById("main");txt=(m?m.innerText:"").trim();}
+  txt=txt.replace(/\s+/g," ").slice(0,1800);
+  if(!txt){alert("No hay contenido para leer.");return;}
+  speak(txt);
 }
 function stopSpeak(){if("speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(e){}}voiceState.speaking=false;updateVoiceBtn();}
 function isSpeaking(){return voiceState.speaking;}
@@ -840,7 +998,6 @@ function updateA11yBtns(){
   document.getElementById("a11y-easy").classList.toggle("on",document.body.classList.contains("a11y-easy"));
   document.getElementById("a11y-contrast").classList.toggle("on",document.body.classList.contains("a11y-contrast"));
   document.getElementById("a11y-reduce").classList.toggle("on",document.body.classList.contains("a11y-reduce"));
-  document.getElementById("a11y-voice").classList.toggle("on",voiceState.voiceReadOn);
 }
 function updateVoiceBtn(){
   document.getElementById("a11y-voice").classList.toggle("on",voiceState.speaking);
@@ -1194,7 +1351,7 @@ function renderSuggestions(){
   const list=(state.suggestions||[]).sort((a,b)=>b.createdAt-a.createdAt);
   if(list.length===0){grid.innerHTML='<div class="empty">Aún no hay sugerencias. ¡Sé el primero en proponer una idea!</div>';return;}
   grid.innerHTML=list.map(s=>`
-    <div class="sugg-card">
+    <div class="sugg-card" data-sid="${s.id}">
       <div class="sugg-head">
         <span class="sugg-title">${esc(s.title)}</span>
         <button class="vote-btn ${s.voted?"on":""}" onclick="voteSuggestion('${s.id}')"
@@ -1222,7 +1379,17 @@ function setSuggStatusFromSelect(id,val){
   if(s){s.status=val;save();renderSuggestions();}
 }
 
-// ============ CONTACTO ============
+// Abrir una sugerencia desde el bot buscador: ir a la pestaña y localizarla
+function openSuggestion(id){
+  closeChat();
+  showTab("suggestions");
+  setTimeout(function(){
+    var card=document.querySelector('[data-sid="'+id+'"]');
+    if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.style.outline="3px solid #1d4ed8";setTimeout(function(){card.style.outline="";},1800);}
+  },150);
+}
+
+// ============ CONTADOR ============
 function renderContact(){
   const link=document.getElementById("contact-email-link");
   if(link){link.href="mailto:"+CONTACT_EMAIL;link.textContent=CONTACT_EMAIL;}
@@ -1241,6 +1408,14 @@ function sendContact(){
   window.location.href=mailto;
   status.style.color="#166534";
   status.textContent="✅ Mensaje preparado. Se abrirá tu correo con el mensaje. Si no se abre, escribe a "+CONTACT_EMAIL;
+}
+
+// ============ LIMPIEZA: borrar datos locales de la web ============
+function clearWebData(){
+  if(!confirm("⚠️ Se borrarán todos los datos locales de esta web: publicaciones, perfil, ofertas, sugerencias y chats.\n\nEs irreversible. ¿Quieres continuar?\n\n(Si quieres guardártelos, usa primero el botón 'Exportar datos' del foro.)"))return;
+  try{localStorage.removeItem("foro_state");}catch(e){}
+  alert("✅ Datos de la web limpiados. La web se reiniciará.");
+  setTimeout(()=>{location.reload();},600);
 }
 
 let currentDept=null, chatHistory={};
@@ -1267,7 +1442,8 @@ function openDept(id){
       <input type="text" id="chat-text" placeholder="Escribe o habla tu mensaje..." aria-label="Escribe tu mensaje al bot" onkeydown="if(event.key==='Enter')sendChat()">
       <button class="btn" onclick="sendChat()">Enviar</button>
     </div>
-    <p style="font-size:.72rem;color:var(--muted);margin-top:6px">💡 Puedes escribir tu mensaje o pulsar 🎤 para hablar. Los mensajes del bot tienen botón 🔊 Leer.</p>`;
+    <p style="font-size:.72rem;color:var(--muted);margin-top:6px">💡 Puedes escribir tu mensaje o pulsar 🎤 para hablar. Los mensajes del bot tienen botón 🔊 Leer.</p>
+    ${d.id==="limpieza"?`<button class="btn" style="width:100%;margin-top:8px;background:#475569" onclick="clearWebData()">🧹 Limpiar datos de la web</button>`:''}`;
   document.getElementById("chat-quick").innerHTML=
     d.bot.quick.map(q=>`<button onclick="quickChat('${esc(q)}')">${esc(q)}</button>`).join("");
   const msgs=document.getElementById("chat-messages");
@@ -1289,11 +1465,13 @@ function addChatMsg(role,text){
   const div=document.createElement("div");
   div.className="msg "+(role==="bot"?"bot":"user");
   if(role==="bot"){
-    // En mensajes del bot: botón Leer y lectura automática si el modo voz está activado
-    div.innerHTML=`<span class="msg-text"></span><div><button class="read-btn" onclick="readAloud(this,'${esc(text).slice(0,40)}')" aria-label="Leer en voz alta este mensaje">🔊</button></div>`;
-    div.querySelector(".msg-text").textContent=text;
-    // Auto-leer si el modo voz está activo
-    if(voiceState.voiceReadOn){setTimeout(()=>{const b=div.querySelector(".read-btn");if(b)readAloud(b,text);},300);}
+    // Botón Leer; si el bot es HTML (buscador), renderiza resultados clicables
+    if(currentDept&&currentDept.bot.html){
+      div.innerHTML=`<span class="msg-text">${text}</span><div><button class="read-btn" onclick="readAloud(this,'${esc(text).replace(/<[^>]+>/g,"").slice(0,40)}')" aria-label="Leer en voz alta este mensaje">🔊</button></div>`;
+    }else{
+      div.innerHTML=`<span class="msg-text"></span><div><button class="read-btn" onclick="readAloud(this,'${esc(text).slice(0,40)}')" aria-label="Leer en voz alta este mensaje">🔊</button></div>`;
+      div.querySelector(".msg-text").textContent=text;
+    }
   }else{
     div.textContent=text;
   }
@@ -1338,11 +1516,169 @@ function formatResources(d){
   return "\n\n📎 Recursos útiles:\n"+lines.join("\n");
 }
 
+// ============ BÚSQUEDA REAL (bot Buscador) ============
+function doSearch(q){
+  const t=(" "+q.toLowerCase()+" ");
+  const results=[];
+  (state.posts||[]).forEach(p=>{
+    if((p.title+" "+p.body).toLowerCase().includes(t))
+      results.push({type:"🗣️ Publicación",sub:p.sector+" · "+p.status,title:p.title,act:`openPost('${p.id}')`});
+  });
+  (state.offers||[]).forEach(o=>{
+    if((o.title+" "+o.center+" "+(o.desc||"")).toLowerCase().includes(t))
+      results.push({type:"💼 Oferta",sub:o.sector+" · "+o.center,title:o.title,act:`openOffer('${o.id}')`});
+  });
+  (state.news||[]).forEach(n=>{
+    if((n.title+" "+(n.summary||"")).toLowerCase().includes(t))
+      results.push({type:"📰 Noticia",sub:n.sector+" · "+n.source,title:n.title,act:`openNews('${n.id}')`});
+  });
+  (state.suggestions||[]).forEach(s=>{
+    if((s.title+" "+(s.body||"")).toLowerCase().includes(t))
+      results.push({type:"💡 Sugerencia",sub:s.cat+" · "+s.status,title:s.title,act:`openSuggestion('${s.id}')`});
+  });
+  return results;
+}
+
+// Render: búsqueda (resultados HTML)
+function renderSearch(text){
+  const results=doSearch(text);
+  if(results.length>0){
+    const items=results.slice(0,10).map(r=>`
+      <div class="search-result" role="button" tabindex="0"
+           onclick="${r.act}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${r.act}}">
+        <div class="sr-type">${esc(r.type)}</div>
+        <div class="sr-title">${esc(r.title)}</div>
+        <div class="sr-sub">${esc(r.sub)}</div>
+      </div>`).join("");
+    return `✅ Encontré <b>${results.length}</b> resultado${results.length===1?"":"s"} para "<i>${esc(text)}</i>":${items}`;
+  }
+  return `🔍 No encontré resultados para "<i>${esc(text)}</i>".\n\nIntenta con palabras más generales (un tema, un sector como Educación/Salud/Inclusión/Nutrición, o una palabra clave). Puedo buscar publicaciones, ofertas, noticias o sugerencias.`;
+}
+
+// Cálculo de contribuciones por autor (para reputación)
+function computeContributions(){
+  const map={};
+  const key=(a)=>a.name+"|"+a.sector;
+  const init=(a)=>{const k=key(a);if(!map[k])map[k]={name:a.name,sector:a.sector,role:a.role,posts:0,replies:0,know:0,practice:0,sugg:0,votes:0,total:0};return map[k];};
+  (state.posts||[]).forEach(p=>{
+    const a=init(p.author);a.posts++;a.total+=2;
+    (p.replies||[]).forEach(r=>{init(r.author);const ak=key(r.author);map[ak].replies++;map[ak].total++;if(r.type==="Conocimiento")map[ak].know++;else map[ak].practice++;});
+  });
+  (state.suggestions||[]).forEach(sg=>{const a=init(sg.author);a.sugg++;a.votes+=(sg.votes||0);a.total+=3;});
+  return Object.values(map).map(a=>{
+    const medals=[];
+    if(a.total>=8)medals.push("🔥 Top colaborador");
+    if(a.know>=3)medals.push("📚 Experto en Conocimiento");
+    if(a.practice>=3)medals.push("🛠️ Práctica destacada");
+    if(a.sugg>=2)medals.push("💡 Ideadora");
+    if(a.total>=1 && medals.length===0)medals.push("🤝 Colaborador");
+    a.medals=medals;
+    return a;
+  }).sort((a,b)=>b.total-a.total);
+}
+
+// Render: reputación (ranking HTML)
+function renderReputation(text){
+  const t=(" "+text.toLowerCase()+" ");
+  let list=computeContributions();
+  // Si menciona mi nombre, filtrar por él
+  if(state.profile && state.profile.name && t.includes(state.profile.name.toLowerCase())){
+    list=list.filter(a=>a.name.toLowerCase().includes(state.profile.name.toLowerCase()));
+  }
+  if(list.length===0){
+    return `🏅 Aún no hay contribuciones para mostrar. Cuando se publicquen problemas, respuestas o sugerencias, el ranking se calculará en vivo.`;
+  }
+  const rows=list.slice(0,10).map((a,i)=>`
+    <div class="search-result">
+      <div class="sr-type">#${i+1} · ${esc(a.sector)}</div>
+      <div class="sr-title">${esc(a.name)} <span style="font-size:.72rem;color:var(--muted);font-weight:400">· ${esc(a.role||"")}</span></div>
+      <div class="sr-sub">🗣️ ${a.posts} posts · 💬 ${a.replies} respuestas (📚${a.know}/🛠${a.practice}) · 💡 ${a.sugg} sugerencias · ⭐ ${a.total} pts</div>
+      <div class="sr-sub" style="margin-top:4px">${a.medals.length?a.medals.map(m=>`<span class="medal">${m}</span>`).join(" "):"<span style='color:var(--muted)'>sin medalla</span>"}</div>
+    </div>`).join("");
+  return `🏅 **Ranking de colaboradores** (calculado en vivo, top ${list.length}):${rows}`;
+}
+
+// Render: estadísticas (HTML)
+function renderStats(text){
+  const t=(" "+text.toLowerCase()+" ");
+  const posts=state.posts||[];
+  const replies=posts.reduce((a,p)=>a+(p.replies?p.replies.length:0),0);
+  const solved=posts.filter(p=>p.status==="Resuelto").length;
+  const open=posts.filter(p=>p.status==="Abierto").length;
+  const inprog=posts.filter(p=>p.status==="En curso").length;
+  // Por sector
+  const bySector={};
+  posts.forEach(p=>{bySector[p.sector]=(bySector[p.sector]||0)+1;});
+  const sectorRows=Object.entries(bySector).sort((a,b)=>b[1]-a[1]).map(([s,c])=>`<div class="sr-sub">${esc(s)}: <b>${c}</b> publicación${c===1?"":"es"}</div>`).join("");
+  const topSector=Object.entries(bySector).sort((a,b)=>b[1]-a[1])[0];
+  // Post más respondido
+  const topPost=posts.slice().sort((a,b)=>(b.replies?b.replies.length:0)-(a.replies?a.replies.length:0))[0];
+
+  let html=`📊 **Resumen general** (calculado en vivo):<br>`;
+  html+=`• 🗣️ <b>${posts.length}</b> publicaciones · <b>${replies}</b> respuestas<br>`;
+  html+=`• ✅ <b>${solved}</b> resueltos · 🟢 <b>${open}</b> abiertos · 🟡 <b>${inprog}</b> en curso<br>`;
+  html+=`• 💼 <b>${(state.offers||[]).length}</b> ofertas · 💡 <b>${(state.suggestions||[]).length}</b> sugerencias · 📰 <b>${(state.news||[]).length}</b> noticias<br>`;
+  if(topSector)html+=`• 🏆 Sector más activo: <b>${esc(topSector[0])}</b> (${topSector[1]})<br>`;
+  if(topPost && topPost.replies && topPost.replies.length>0)html+=`• 💬 Más respondido: <b>${esc(topPost.title)}</b> (${topPost.replies.length} respuestas)`;
+  if(sectorRows)html+=`<div style="margin-top:8px"><div class="sr-type">Desglose por sector</div>${sectorRows}</div>`;
+  return html;
+}
+
+// Render: checklist (HTML)
+function renderChecklist(text){
+  const t=(" "+text.toLowerCase()+" ");
+  const problem=`<div class="search-result">
+      <div class="sr-type">📋 Checklist · Publicar un problema</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem">1. Título claro</div>
+      <div class="sr-sub">✅ Debe resumir el problema en una frase (p. ej.: "Apoyo a alumno con diabetes en educación física").</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">2. Contexto y detalles</div>
+      <div class="sr-sub">✅ Explica la situación, quién se ve afectado y qué necesitas. Cuanto más claro, mejor la colaboración.</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">3. Sector y prioridad</div>
+      <div class="sr-sub">✅ Elige el sector correcto (Educación, Salud, Inclusión, Nutrición, Otro) y la prioridad (Alta/Media/Baja).</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">4. Publicar</div>
+      <div class="sr-sub">✅ Revisa y publica. La comunidad responderá etiquetando Conocimiento o Práctica.</div>
+      <div style="margin-top:8px"><button class="btn" style="width:100%;background:#7c3aed" onclick="startCompose()">Abrir formulario de publicar problema</button></div>
+    </div>`;
+  const offer=`<div class="search-result">
+      <div class="sr-type">📋 Checklist · Publicar una oferta</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem">1. Real y legal</div>
+      <div class="sr-sub">✅ La oferta debe ser real, con contrato legalmente válido y sin discriminación.</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">2. Datos completos</div>
+      <div class="sr-sub">✅ Puesto, centro, ubicación, sector, modalidad, contrato, salario (opcional) y descripción.</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">3. Lenguaje neutro</div>
+      <div class="sr-sub">✅ Sin requisitos discriminatorios (edad, sexo, raza, creencias). Contacto claro.</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">4. Confirmar y publicar</div>
+      <div class="sr-sub">✅ Marca la confirmación de veracidad y publica.</div>
+      <div style="margin-top:8px"><button class="btn" style="width:100%;background:#7c3aed" onclick="startOffer()">Abrir formulario de oferta</button></div>
+    </div>`;
+  const tag=`<div class="search-result">
+      <div class="sr-type">📋 Etiquetar una respuesta</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem">📚 Conocimiento</div>
+      <div class="sr-sub">✅ Usa cuando aporten fundamento, evidencia, teoría o estudio.</div>
+      <div class="sr-title" style="font-weight:600;font-size:.88rem;margin-top:6px">🛠️ Práctica</div>
+      <div class="sr-sub">✅ Usa cuando cuentes experiencia real, lo que hiciste y el resultado.</div>
+      <div class="sr-sub" style="margin-top:6px">Elige la etiqueta en el desplegable antes de publicar la respuesta.</div>
+    </div>`;
+  if(/etiquetar|conocimiento|practica|responder/.test(t)) return `<b>📋 Guía de etiquetado:</b>${tag}`;
+  if(/oferta|empleo|vacante/.test(t)) return `<b>📋 Checklist para oferta:</b>${offer}`;
+  return `<b>📋 Checklist para publicar un problema:</b>${problem}`;
+}
+
+// Helper: abrir formulario de publicación (con perfil si falta)
+function startCompose(){ if(!state.profile){openProfile();return;} document.getElementById("compose-box").classList.remove("hidden"); document.getElementById("compose-box").scrollIntoView({behavior:"smooth"}); }
+function startOffer(){ if(!state.profile){openProfile();return;} document.getElementById("offer-box").classList.remove("hidden"); document.getElementById("offer-box").scrollIntoView({behavior:"smooth"}); }
+
 function botReply(text){
   const d=currentDept;
   const t=(" "+text.toLowerCase()+" ");
 
-  // 1) Saludos / despedidas — respuesta natural y abierta
+  // 0) Bot buscador: realizar búsqueda real y devolver resultados HTML
+  if(d.bot.html){
+    if(d.id==="busqueda") return renderSearch(text);
+    if(d.id==="reputacion") return renderReputation(text);
+    if(d.id==="analista") return renderStats(text);
+    if(d.id==="checklist") return renderChecklist(text);
+  }
   if(/\b(hola|buenas|buenos|buenas tardes|buenos días|hey|hey|que tal|que tal|como estas|qué tal)\b/.test(t)&&t.length<40){
     return `¡Hola! 😊 Qué gusto tenerte aquí en ${d.name}. Soy ${d.bot.name}. ${d.knowledge.split(".").slice(0,2).join(".")}.`+
       `\n\nPuedo ayudarte con ${d.responsabilidades.join(", ")}. ¿Qué te preocupa o en qué puedo orientarte?`+formatResources(d);
@@ -1619,13 +1955,15 @@ document.getElementById("a11y-easy").addEventListener("click",toggleEasy);
 document.getElementById("a11y-contrast").addEventListener("click",toggleContrast);
 document.getElementById("a11y-reduce").addEventListener("click",toggleReduce);
 document.getElementById("a11y-voice").addEventListener("click",()=>{
-  if(voiceState.speaking)stopSpeak();
-  else if(voiceState.voiceReadOn){voiceState.voiceReadOn=false;updateA11yBtns();}
-  else{voiceState.voiceReadOn=true;alert("Modo lectura en voz alta activado.\n\nHaz clic en cualquier botón 🔊 “Leer” junto al contenido para que te lo lean.\nPara detener la lectura, vuelve a pulsar este botón 🔊.");}
-  updateA11yBtns();
+  // Leer el contenido principal visible; si ya se está leyendo, detener
+  readMainContent();
 });
 // Cargar voces (algunas navegadores las cargan de forma asíncrona)
-if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=()=>{};}
+if("speechSynthesis" in window){
+  window.speechSynthesis.onvoiceschanged=()=>{};
+  // Precargar voces tras un breve retardo (Chrome carga las voces con retraso)
+  setTimeout(()=>{try{window.speechSynthesis.getVoices();}catch(e){}},200);
+}
 
 seed();
 populateRoles();
