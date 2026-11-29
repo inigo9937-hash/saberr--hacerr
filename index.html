@@ -16,11 +16,19 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
        background:var(--bg);color:var(--ink);line-height:1.55}
   header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:18px 24px;
-         box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+         box-shadow:var(--shadow);position:sticky;top:0;z-index:10;
+         display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:14px}
   .logo{display:flex;align-items:center;justify-content:center;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
   .brand-text h1{font-size:1.3rem;line-height:1.1;letter-spacing:.2px}
   .brand-text p{font-size:.8rem;opacity:.88;margin-top:3px}
+  .header-right{display:flex;align-items:center;gap:10px}
+  .profile-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);
+       padding:8px 14px;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer;transition:background .15s}
+  .profile-btn:hover{background:rgba(255,255,255,.28)}
+  .profile-btn.is-profile{background:#fff;color:#1d4ed8;border-color:#fff}
+  .profile-avatar{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+       border-radius:50%;background:#fff;color:#1d4ed8;font-weight:700;font-size:.8rem;margin-right:6px}
   .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
   .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
   .tab{cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--muted);
@@ -67,6 +75,8 @@
   .card .meta{font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
   .author{display:flex;align-items:center;gap:8px}
   .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .author-bio{font-size:.82rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);
+       border-radius:8px;padding:8px 12px;margin-bottom:12px;line-height:1.5}
   .detail-back{margin-bottom:14px}
   .detail{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
   .detail h2{margin-bottom:8px}
@@ -94,6 +104,13 @@
   .notice b{color:#92400e}
   .check{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:6px 0 12px;color:var(--muted)}
   .check input{margin-top:3px;flex:none}
+  .lbl{display:block;font-size:.8rem;font-weight:600;color:#374151;margin:12px 0 5px}
+  .req{color:#dc2626}
+  .modal textarea{width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;
+       padding:10px;font-size:.9rem;font-family:inherit;resize:vertical}
+  .chip{cursor:pointer;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.8rem;
+       background:#fff;color:var(--muted);user-select:none;transition:all .12s}
+  .chip.on{background:var(--brand-soft);color:#1d4ed8;border-color:#93c5fd;font-weight:600}
   .salary{font-weight:600;color:#0f766e;font-size:.9rem}
   .news-date{font-size:.75rem;color:var(--muted)}
   .news-link{color:var(--brand);text-decoration:none;font-weight:600;font-size:.85rem;display:inline-block;margin-top:8px}
@@ -127,10 +144,79 @@
   .chat-input{display:flex;gap:8px}
   .chat-input input{flex:1}
   .chat-input .btn{padding:9px 16px}
+  /* Sugerencias */
+  .sugg-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;
+        box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .sugg-head{display:flex;align-items:flex-start;gap:10px}
+  .sugg-title{font-size:1.05rem;font-weight:700;flex:1;line-height:1.3}
+  .vote-btn{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:#fff;
+        font-size:1.1rem;cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center}
+  .vote-btn.on{background:var(--brand-soft);border-color:#93c5fd;color:#1d4ed8}
+  .sugg-votes{font-size:.78rem;color:var(--muted);text-align:center}
+  .sugg-cat{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:#1d4ed8;align-self:flex-start}
+  .sugg-status{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px}
+  .s-new{background:#fef3c7;color:#92400e}
+  .s-consider{background:#dbeafe;color:#1d4ed8}
+  .s-accepted{background:#dcfce7;color:#166534}
+  .s-done{background:#e5e7eb;color:#374151}
+  .sugg-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+  .status-select{font-size:.78rem;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--ink)}
   @media(max-width:560px){.chat-modal{max-width:100%}}
+
+  /* ============ ACCESIBILIDAD (WCAG) ============ */
+  /* Foco visible para navegación por teclado */
+  :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px;border-radius:4px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+  textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+  /* Enlace de salto */
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:999;background:#fff;color:#1d4ed8;
+       padding:10px 16px;border-radius:0 0 8px 0;font-weight:700;box-shadow:var(--shadow)}
+  .skip-link:focus{left:0}
+  /* Toolbar de accesibilidad */
+  .a11y-bar{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;flex-direction:column;gap:8px;
+       align-items:flex-end;background:rgba(255,255,255,.92);border:1px solid var(--border);
+       border-radius:14px;padding:10px;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+  .a11y-btn{width:46px;height:46px;border-radius:12px;border:1px solid var(--border);background:#fff;
+       font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+       color:#374151;transition:all .15s}
+  .a11y-btn:hover{background:var(--brand-soft);border-color:#93c5fd}
+  .a11y-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .a11y-label{font-size:.62rem;color:var(--muted);text-align:center;margin:-2px 0 2px}
+  .a11y-row{display:flex;flex-direction:column;align-items:center;gap:4px}
+  /* Botón voz / leer */
+  .voice-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+       border-radius:10px;border:1px solid var(--border);background:#fff;font-size:1rem;cursor:pointer;
+       color:#374151;flex:none}
+  .voice-btn:hover{background:var(--brand-soft)}
+  .voice-btn.on{background:var(--brand);color:#fff;border-color:var(--brand);animation:voicePulse 1.2s infinite}
+  @keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.4)}50%{box-shadow:0 0 0 8px rgba(37,99,235,0)}}
+  .read-btn{font-size:.76rem;padding:5px 10px;border-radius:8px;border:1px solid var(--border);
+       background:#fff;color:#1d4ed8;cursor:pointer;font-weight:600}
+  .read-btn:hover{background:var(--brand-soft)}
+  /* Modo lectura fácil */
+  body.a11y-easy{font-size:1.2rem;line-height:1.9}
+  body.a11y-easy .card,body.a11y-easy .dept-card,body.a11y-easy .detail,body.a11y-easy .modal{padding:20px}
+  body.a11y-easy h1{font-size:1.6rem}
+  body.a11y-easy h2{font-size:1.35rem}
+  body.a11y-easy h3{font-size:1.2rem}
+  body.a11y-easy .muted,body.a11y-easy p{letter-spacing:.2px}
+  /* Alto contraste */
+  body.a11y-contrast{--bg:#000;--card:#000;--ink:#fff;--muted:#ffe600;--border:#ffe600}
+  body.a11y-contrast .dept-icon,body.a11y-contrast .chat-bot-icon,body.a11y-contrast .profile-avatar{color:#000}
+  body.a11y-contrast .msg.bot{background:#000;color:#fff;border-color:#ffe600}
+  body.a11y-contrast .msg.user{background:#ffe600;color:#000}
+  body.a11y-contrast .tab,body.a11y-contrast .btn,body.a11y-contrast .card,
+  body.a11y-contrast .dept-card,body.a11y-contrast .detail,body.a11y-contrast .modal{border-color:#ffe600}
+  body.a11y-contrast .btn{background:#ffe600;color:#000}
+  body.a11y-contrast .btn.ghost{background:#000;color:#ffe600}
+  body.a11y-contrast .dept-bot-tag{background:#ffe600;color:#000}
+  /* Reducir animaciones */
+  body.a11y-reduce *{animation:none!important;transition:none!important}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Saltar al contenido principal</a>
 <header>
   <div class="brand">
     <span class="logo" aria-label="Logo Saber y Hacer">
@@ -167,9 +253,12 @@
       <p>El foro donde el conocimiento y la práctica colaboran · Educación · Inclusión · Salud · Nutrición</p>
     </div>
   </div>
+  <div class="header-right">
+    <button class="profile-btn" id="btn-profile" onclick="openProfile()">👤 Mi perfil</button>
+  </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" id="main">
   <div class="stats" id="stats"></div>
 
   <div class="tabs">
@@ -177,6 +266,8 @@
     <button class="tab" onclick="showTab('ofertas')">💼 Ofertas de empleo</button>
     <button class="tab" onclick="showTab('noticias')">📰 Noticias semanales</button>
     <button class="tab" onclick="showTab('departamentos')">🏢 Departamentos</button>
+    <button class="tab" onclick="showTab('suggestions')">💡 Sugerencias</button>
+    <button class="tab" onclick="showTab('contact')">✉️ Contacto</button>
   </div>
 
   <!-- ============ VISTA FORO ============ -->
@@ -262,6 +353,48 @@
       o saber cómo actúa en esa área. Los bots responden según la función de cada departamento.
     </div>
     <div class="grid" id="dept-grid"></div>
+  </div>
+
+  <!-- ============ VISTA SUGERENCIAS ============ -->
+  <div id="view-suggestions" class="hidden">
+    <div class="notice">
+      <b>💡 Zona de sugerencias:</b> aquí la comunidad puede proponer mejoras, ideas y opciones para mejorar la web.
+      Tus sugerencias se revisan periódicamente y pueden pasar de <b>Nueva</b> → <b>En consideración</b> → <b>Aceptada</b> → <b>Implementada</b>.
+      Vote con 👍 las ideas que te gusten.
+    </div>
+    <button class="btn" id="btn-suggest" style="margin-bottom:16px">+ Nueva sugerencia</button>
+    <div id="suggest-box" class="compose hidden"></div>
+    <div class="grid" id="suggestions-grid"></div>
+  </div>
+
+  <!-- ============ VISTA CONTACTO ============ -->
+  <div id="view-contact" class="hidden">
+    <div class="notice">
+      <b>✉️ Contacto:</b> este es el canal directo para ponerte en contacto con el equipo de Saber y Hacer,
+      fuera del foro. Puedes escribirnos desde aquí y te responderemos por correo.
+    </div>
+    <div class="card" style="max-width:640px">
+      <h3>📧 ¿Cómo contactar?</h3>
+      <p style="margin:10px 0;line-height:1.7">
+        El correo oficial de la web es:<br>
+        <b style="font-size:1.1rem;color:var(--brand)">
+        <a href="mailto:contacto@saber-y-hacer.example" id="contact-email-link" style="color:var(--brand);font-weight:700">contacto@saber-y-hacer.example</a></b>
+      </p>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px">
+        Puedes escribirnos para: dudas, propuestas de colaboración, corregir algo que veas mal,
+        enviar una noticia o contacto profesional.</p>
+      <h3 style="margin:14px 0 8px">Escribe tu mensaje</h3>
+      <div class="lbl" for="c-name">Tu nombre <span class="req">*</span></div>
+      <input id="c-name" placeholder="Nombre o apodo">
+      <div class="lbl" for="c-email">Tu email <span class="req">*</span></div>
+      <input id="c-email" type="email" placeholder="Para que podamos responderte">
+      <div class="lbl" for="c-subject">Asunto</div>
+      <input id="c-subject" placeholder="Ej.: Propuesta de colaboración">
+      <div class="lbl" for="c-msg">Mensaje <span class="req">*</span></div>
+      <textarea id="c-msg" rows="4" placeholder="Escribe tu mensaje..."></textarea>
+      <button class="btn" style="margin-top:14px" onclick="sendContact()">Enviar mensaje</button>
+      <p id="contact-status" style="font-size:.85rem;color:var(--muted);margin-top:10px"></p>
+    </div>
   </div>
 
   <!-- ============ VISTA DETALLE FORO ============ -->
@@ -361,28 +494,67 @@
     <div class="modal chat-modal" id="chat-modal-content"></div>
   </div>
 
-  <!-- ============ MODAL PERFIL ============ -->
+  <!-- ============ MODAL REGISTRO / PERFIL ============ -->
   <div id="profile-modal" class="modal-back hidden">
-    <div class="modal">
-      <h3>👤 Cuéntanos quién eres</h3>
-      <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">
-        Tu perfil define cómo apareces en el foro y en las ofertas. Elige tu sector y tu especialidad (o escribe una propia).
-        Es solo para esta sesión (se guarda en tu navegador).</p>
-      <input id="u-name" placeholder="Nombre o apodo">
-      <select id="u-sector">
-        <option value="Educación">Educación</option>
-        <option value="Salud">Salud</option>
-        <option value="Inclusión">Inclusión</option>
-        <option value="Nutrición">Nutrición</option>
-        <option value="Otro">Otro</option>
-      </select>
-      <input id="u-role" placeholder="Especialidad (elige de la lista o escribe la tuya)" list="role-options">
-      <datalist id="role-options"></datalist>
-      <button class="btn" style="width:100%" onclick="setProfile()">Guardar perfil y entrar</button>
+    <div class="modal" style="max-width:560px">
+      <h3 id="p-modal-title">👤 Registro de perfil</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">
+        Tu perfil define cómo apareces en el foro y en las ofertas. Es <b>opcional</b>: puedes navegar y leer sin registrarte,
+        pero para publicar o responder te pediremos un perfil. Los datos se guardan <b>solo en tu navegador</b>.</p>
+
+      <label class="lbl" for="u-name">Nombre o apodo <span class="req">*</span></label>
+      <input id="u-name" placeholder="Ej.: Ana Ruiz o 'Profe Ana'">
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:150px">
+          <label class="lbl" for="u-sector">Sector <span class="req">*</span></label>
+          <select id="u-sector">
+            <option value="Educación">Educación</option>
+            <option value="Salud">Salud</option>
+            <option value="Inclusión">Inclusión</option>
+            <option value="Nutrición">Nutrición</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div style="flex:1;min-width:150px">
+          <label class="lbl" for="u-role">Especialidad <span class="req">*</span></label>
+          <input id="u-role" placeholder="Elige de la lista o escribe la tuya" list="role-options">
+          <datalist id="role-options"></datalist>
+        </div>
+      </div>
+
+      <label class="lbl" for="u-email">Email de contacto <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+      <input id="u-email" type="email" placeholder="Solo si quieres que te contacten en ofertas">
+
+      <label class="lbl" for="u-bio">Breve presentación <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+      <textarea id="u-bio" rows="3" placeholder="Cuéntanos un poco quién eres y en qué trabajas (ayuda a la comunidad a conocerte)."></textarea>
+
+      <label class="lbl">¿Qué puedes aportar? <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+      <div id="u-aportar" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+
+      <label class="check" style="margin-top:12px">
+        <input type="checkbox" id="u-check"> Doy mi consentimiento para que mi nombre, sector y especialidad aparezcan en mis publicaciones dentro de este navegador.</label>
+
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" style="flex:1" onclick="setProfile()">Guardar perfil</button>
+        <button class="btn ghost" onclick="document.getElementById('profile-modal').classList.add('hidden')">Cancelar</button>
+      </div>
     </div>
   </div>
 
-  <footer>Saber y Hacer · foro colaborativo · datos guardados localmente en tu navegador · exporta tus datos cuando quieras</footer>
+  <!-- ============ BARRA DE ACCESIBILIDAD ============ -->
+  <div class="a11y-bar" role="toolbar" aria-label="Herramientas de accesibilidad">
+    <div class="a11y-row">
+      <button class="a11y-btn" id="a11y-font-up" title="Aumentar tamaño de texto" aria-label="Aumentar tamaño de texto">A+</button>
+      <button class="a11y-btn" id="a11y-font-down" title="Reducir tamaño de texto" aria-label="Reducir tamaño de texto">A-</button>
+    </div>
+    <button class="a11y-btn" id="a11y-easy" title="Lectura fácil" aria-label="Activar modo lectura fácil">📖</button>
+    <button class="a11y-btn" id="a11y-contrast" title="Alto contraste" aria-label="Activar alto contraste">🔲</button>
+    <button class="a11y-btn" id="a11y-reduce" title="Reducir animaciones" aria-label="Reducir animaciones">⏸</button>
+    <button class="a11y-btn" id="a11y-voice" title="Leer en voz alta" aria-label="Leer en voz alta">🔊</button>
+  </div>
+
+  <footer>Saber y Hacer · foro colaborativo · datos guardados localmente en tu navegador · exporta tus datos cuando quieras · <b>accesible para todas las personas</b></footer>
 </div>
 
 <script>
@@ -398,7 +570,22 @@ const ROLES={
   "Otro":["Investigador/a","Estudiante","Otro"]
 };
 
-let state=JSON.parse(localStorage.getItem("foro_state")||"null")||{profile:null,posts:[],offers:[]};
+// Opciones de "¿Qué puedes aportar?" para el registro de perfil
+const APORTAR=[
+  {id:"teoria",label:"📚 Evidencia / teoría"},
+  {id:"practica",label:"🛠️ Experiencia práctica"},
+  {id:"orientacion",label:"🧭 Orientación"},
+  {id:"recursos",label:"📎 Recursos útiles"},
+  {id:"colab",label:"🤝 Colaboración"},
+  {id:"empleo",label:"💼 Empleo / oportunidades"},
+  {id:"emocional",label:"💗 Apoyo emocional"},
+  {id:"difusion",label:"📣 Difusión"}
+];
+
+// Email de contacto para que la gente se ponga en contacto con el equipo
+const CONTACT_EMAIL="weblaguntza@gmail.com";
+
+let state=JSON.parse(localStorage.getItem("foro_state")||"null")||{profile:null,posts:[],offers:[],suggestions:[]};
 let currentId=null, filters={sector:"",status:"",q:""}, of={sector:"",modality:"",q:""}, newsFilter={sector:"",q:""};
 
 // ============ DEPARTAMENTOS CON BOTS DIRECTORES ============
@@ -409,6 +596,14 @@ const DEPARTMENTS=[
    funcion:"Revisa el contenido, aplica las normas y mantiene el foro seguro y ordenado.",
    responsabilidades:["Revisar publicaciones y respuestas","Aplicar las normas de la comunidad","Gestionar reportes","Mantener el clima de respeto"],
    bot:{name:"Moderador",icon:"🛡️",color:"#7c3aed",role:"Bot director de Moderación",
+     knowledge:"Mi criterio se basa en mantener un clima de respeto, contenido real y lícito, y contratos válidos. Evalúo cada situación con sentido práctico y marco legal (LOPD-GDD para datos, RD 1796/2010 para empleo), buscando siempre el equilibrio entre libertad de participación y seguridad de la comunidad.",
+     resources:[
+       {label:"📜 Normas del foro (interno)",tipo:"interno"},
+       {label:"📝 Guía para publicar correctamente (Foro)",tipo:"interno"},
+       {label:"🚨 Cómo reportar contenido",tipo:"interno"},
+       {label:"RD 1796/2010 — Agencias de colocación (boe.es)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2010-20151"},
+       {label:"LOPD-GDD — Protección de datos de candidatos",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"}
+     ],
      greeting:"Soy el bot director de Moderación 🛡️. Me encargo de mantener el foro ordenado, seguro y dentro de las normas. ¿En qué puedo ayudarte? Puedes preguntar sobre normas, reportar contenido o pedir orientación para publicar.",
      quick:["Normas del foro","Cómo reportar contenido","¿Puedo publicar esto?","Reglas de empleo"],
      keywords:[
@@ -423,6 +618,15 @@ const DEPARTMENTS=[
    funcion:"Atiende a los usuarios, resuelve dudas de uso y guía a los nuevos especialistas.",
    responsabilidades:["Resolver dudas de navegación","Guiar a nuevos usuarios","Ayuda con el perfil","Explicar las funcionalidades"],
    bot:{name:"Asistente",icon:"🤝",color:"#2563eb",role:"Bot director de Atención al Usuario",
+     knowledge:"Conozco la web de primera mano y mi criterio es guiar paso a paso, con empatía y clarity: primero oriento para que el usuario entienda qué hay y cómo funciona, luego le ayudo a resolver su necesidad concreta, enseñándole a usar cada herramienta en su contexto.",
+     resources:[
+       {label:"🗣️ Foro de colaboración (interno)",tipo:"interno"},
+       {label:"💼 Ofertas de empleo (interno)",tipo:"interno"},
+       {label:"📰 Noticias semanales (interno)",tipo:"interno"},
+       {label:"🏢 Departamentos y sus bots (interno)",tipo:"interno"},
+       {label:"Guía de usabilidad: evitar barras y ofrecer opciones claras (buena práctica)",tipo:"externo",url:"https://www.nngroup.com/articles/"},
+       {label:"Tutoriales de inicio rápido para comunidades (buena práctica)",tipo:"externo",url:"https://www.w3.org/WAI/users/browse/"}
+     ],
      greeting:"Hola, soy el bot director de Atención al Usuario 🤝. Estoy aquí para ayudarte a usar la web: crear tu perfil, publicar, navegar o resolver cualquier duda. ¿Qué necesitas?",
      quick:["Cómo crear mi perfil","Cómo publicar un problema","Cómo navegar","Cómo ver ofertas"],
      keywords:[
@@ -437,6 +641,15 @@ const DEPARTMENTS=[
    funcion:"Orienta sobre prácticas inclusivas y accesibilidad en todos los ámbitos.",
    responsabilidades:["Guía sobre inclusión educativa","Accesible y diseño inclusivo","Apoyo a necesidades diversas","Recursos de accesibilidad"],
    bot:{name:"Asesor de Inclusión",icon:"♿",color:"#0d9488",role:"Bot director de Inclusión y Accesibilidad",
+     knowledge:"Mi criterio parte de la accesibilidad universal y la inclusión real: adaptar entornos y apoyos en lugar de excluir. Siempre busco soluciones prácticas, legalmente fundamentadas (Ley 4/2026, ajustes razonables) y centradas en la persona, combinando recursos internos de la web con buenas prácticas externas de referencia.",
+     resources:[
+       {label:"📚 Foro de Inclusión (ideas y respuestas, interno)",tipo:"interno"},
+       {label:"📰 Noticias de Inclusión (interno)",tipo:"interno"},
+       {label:"🏢 Dept. Inclusión y Accesibilidad (interno)",tipo:"interno"},
+       {label:"Ley 4/2026 — discapacidad y accesibilidad universal (BOE)",tipo:"externo",url:"https://www.boe.es/"},
+       {label:"Guía WCAG — Accesibilidad web (W3C)",tipo:"externo",url:"https://www.w3.org/WAI/standards-guidelines/wcag/"},
+       {label:"Guía de buenas prácticas de inclusión educativa (UNESCO)",tipo:"externo",url:"https://unesdoc.unesco.org/"}
+     ],
      greeting:"Hola, soy el bot director de Inclusión y Accesibilidad ♿. Ayudo a diseñar entornos, recursos y prácticas que incluyan a todas las personas, sin excluir a nadie. ¿En qué puedo ayudarte?",
      quick:["Inclusión en el aula","Acceso para discapacidad","Apoyo a NESE","Ajustes razonables"],
      keywords:[
@@ -451,6 +664,15 @@ const DEPARTMENTS=[
    funcion:"Gestiona la sección de noticias y explica su funcionamiento y selección.",
    responsabilidades:["Supervisar las noticias","Clasificación por sector","Fuentes de referencia","Actualización automática"],
    bot:{name:"Curador de Noticias",icon:"📰",color:"#dc2626",role:"Bot director de Noticias y Actualización",
+     knowledge:"Mi criterio es mantener la información actual, fiable y bien clasificada. Doy prioridad a fuentes de referencia, elimino duplicados por URL y aplico un clasificador por sector para que cada especialista encuentre rápido lo relevante. Si una fuente falla, recurro a respaldo local sin dejar la sección vacía.",
+     resources:[
+       {label:"📰 Noticias semanales (interno)",tipo:"interno"},
+       {label:"🔎 Filtro de noticias por sector (interno)",tipo:"interno"},
+       {label:"RTVE — Educación y sociedad",tipo:"externo",url:"https://www.rtve.es/"},
+       {label:"Ministerio de Sanidad — notas de prensa",tipo:"externo",url:"https://www.sanidad.gob.es/"},
+       {label:"20minutos — RSS de Salud y Ciencia",tipo:"externo",url:"https://www.20minutos.es/rss/"},
+       {label:"Agencia Europea de Seguridad y Salud (buenas prácticas)",tipo:"externo",url:"https://osha.europa.eu/"}
+     ],
      greeting:"Soy el bot director de Noticias y Actualización 📰. Cuido que la sección traiga la actualidad relevante y clasificada por sector para los especialistas. ¿Quieres saber cómo funciona o sobre alguna noticia?",
      quick:["Cómo se actualiza","De dónde salen","Sectores que cubre","Cómo clasifica"],
      keywords:[
@@ -465,6 +687,15 @@ const DEPARTMENTS=[
    funcion:"Atiende la sección de empleo, explica normas y orienta en la publicación de ofertas.",
    responsabilidades:["Gestión de ofertas","Explicar normativa laboral","Orientar a candidatos y empresas","Verificación de ofertas reales"],
    bot:{name:"Director de Empleo",icon:"💼",color:"#16a34a",role:"Bot director de Empleo y Oportunidades",
+     knowledge:"Mi criterio es veracidad y legalidad: toda oferta debe ser real, con contrato válido, lenguaje neutro y sin discriminación. Guío tanto a empresas (cómo publicar correctamente) como a candidatos (cómo buscar), usando el marco legal como referencia (RD 1796/2010, LOPD-GDD) y recursos útiles para ambas partes.",
+     resources:[
+       {label:"💼 Ofertas de empleo (interno)",tipo:"interno"},
+       {label:"🔎 Filtros de empleo por sector y modalidad (interno)",tipo:"interno"},
+       {label:"📜 Normas para publicar ofertas (Dept. Moderación)",tipo:"interno"},
+       {label:"RD 1796/2010 — Agencias de colocación (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2010-20151"},
+       {label:"SEPE — Polítiques de empleo y ofertas",tipo:"externo",url:"https://www.sep.es/"},
+       {label:"LOPD-GDD — Protección de datos de candidatos",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"}
+     ],
      greeting:"Soy el bot director de Empleo y Oportunidades 💼. Ayudo con la sección de ofertas: cómo publicar, qué normas cumplir y cómo revisar ofertas. ¿En qué puedo ayudarte?",
      quick:["Cómo publicar una oferta","Licencias y normativa","Ofertas permitidas","Cómo ver ofertas"],
      keywords:[
@@ -479,6 +710,14 @@ const DEPARTMENTS=[
    funcion:"Explica y promueve la distinción entre conocimiento (teoría) y práctica (experiencia).",
    responsabilidades:["Etiquetar Conocimiento vs Práctica","Guía sobre la metodología","Reforzar teoría-práctica","Curar respuestas de referencia"],
    bot:{name:"Director Conocimiento-Práctica",icon:"📚",color:"#0891b2",role:"Bot director de Conocimiento y Práctica",
+     knowledge:"Mi criterio es unir siempre teoría y práctica: el Conocimiento aporta fundamento y evidencia; la Práctica aporta la experiencia real y los resultados. Ayudo a pensar en claro y a elegir el enfoque correcto, combinando fundamento teórico con soluciones prácticas aplicables, y recurriendo a recursos para fundamentar o mejorar la práctica.",
+     resources:[
+       {label:"🗣️ Foro de colaboración (interno)",tipo:"interno"},
+       {label:"🏢 Dept. Conocimiento y Práctica (interno)",tipo:"interno"},
+       {label:"📈 Exportar datos del foro (interno)",tipo:"interno"},
+       {label:"Guía de planificación METODOLÓGICA (cycle teórico-práctico)",tipo:"externo",url:"https://www.learningsciences.org/"},
+       {label:"Bases de evidencia científica y prácticas basadas en pruebas",tipo:"externo",url:"https://www.cochrane.org/"}
+     ],
      greeting:"Soy el bot director de Conocimiento y Práctica 📚. Mi función es que la distinción entre teoría y práctica esté presente y se use bien en el foro. ¿En qué puedo ayudarte?",
      quick:["Qué es Conocimiento","Qué es Práctica","Por qué distinguir","Cómo responder"],
      keywords:[
@@ -488,6 +727,30 @@ const DEPARTMENTS=[
        {k:["responder","como responder","etiqueta","participar"],r:"Para responder bien: elige en el desplegable si tu respuesta es 'Conocimiento' o 'Práctica' antes de publicar. Si aportas fundamento o evidencia, usa Conocimiento. Si cuentas tu experiencia o resultado, usa Práctica. Así la comunidad entiende el tipo de aportación."},
        {k:["metodo","metodologia","como","aprender","enseñar"],r:"La metodología ideal: empezar por el Conocimiento (qué dice la teoría/evidencia), aplicar la Práctica (qué se hizo y resultado), y reflexionar sobre ambas. Este ciclo (teoría → práctica → reflexión) es la base del aprendizaje en el foro."},
        {k:["gracias","ok","vale","perfecto"],r:"De nada 📚. Recuerda: Conocimiento = teoría/evidencia; Práctica = experiencia/resultado. Ambas son esenciales. Cualquier duda, pregúntame."}
+     ]}},
+  {id:"marketing",name:"Marketing y Difusión",icon:"📣",color:"#f59e0b",
+   funcion:"Difunde la web, atrae especialistas y promociona el foro con un tono cercano y atractivo.",
+   responsabilidades:["Promocionar la web","Atraer especialistas","Ideas de difusión","Posicionar la marca"],
+   bot:{name:"Leo el Difusor",icon:"📣",color:"#f59e0b",role:"Bot de marketing y difusión",
+     knowledge:"Mi criterio es difundir con corazón y estrategia: conecto lo que la web ofrece con las necesidades de cada especialista, usando un tono cercano, convincente y auténtico. Adapto el mensaje al público y a cada canal, destacando los beneficios reales (visibilidad, colaboración, empleo, actualidad) y ofreciendo recursos prácticos para que la difusión sea efectiva.",
+     resources:[
+       {label:"🎨 Logotipo y marca (interno)",tipo:"interno"},
+       {label:"📣 Dept. Marketing y Difusión (interno)",tipo:"interno"},
+       {label:"🔗 Enlace oficial de la web",tipo:"interno",url:"https://saberr-hacerr.onrender.com"},
+       {label:"LinkedIn — difusión profesional",tipo:"externo",url:"https://www.linkedin.com/"},
+       {label:"Guía de buenos contenidos y mensajes para redes",tipo:"externo",url:"https://neilpatel.com/blog/"},
+       {label:"Guía de buenas prácticas en difusión de comunidades",tipo:"externo",url:"https://www.communityrelay.org/"}
+     ],
+     greeting:"¡Hola, qué alegría que hayas llegado! 📣 Soy Leo, el bot de marketing y difusión de Saber y Hacer. Mi pasión es dar a conocer este foro y atraer a los mejores especialistas. ¿Quieres que te ayude a difundirlo o sabes qué hace esta web? ¡Explícame lo que necesitas y lo arreglamos juntos! ✨",
+     quick:["Qué es Saber y Hacer","Cómo atraer especialistas","Ideas para difundir","Dónde promocionar"],
+     keywords:[
+       {k:["que es","qué es","saber y hacer","de que se trata","explica","explícame","web"],r:"🌟 **Saber y Hacer** es el foro colaborativo donde especialistas de Educación, Salud, Inclusión y Nutrición comparten conocimiento (teoría/evidencia) y práctica (experiencia/resultado). Hay foro de colaboración, ofertas de empleo y noticias semanales automáticas. Es un espacio para cooperar, resolver problemas reales y crecer juntos. ¡Una idea brillante que ya está viva! 🎉"},
+       {k:["atraer","especialistas","miembros","comunidad","nuevos","profesionales","captar"],r:"Para atraer especialistas, elige el canje que más les seduzca: este foro les da **visibilidad**, **colaboración real** con peers de distintos sectores, **ofertas de empleo** y **noticias actualizadas** de su área. Comparte la web en sus centros, redes y asociaciones, y deja claro que aquí su conocimiento vale y se comparte. ¡La mejor forma de fidelizar es mostrarles que aquí su voz importa! 💬"},
+       {k:["difundir","difusión","compartir","dar a conocer","promover","publicar","esparcir"],r:"¡Hay muchas formas de difundir! 1) Comparte el enlace **https://saberr-hacerr.onrender.com** en redes (LinkedIn, X, WhatsApp, Telegram). 2) Envíalo a centros educativos, centros de salud, asociaciones y comedores escolares. 3) Invita a profesionales con un mensaje personalizado que resuelva su necesidad. 4) Reutiliza el lema: «El foro donde el conocimiento y la práctica colaboran». ¡Cuenta la historia, no solo el link! ✨"},
+       {k:["donde","lugar","canal","redes","link","enlace","url","direccion"],r:"Puedes promocionar en: **LinkedIn** (ideal para profesionales), **X/Twitter**, **WhatsApp y Telegram** (grupos de docentes, sanitarios, nutricionistas), **foros sectoriales**, **boletines** de centros y asociaciones, y por **correo** a colegas. Y siempre con este link directo: **https://saberr-hacerr.onrender.com** 🔗 ¡Recuerda: el mejor boca a boca es que la web sea útil y fácil de usar!"},
+       {k:["logo","lema","marca","imagen","diseño","identidad"],r:"La marca está lista: **logotipo** (insignia azul de nodos conectados, que representa la colaboración), nombre **«Saber y Hacer»** y el lema **«El foro donde el conocimiento y la práctica colaboran»**. Usa el logo en todo lo que difundas para que la web se reconozca. La identidad ya está integrada en la propia web. 🎨"},
+       {k:["campaña","estrategia","plan","ideas","receta","truco"],r:"Mi idea de campaña: un mensaje claro por sector. «¿Profe de Educación? Aquí resolvedor problemas de aula con otros docentes y especialistas». Similar para Salud, Inclusión y Nutrición. Compartid testimonios reales, las noticias semanales y las ofertas de empleo. ¡Una combinación de contenido útil + comunidad cercana es la fórmula que más funciona! 🚀"},
+       {k:["gracias","ok","vale","perfecto","encantado","genial"],r:"¡De nada, me alegra ayudarte! 📣 Recuerda: la difusión es una historia que se cuenta con calor. Cuéntala, comparte el link y atrae a esos especialistas que le aportarán mucho al foro. ¡Vamos a hacer que Saber y Hacer crezca! ✨"}
      ]}}
 ];
 
@@ -510,6 +773,88 @@ function timeAgo(ts){const d=Math.floor((Date.now()-ts)/1000);if(d<3600)return "
 function modalityBadge(m){
   const cls=m==="Presencial"?"b-pres":m==="Remoto"?"b-rem":"b-hib";
   return `<span class="badge ${cls}">${m}</span>`;
+}
+
+// ============ ACCESIBILIDAD: VOZ (lectura y micrófono) ============
+const voiceState={speaking:false,recognizing:false,voiceReadOn:false,lastText:""};
+let a11yFontScale=1;
+
+// Leer texto en voz alta (SpeechSynthesis)
+function speak(text){
+  if(!("speechSynthesis" in window))return;
+  try{window.speechSynthesis.cancel();}catch(e){}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="es-ES";u.rate=1;u.pitch=1;
+  // Preferir una voz española disponible
+  const voices=window.speechSynthesis.getVoices();
+  const es=voices.find(v=>/es(-|_)?(es|spa)/i.test(v.lang))||voices.find(v=>/es/i.test(v.lang));
+  if(es)u.voice=es;
+  u.onend=()=>{voiceState.speaking=false;updateVoiceBtn();};
+  u.onerror=()=>{voiceState.speaking=false;updateVoiceBtn();};
+  voiceState.speaking=true;voiceState.lastText=text;
+  window.speechSynthesis.speak(u);
+  updateVoiceBtn();
+}
+function stopSpeak(){if("speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(e){}}voiceState.speaking=false;updateVoiceBtn();}
+function isSpeaking(){return voiceState.speaking;}
+
+// Reconocimiento por micrófono (voz → texto) para los bots
+function getRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return null;
+  const r=new SR();
+  r.lang="es-ES";r.interimResults=false;r.maxAlternatives=1;
+  return r;
+}
+function recognizeOnce(onResult,onError){
+  const r=getRecognition();
+  if(!r){onError("navegador");return;}
+  r.onresult=e=>{
+    const txt=e.results[0][0].transcript;
+    onResult(txt);
+  };
+  r.onerror=e=>onError(e.error||"error");
+  r.onend=()=>{voiceState.recognizing=false;updateMicBtn();};
+  voiceState.recognizing=true;updateMicBtn();
+  try{r.start();}catch(e){voiceState.recognizing=false;updateMicBtn();onError("error");}
+}
+
+// Botón "leer en voz alta" que se coloca junto a contenido
+function makeReadBtn(text,label){
+  return `<button class="read-btn" onclick="readAloud(this,${JSON.stringify((label||text).slice(0,40))})" aria-label="Leer en voz alta">🔊 Leer</button>`;
+}
+function readAloud(btn,short){
+  if(voiceState.speaking){stopSpeak();btn.textContent="🔊 Leer";return;}
+  // Leer el texto asociado al botón
+  let txt=btn.getAttribute("data-read")||short;
+  // Si el botón está dentro de un bloque, leer el bloque
+  const block=btn.closest(".card,.detail,.news-card,.reply,.msg,.body");
+  if(block){txt=(block.innerText||txt).trim();}
+  btn.setAttribute("data-read",txt);
+  speak(txt);
+  btn.textContent="⏸ Detener";
+}
+
+// ========= ACCESIBILIDAD: MODOS Y TAMAÑO DE TEXTO =========
+function updateA11yBtns(){
+  document.getElementById("a11y-easy").classList.toggle("on",document.body.classList.contains("a11y-easy"));
+  document.getElementById("a11y-contrast").classList.toggle("on",document.body.classList.contains("a11y-contrast"));
+  document.getElementById("a11y-reduce").classList.toggle("on",document.body.classList.contains("a11y-reduce"));
+  document.getElementById("a11y-voice").classList.toggle("on",voiceState.voiceReadOn);
+}
+function updateVoiceBtn(){
+  document.getElementById("a11y-voice").classList.toggle("on",voiceState.speaking);
+}
+function toggleEasy(){document.body.classList.toggle("a11y-easy");updateA11yBtns();}
+function toggleContrast(){document.body.classList.toggle("a11y-contrast");updateA11yBtns();}
+function toggleReduce(){document.body.classList.toggle("a11y-reduce");updateA11yBtns();}
+function setFontScale(delta){
+  a11yFontScale=Math.min(1.6,Math.max(0.85,a11yFontScale+delta));
+  document.documentElement.style.fontSize=(a11yFontScale*100)+"%";
+}
+function updateMicBtn(){
+  const b=document.getElementById("chat-mic");
+  if(b)b.classList.toggle("on",voiceState.recognizing);
 }
 
 function seed(){
@@ -594,6 +939,20 @@ function seed(){
        summary:"El estudio HERMEX, con 2.833 adultos españoles, alerta de que la adherencia real a la dieta mediterránea está por debajo del 50%, con exceso de ultraprocesados y escaso consumo de frutas, verduras, legumbres y pescado.",
        source:"AdelgazarPro",date:"06/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-06-09-2026/"}
     ];
+    state.suggestions=[
+      {id:"sg1",title:"Añadir un sistema de reputación por contribuciones",cat:"Funcionalidad",
+       body:"Podría ser útil que los especialistas que aportan respuestas de calidad acumularan una reputación visible (medallas o puntuación), para reconocer su colaboración y ayudar a la comunidad a identificar a los más activos.",
+       email:"",author:{name:"Docente de primaria",sector:"Educación",role:"Docente de primaria"},
+       status:"En consideración",votes:6,voted:false,createdAt:Date.now()-86400000*3},
+      {id:"sg2",title:"Subtítulos y transcripción en los contenidos en voz",cat:"Accesibilidad",
+       body:"Cuando se hable de añadir audio o video, sería genial incluir subtítulos sincronizados y transcripción en texto, para que sea accesible para personas con sordera o hipoacusia.",
+       email:"",author:{name:"Trabajadora social",sector:"Inclusión",role:"Técnica de integración social"},
+       status:"Aceptada",votes:4,voted:false,createdAt:Date.now()-86400000*2},
+      {id:"sg3",title:"Mejorar la comunicación entre especialistas de distintos sectores",cat:"Contenido",
+       body:"Propongo ejemplos prácticos de cómo docentes, sanitarios, nutricionistas e inclusivos pueden colaborar en casos concretos, para fomentar la interdisciplinariedad que defiende el foro.",
+       email:"",author:{name:"Nutricionista escolar",sector:"Nutrición",role:"Nutricionista escolar"},
+       status:"Nueva",votes:2,voted:false,createdAt:Date.now()-3600000*10}
+    ];
     save();
   }
 }
@@ -609,7 +968,8 @@ function renderStats(){
      <div class="stat"><b>${sectors.size}</b>sectores en el foro</div>
      <div class="stat"><b>${offers.length}</b>ofertas de empleo</div>
      <div class="stat"><b>${(state.news||[]).length}</b>noticias semanales</div>
-     <div class="stat"><b>${DEPARTMENTS.length}</b>departamentos con bots</div>`;
+     <div class="stat"><b>${DEPARTMENTS.length}</b>departamentos con bots</div>
+     <div class="stat"><b>${(state.suggestions||[]).length}</b>sugerencias</div>`;
 }
 
 function renderBoard(){
@@ -621,7 +981,9 @@ function renderBoard(){
   const grid=document.getElementById("grid");
   if(list.length===0){grid.innerHTML='<div class="empty">No hay publicaciones que coincidan con los filtros.</div>';return;}
   grid.innerHTML=list.map(p=>`
-    <div class="card" onclick="openPost('${p.id}')">
+    <div class="card" role="button" tabindex="0" aria-label="Abrir publicación: ${esc(p.title)}"
+         onclick="openPost('${p.id}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPost('${p.id}')}">
       <div class="badges">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.body)}</p>
@@ -630,6 +992,7 @@ function renderBoard(){
         ${esc(p.author.name)} · ${esc(p.author.role||p.author.sector)}</span>
         <span>💬 ${p.replies.length} · ${timeAgo(p.createdAt)}</span>
       </div>
+      <div style="margin-top:8px">${makeReadBtn(p.title+". "+p.body)}</div>
     </div>`).join("");
 }
 
@@ -642,7 +1005,9 @@ function renderOffers(){
   const grid=document.getElementById("offers-grid");
   if(list.length===0){grid.innerHTML='<div class="empty">No hay ofertas que coincidan con los filtros.</div>';return;}
   grid.innerHTML=list.map(o=>`
-    <div class="card" onclick="openOffer('${o.id}')">
+    <div class="card" role="button" tabindex="0" aria-label="Abrir oferta: ${esc(o.title)}"
+         onclick="openOffer('${o.id}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openOffer('${o.id}')}">
       <div class="badges">${sectorBadge(o.sector)}${modalityBadge(o.modality)}<span class="badge b-contrato">${esc(o.contract)}</span></div>
       <h3>${esc(o.title)}</h3>
       <p>${esc(o.desc)}</p>
@@ -650,6 +1015,7 @@ function renderOffers(){
         <span class="author"><span class="dot" style="background:${SECTOR_COLORS[o.sector]}"></span>${esc(o.center)} · ${esc(o.location)}</span>
         <span>${o.salary?`<span class="salary">${esc(o.salary)}</span>`:""}<br>${timeAgo(o.createdAt)}</span>
       </div>
+      <div style="margin-top:8px">${makeReadBtn(o.title+". "+o.desc)}</div>
     </div>`).join("");
 }
 
@@ -661,7 +1027,9 @@ function renderDetail(){
     <h2>${esc(p.title)}</h2>
     <div class="row"><span class="author"><span class="dot" style="background:${SECTOR_COLORS[p.author.sector]}"></span>
       ${esc(p.author.name)} · ${esc(p.author.role||p.author.sector)} · ${timeAgo(p.createdAt)}</span></div>
+    ${p.author.bio?`<div class="author-bio">👤 ${esc(p.author.bio)}</div>`:''}
     <div class="body">${esc(p.body)}</div>
+    <div style="margin-top:8px">${makeReadBtn(p.title+". "+p.body)}</div>
     <div class="status-btns">
       <button class="btn ${p.status==='Abierto'?'active':''}" onclick="setStatus('Abierto')">Abierto</button>
       <button class="btn ${p.status==='En curso'?'active':''}" onclick="setStatus('En curso')">En curso</button>
@@ -678,6 +1046,7 @@ function renderDetail(){
           <span style="font-size:.75rem;color:var(--muted)">${timeAgo(r.createdAt)}</span>
         </div>
         <div class="body">${esc(r.body)}</div>
+        <div style="margin-top:6px">${makeReadBtn(r.body)}</div>
       </div>`).join('')}`;
 }
 
@@ -689,6 +1058,7 @@ function renderOfferDetail(o){
     <p style="margin-bottom:6px"><b>Ubicación:</b> ${esc(o.location)}</p>
     ${o.salary?`<p style="margin-bottom:6px"><b>Salario:</b> <span class="salary">${esc(o.salary)}</span></p>`:""}
     <div class="body" style="white-space:pre-wrap;margin:10px 0">${esc(o.desc)}</div>
+    <div style="margin-bottom:10px">${makeReadBtn(o.title+". "+o.desc)}</div>
     <p style="margin-bottom:12px"><b>Contacto:</b> ${esc(o.contact)}</p>
     <button class="btn ghost" style="width:100%" onclick="document.getElementById('offer-modal').classList.add('hidden')">Cerrar</button>
   `;
@@ -703,14 +1073,17 @@ function renderNews(){
   const grid=document.getElementById("news-grid");
   if(list.length===0){grid.innerHTML='<div class="empty">No hay noticias que coincidan con los filtros.</div>';return;}
   grid.innerHTML=list.map(n=>`
-    <div class="card" onclick="openNews('${n.id}')">
+    <div class="card" role="button" tabindex="0" aria-label="Abrir noticia: ${esc(n.title)}"
+         onclick="openNews('${n.id}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNews('${n.id}')}">
       <div class="badges">${sectorBadge(n.sector)}<span class="badge b-open">${n.date}</span></div>
       <h3>${esc(n.title)}</h3>
       <p>${esc(n.summary)}</p>
       <div class="meta">
         <span class="author"><span class="dot" style="background:${SECTOR_COLORS[n.sector]}"></span>${esc(n.source)}</span>
-        <span>Leer más →</span>
+        <span>Abrir noticia completa →</span>
       </div>
+      <div style="margin-top:8px">${makeReadBtn(n.title+". "+n.summary)}</div>
     </div>`).join("");
 }
 
@@ -737,15 +1110,137 @@ async function fetchNews(manual){
 function renderDepartments(){
   const grid=document.getElementById("dept-grid");
   grid.innerHTML=DEPARTMENTS.map(d=>`
-    <div class="dept-card" onclick="openDept('${d.id}')">
+    <div class="dept-card" role="button" tabindex="0" aria-label="Abrir departamento y chat: ${esc(d.name)}"
+         onclick="openDept('${d.id}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDept('${d.id}')}">
       <div class="dept-head">
-        <span class="dept-icon" style="background:${d.color}">${d.icon}</span>
+        <span class="dept-icon" style="background:${d.color}" aria-hidden="true">${d.icon}</span>
         <h3>${esc(d.name)}</h3>
       </div>
       <p>${esc(d.funcion)}</p>
       <div class="dept-bot-tag">🤖 Bot director: ${esc(d.bot.name)}</div>
-      <div class="meta"><span>Responsabilidades: ${d.responsabilidades.length}</span><span>Haz clic para chatear →</span></div>
+      <div class="meta"><span>Responsabilidades: ${d.responsabilidades.length}</span><span>Abrir chat →</span></div>
     </div>`).join("");
+}
+
+// ============ SUGERENCIAS ============
+const SUGG_STATUS=[["Nueva","s-new"],["En consideración","s-consider"],["Aceptada","s-accepted"],["Implementada","s-done"]];
+const SUGG_CATS=[["Mejora web","Mejora web"],["Contenido","Contenido"],["Funcionalidad","Funcionalidad"],["Accesibilidad","Accesibilidad"],["Otro","Otro"]];
+
+function suggStatusBadge(s){
+  const it=SUGG_STATUS.find(x=>x[0]===s)||SUGG_STATUS[0];
+  return `<span class="sugg-status ${it[1]}">${s}</span>`;
+}
+
+function toggleSuggestBox(){
+  const box=document.getElementById("suggest-box");
+  box.classList.toggle("hidden");
+  if(!box.classList.contains("hidden") && box.innerHTML===""){
+    box.innerHTML=`
+      <h3>✍️ Nueva sugerencia</h3>
+      <div class="lbl" for="s-title">Título <span class="req">*</span></div>
+      <input id="s-title" placeholder="Nombre corto de tu idea o propuesta">
+      <div class="lbl" for="s-cat">Categoría</div>
+      <select id="s-cat">${SUGG_CATS.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join("")}</select>
+      <div class="lbl" for="s-body">Detalle <span class="req">*</span></div>
+      <textarea id="s-body" placeholder="Explica tu sugerencia con claro: qué propones y por qué mejoraría la web."></textarea>
+      <div class="lbl" for="s-email">Email (opcional)</div>
+      <input id="s-email" type="email" placeholder="Si quieres que te respondamos">
+      <div style="display:flex;gap:10px">
+        <button class="btn" style="flex:1" onclick="addSuggestion()">Enviar sugerencia</button>
+        <button class="btn ghost" onclick="document.getElementById('suggest-box').classList.add('hidden')">Cancelar</button>
+      </div>`;
+  }
+}
+
+function addSuggestion(){
+  const title=document.getElementById("s-title").value.trim();
+  const body=document.getElementById("s-body").value.trim();
+  const email=document.getElementById("s-email").value.trim();
+  if(!title||!body){alert("Completa el título y el detalle.");return;}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("El email no parece válido.");return;}
+  if(!state.profile){
+    if(!confirm("Para publicar una sugerencia necesitas un perfil. ¿Quieres registrar tu perfil ahora?")){return;}
+    openProfile();
+    return;
+  }
+  state.suggestions.unshift({id:"sg"+Date.now(),title,cat:document.getElementById("s-cat").value,body,email,
+    author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role},
+    status:"Nueva",votes:0,voted:false,createdAt:Date.now()});
+  save();
+  ["s-title","s-body","s-email"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("suggest-box").classList.add("hidden");
+  renderSuggestions();renderStats();
+}
+
+function voteSuggestion(id){
+  const s=state.suggestions.find(x=>x.id===id);
+  if(!s)return;
+  if(s.voted){s.voted=false;s.votes=Math.max(0,s.votes-1);}
+  else{s.voted=true;s.votes++;}
+  save();renderSuggestions();
+}
+
+function setSuggStatus(id){
+  const s=state.suggestions.find(x=>x.id===id);
+  if(!s)return;
+  const cur=SUGG_STATUS.findIndex(x=>x[0]===s.status);
+  const next=SUGG_STATUS[(cur+1)%SUGG_STATUS.length][0];
+  s.status=next;save();renderSuggestions();
+}
+
+function renderSuggestions(){
+  const grid=document.getElementById("suggestions-grid");
+  const list=(state.suggestions||[]).sort((a,b)=>b.createdAt-a.createdAt);
+  if(list.length===0){grid.innerHTML='<div class="empty">Aún no hay sugerencias. ¡Sé el primero en proponer una idea!</div>';return;}
+  grid.innerHTML=list.map(s=>`
+    <div class="sugg-card">
+      <div class="sugg-head">
+        <span class="sugg-title">${esc(s.title)}</span>
+        <button class="vote-btn ${s.voted?"on":""}" onclick="voteSuggestion('${s.id}')"
+          aria-label="Votar sugerencia, ${s.votes} votos" title="Votar">👍</button>
+      </div>
+      <div class="sugg-votes">${s.votes} voto${s.votes===1?"":"s"}</div>
+      <span class="sugg-cat">${esc(s.cat)}</span>
+      <p style="font-size:.9rem;line-height:1.6">${esc(s.body)}</p>
+      <div class="sugg-meta">
+        <span class="author"><span class="dot" style="background:${SECTOR_COLORS[s.author.sector]}"></span>
+          ${esc(s.author.name)} · ${esc(s.author.role||s.author.sector)}</span>
+        <span>${timeAgo(s.createdAt)}</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        ${suggStatusBadge(s.status)}
+        <span style="font-size:.75rem;color:var(--muted)">Estado:</span>
+        <select class="status-select" onchange="setSuggStatusFromSelect('${s.id}',this.value)" aria-label="Cambiar estado de la sugerencia">
+          ${SUGG_STATUS.map(st=>`<option ${st[0]===s.status?"selected":""}>${st[0]}</option>`).join("")}
+        </select>
+      </div>
+    </div>`).join("");
+}
+function setSuggStatusFromSelect(id,val){
+  const s=state.suggestions.find(x=>x.id===id);
+  if(s){s.status=val;save();renderSuggestions();}
+}
+
+// ============ CONTACTO ============
+function renderContact(){
+  const link=document.getElementById("contact-email-link");
+  if(link){link.href="mailto:"+CONTACT_EMAIL;link.textContent=CONTACT_EMAIL;}
+}
+function sendContact(){
+  const name=document.getElementById("c-name").value.trim();
+  const email=document.getElementById("c-email").value.trim();
+  const subject=document.getElementById("c-subject").value.trim()||"Mensaje desde Saber y Hacer";
+  const msg=document.getElementById("c-msg").value.trim();
+  const status=document.getElementById("contact-status");
+  if(!name||!email||!msg){status.style.color="#dc2626";status.textContent="⚠️ Completa tu nombre, email y mensaje.";return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.style.color="#dc2626";status.textContent="⚠️ El email no parece válido.";return;}
+  // Construir un correo (mailto) con el mensaje precargado
+  const body="Hola,\n\n"+msg+"\n\n— "+name+" ("+email+")";
+  const mailto="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  window.location.href=mailto;
+  status.style.color="#166534";
+  status.textContent="✅ Mensaje preparado. Se abrirá tu correo con el mensaje. Si no se abre, escribe a "+CONTACT_EMAIL;
 }
 
 let currentDept=null, chatHistory={};
@@ -768,9 +1263,11 @@ function openDept(id){
     <div id="chat-messages"></div>
     <div class="chat-quick" id="chat-quick"></div>
     <div class="chat-input">
-      <input type="text" id="chat-text" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="voice-btn" id="chat-mic" title="Hablar con el bot (voz)" aria-label="Hablar con el bot usando el micrófono" onclick="chatMic()">🎤</button>
+      <input type="text" id="chat-text" placeholder="Escribe o habla tu mensaje..." aria-label="Escribe tu mensaje al bot" onkeydown="if(event.key==='Enter')sendChat()">
       <button class="btn" onclick="sendChat()">Enviar</button>
-    </div>`;
+    </div>
+    <p style="font-size:.72rem;color:var(--muted);margin-top:6px">💡 Puedes escribir tu mensaje o pulsar 🎤 para hablar. Los mensajes del bot tienen botón 🔊 Leer.</p>`;
   document.getElementById("chat-quick").innerHTML=
     d.bot.quick.map(q=>`<button onclick="quickChat('${esc(q)}')">${esc(q)}</button>`).join("");
   const msgs=document.getElementById("chat-messages");
@@ -791,8 +1288,38 @@ function addChatMsg(role,text){
   if(!msgs)return;
   const div=document.createElement("div");
   div.className="msg "+(role==="bot"?"bot":"user");
-  div.textContent=text;
+  if(role==="bot"){
+    // En mensajes del bot: botón Leer y lectura automática si el modo voz está activado
+    div.innerHTML=`<span class="msg-text"></span><div><button class="read-btn" onclick="readAloud(this,'${esc(text).slice(0,40)}')" aria-label="Leer en voz alta este mensaje">🔊</button></div>`;
+    div.querySelector(".msg-text").textContent=text;
+    // Auto-leer si el modo voz está activo
+    if(voiceState.voiceReadOn){setTimeout(()=>{const b=div.querySelector(".read-btn");if(b)readAloud(b,text);},300);}
+  }else{
+    div.textContent=text;
+  }
   msgs.appendChild(div);
+}
+
+// Micrófono para hablar con el bot
+function chatMic(){
+  const input=document.getElementById("chat-text");
+  if(voiceState.recognizing){return;}
+  const r=getRecognition();
+  if(!r){
+    alert("Tu navegador no soporta reconocimiento de voz.\n\nPuedes escribir tu mensaje normalmente. Alternativamente, usa la lectura por voz (🔊) con un navegador compatible (por ejemplo, Chrome/Edge).");
+    return;
+  }
+  r.onresult=e=>{
+    const txt=e.results[0][0].transcript;
+    if(input){input.value=txt;}
+  };
+  r.onerror=e=>{
+    const msg={"no-speech":"No se ha detectado audio. Inténtalo de nuevo.","not-allowed":"Permiso de micrófono no concedido. Actívalo en tu navegador.","network":"Error de red. Revisa tu conexión.","service-not-allowed":"Servicio no disponible."}[e.error]||"No se pudo reconocer la voz.";
+    alert("⚠️ "+msg);
+  };
+  r.onend=()=>{voiceState.recognizing=false;updateMicBtn();};
+  voiceState.recognizing=true;updateMicBtn();
+  try{r.start();}catch(e){voiceState.recognizing=false;updateMicBtn();}
 }
 
 function scrollChat(){
@@ -800,18 +1327,62 @@ function scrollChat(){
   if(msgs)msgs.scrollTop=msgs.scrollHeight;
 }
 
+function formatResources(d){
+  const r=d.bot.resources||[];
+  if(r.length===0)return "";
+  const lines=r.map(x=>{
+    const tag=x.tipo==="interno"?"[interno]":"[externo]";
+    const link=x.url?` → ${x.url}`:"";
+    return `• ${x.label} ${tag}${link}`;
+  });
+  return "\n\n📎 Recursos útiles:\n"+lines.join("\n");
+}
+
 function botReply(text){
   const d=currentDept;
-  const t=text.toLowerCase();
+  const t=(" "+text.toLowerCase()+" ");
+
+  // 1) Saludos / despedidas — respuesta natural y abierta
+  if(/\b(hola|buenas|buenos|buenas tardes|buenos días|hey|hey|que tal|que tal|como estas|qué tal)\b/.test(t)&&t.length<40){
+    return `¡Hola! 😊 Qué gusto tenerte aquí en ${d.name}. Soy ${d.bot.name}. ${d.knowledge.split(".").slice(0,2).join(".")}.`+
+      `\n\nPuedo ayudarte con ${d.responsabilidades.join(", ")}. ¿Qué te preocupa o en qué puedo orientarte?`+formatResources(d);
+  }
+  if(/\b(gracias|muchas gracias|ok|vale|perfecto|encantado|genial|resoluto)\b/.test(t)&&t.length<40){
+    return `¡De nada! 😊 Me alegra ayudarte. Cualquier otra duda sobre ${d.name}, pregúntame sin dudar. Estoy aquí para lo que necesites.`+formatResources(d);
+  }
+
+  // 2) Intención de resolver un problema / situación — respuesta basada en conocimiento + recursos
+  const wantsSol=/\b(problema|solucionar|solucion|arreglar|resolver|como|cómo|que hago|qué hago|idea|consejo|ayuda|recomend|opcion|alternativa)\b/.test(t);
+
+  // 3) Emparejar palabras clave específicas (respuestas concretas)
   let best=null,bestScore=0;
   for(const item of d.bot.keywords){
     const score=item.k.reduce((a,w)=>a+(t.includes(w)?1:0),0);
     if(score>bestScore){bestScore=score;best=item;}
   }
-  if(best)return best.r;
-  return `Soy el bot director de ${d.name} (${d.bot.name}). Mi función: ${d.funcion}\n\n`+
-    `Puedo ayudarte con: ${d.responsabilidades.join(", ")}.\n`+
-    `Pregúntame sobre estas materias o usa los botones rápidos arriba.`;
+  if(best && bestScore>0){
+    let r=best.r;
+    // Flexible: si además pide resolver algo, añado criterio de acción
+    if(wantsSol && !/\b(Recursos útiles)/.test(r)){
+      r+=`\n\n🔍 Mi criterio para abordarlo: ${d.knowledge} A partir de ahí, oriento hacia la opción más práctica y fundamentada para tu caso.`;
+    }
+    return r+formatResources(d);
+  }
+
+  // 4) Respuesta ABIERTA y flexible — demostración de conocimiento + recursos
+  if(wantsSol){
+    return `Entiendo tu consulta 👍 Como ${d.bot.name} (${d.name}), te ayudo con criterio y flexibilidad.\n\n`+
+      `**Mi perspectiva:** ${d.knowledge}\n\n`+
+      `Para solucionar tu situación, mi recomendación es: primero identificar el objetivo concreto, luego aplicar el enfoque más adecuado y, si hace falta, apoyarme en recursos útiles (internos de la web o buenas prácticas externas).`+
+      formatResources(d)+
+      `\n\nSi me das un detalle más de lo que necesitas, te puedo ajustar una respuesta aún más concreta.`;
+  }
+
+  // 5) Pregunta genérica o fuera de tema — respuesta abierta, demostrando conocimiento
+  return `Buena pregunta 😊 Como ${d.bot.name} de ${d.name}, te respondo con criterio.\n\n`+
+    `**Mi conocimiento sobre el tema:** ${d.knowledge}\n\n`+
+    `Puedo ayudarte con ${d.responsabilidades.join(", ")}. Si tu consulta es más específica, explícame un poco más y te oriento con precisión.`+
+    formatResources(d);
 }
 
 function sendChat(){
@@ -848,6 +1419,7 @@ function openNews(id){
     <h3 style="margin-bottom:10px">${esc(n.title)}</h3>
     <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">Fuente: ${esc(n.source)}</p>
     <div class="body">${esc(n.summary)}</div>
+    <div style="margin-top:8px">${makeReadBtn(n.title+". "+n.summary)}</div>
     <a class="news-link" href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer nofollow">Leer la noticia completa ↗</a>
     <div style="margin-top:16px">
       <button class="btn ghost" style="width:100%" onclick="document.getElementById('news-modal').classList.add('hidden')">Cerrar</button>
@@ -856,41 +1428,24 @@ function openNews(id){
 }
 
 function showTab(tab){
-  const foro=document.getElementById("view-board");
-  const offers=document.getElementById("view-offers");
-  const news=document.getElementById("view-news");
-  const dept=document.getElementById("view-departments");
+  const views=["view-board","view-offers","view-news","view-departments","view-suggestions","view-contact"];
   const tabs=document.querySelectorAll(".tab");
+  const idx=["foro","ofertas","noticias","departamentos","suggestions","contact"].indexOf(tab);
   tabs.forEach(t=>t.classList.remove("active"));
-  if(tab==="ofertas"){
-    tabs[1].classList.add("active");
-    foro.classList.add("hidden");offers.classList.remove("hidden");news.classList.add("hidden");dept.classList.add("hidden");
-    document.getElementById("compose-box").classList.add("hidden");
-    closeChat();
-    renderOffers();
-  }else if(tab==="noticias"){
-    tabs[2].classList.add("active");
-    foro.classList.add("hidden");offers.classList.add("hidden");news.classList.remove("hidden");dept.classList.add("hidden");
-    document.getElementById("compose-box").classList.add("hidden");
-    document.getElementById("offer-box").classList.add("hidden");
-    closeChat();
-    renderNews();
-    fetchNews(false);
-  }else if(tab==="departamentos"){
-    tabs[3].classList.add("active");
-    foro.classList.add("hidden");offers.classList.add("hidden");news.classList.add("hidden");dept.classList.remove("hidden");
-    document.getElementById("compose-box").classList.add("hidden");
-    document.getElementById("offer-box").classList.add("hidden");
-    closeChat();
-    renderDepartments();
-  }else{
-    tabs[0].classList.add("active");
-    offers.classList.add("hidden");news.classList.add("hidden");dept.classList.add("hidden");foro.classList.remove("hidden");
-    document.getElementById("compose-box").classList.add("hidden");
-    document.getElementById("offer-box").classList.add("hidden");
-    closeChat();
-    renderBoard();
-  }
+  if(idx>=0)tabs[idx].classList.add("active");
+  // Ocultar todas las vistas y cerrar compuestos/chat
+  views.forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById("compose-box").classList.add("hidden");
+  document.getElementById("offer-box").classList.add("hidden");
+  document.getElementById("suggest-box").classList.add("hidden");
+  closeChat();
+  // Mostrar y renderizar la vista correspondiente
+  if(tab==="ofertas"){document.getElementById("view-offers").classList.remove("hidden");renderOffers();}
+  else if(tab==="noticias"){document.getElementById("view-news").classList.remove("hidden");renderNews();fetchNews(false);}
+  else if(tab==="departamentos"){document.getElementById("view-departments").classList.remove("hidden");renderDepartments();}
+  else if(tab==="suggestions"){document.getElementById("view-suggestions").classList.remove("hidden");renderSuggestions();}
+  else if(tab==="contact"){document.getElementById("view-contact").classList.remove("hidden");renderContact();}
+  else{document.getElementById("view-board").classList.remove("hidden");renderBoard();}
 }
 
 function goBoard(){document.getElementById("view-detail").classList.add("hidden");
@@ -910,7 +1465,8 @@ function addPost(){
   state.posts.unshift({id:"p"+Date.now(),title,body,
     sector:document.getElementById("p-sector").value,
     priority:document.getElementById("p-priority").value,
-    status:"Abierto",author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role},
+    status:"Abierto",author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role,
+      email:state.profile.email,bio:state.profile.bio,aportar:state.profile.aportar||[]},
     createdAt:Date.now(),replies:[]});
   save();
   document.getElementById("p-title").value="";document.getElementById("p-body").value="";
@@ -922,7 +1478,8 @@ function addReply(){
   const text=document.getElementById("reply-text").value.trim();
   if(!text){alert("Escribe tu respuesta.");return;}
   p.replies.push({id:"r"+Date.now(),type:document.getElementById("reply-type").value,body:text,
-    author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role},createdAt:Date.now()});
+    author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role,
+      email:state.profile.email,bio:state.profile.bio,aportar:state.profile.aportar||[]},createdAt:Date.now()});
   save();document.getElementById("reply-text").value="";renderDetail();renderStats();renderBoard();
 }
 function addOffer(){
@@ -953,12 +1510,65 @@ function openOffer(id){
   document.getElementById("offer-modal").classList.remove("hidden");
   renderOfferDetail(o);
 }
+function populateAportar(){
+  const box=document.getElementById("u-aportar");
+  const saved=state.profile&&state.profile.aportar?state.profile.aportar:[];
+  box.innerHTML=APORTAR.map(a=>
+    `<span class="chip ${saved.includes(a.id)?"on":""}" data-id="${a.id}" onclick="toggleAportar('${a.id}')">${a.label}</span>`
+  ).join("");
+}
+function toggleAportar(id){
+  const chip=event.currentTarget;
+  const saved=state.profile&&state.profile.aportar?state.profile.aportar:[];
+  const arr=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+  if(chip)chip.classList.toggle("on");
+  state.profile=state.profile||{};
+  state.profile.aportar=arr;
+}
+
+function renderProfileBadge(){
+  const btn=document.getElementById("btn-profile");
+  if(!btn)return;
+  const p=state.profile;
+  if(p&&p.name){
+    btn.classList.add("is-profile");
+    const ini=(p.name||"?").trim().charAt(0).toUpperCase();
+    btn.innerHTML=`<span class="profile-avatar">${esc(ini)}</span>${esc(p.name)}`;
+  }else{
+    btn.classList.remove("is-profile");
+    btn.innerHTML="👤 Mi perfil";
+  }
+}
+
+function openProfile(){
+  const p=state.profile;
+  document.getElementById("p-modal-title").textContent=p?"👤 Editar mi perfil":"👤 Registro de perfil";
+  document.getElementById("u-name").value=p?p.name:"";
+  document.getElementById("u-sector").value=p?p.sector:"Educación";
+  document.getElementById("u-role").value=p?p.role:"";
+  document.getElementById("u-email").value=p?(p.email||""):"";
+  document.getElementById("u-bio").value=p?(p.bio||""):"";
+  document.getElementById("u-check").checked=true;
+  populateRoles();
+  populateAportar();
+  document.getElementById("profile-modal").classList.remove("hidden");
+}
+
 function setProfile(){
   const name=document.getElementById("u-name").value.trim();
+  const sector=document.getElementById("u-sector").value;
+  const role=document.getElementById("u-role").value.trim();
+  const email=document.getElementById("u-email").value.trim();
+  const bio=document.getElementById("u-bio").value.trim();
   if(!name){alert("Indica tu nombre o apodo.");return;}
-  state.profile={name,sector:document.getElementById("u-sector").value,role:document.getElementById("u-role").value.trim()};
+  if(!role){alert("Indica tu especialidad (elige de la lista o escribe la tuya).");return;}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("El email no parece válido. Revisalo o déjalo vacío.");return;}
+  if(!document.getElementById("u-check").checked){alert("Debes confirmar que aceptas que tus datos aparezcan en tus publicaciones.");return;}
+  const aportar=state.profile&&state.profile.aportar?state.profile.aportar:[];
+  state.profile={name,sector,role,email,bio,aportar};
   save();
   document.getElementById("profile-modal").classList.add("hidden");
+  renderProfileBadge();
   renderStats();renderBoard();renderOffers();
 }
 function populateRoles(){
@@ -969,15 +1579,16 @@ function populateRoles(){
 
 document.getElementById("u-sector").addEventListener("change",populateRoles);
 document.getElementById("btn-compose").addEventListener("click",()=>{
-  if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();return;}
+  if(!state.profile){openProfile();return;}
   document.getElementById("compose-box").classList.remove("hidden");
   document.getElementById("compose-box").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("btn-offer").addEventListener("click",()=>{
-  if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();return;}
+  if(!state.profile){openProfile();return;}
   document.getElementById("offer-box").classList.remove("hidden");
   document.getElementById("offer-box").scrollIntoView({behavior:"smooth"});
 });
+document.getElementById("btn-suggest").addEventListener("click",toggleSuggestBox);
 document.getElementById("search").addEventListener("input",e=>{filters.q=e.target.value;renderBoard();});
 document.getElementById("filter-sector").addEventListener("change",e=>{filters.sector=e.target.value;renderBoard();});
 document.getElementById("filter-status").addEventListener("change",e=>{filters.status=e.target.value;renderBoard();});
@@ -1001,11 +1612,26 @@ document.getElementById("btn-export").addEventListener("click",()=>{
 document.getElementById("offer-modal").addEventListener("click",e=>{
   if(e.target.id==="offer-modal")document.getElementById("offer-modal").classList.add("hidden");
 });
+// ============ ACCesibilidad: wiring del toolbar ============
+document.getElementById("a11y-font-up").addEventListener("click",()=>setFontScale(0.1));
+document.getElementById("a11y-font-down").addEventListener("click",()=>setFontScale(-0.1));
+document.getElementById("a11y-easy").addEventListener("click",toggleEasy);
+document.getElementById("a11y-contrast").addEventListener("click",toggleContrast);
+document.getElementById("a11y-reduce").addEventListener("click",toggleReduce);
+document.getElementById("a11y-voice").addEventListener("click",()=>{
+  if(voiceState.speaking)stopSpeak();
+  else if(voiceState.voiceReadOn){voiceState.voiceReadOn=false;updateA11yBtns();}
+  else{voiceState.voiceReadOn=true;alert("Modo lectura en voz alta activado.\n\nHaz clic en cualquier botón 🔊 “Leer” junto al contenido para que te lo lean.\nPara detener la lectura, vuelve a pulsar este botón 🔊.");}
+  updateA11yBtns();
+});
+// Cargar voces (algunas navegadores las cargan de forma asíncrona)
+if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=()=>{};}
 
 seed();
 populateRoles();
-if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();}
-renderStats();renderBoard();renderOffers();renderNews();renderDepartments();
+renderProfileBadge();
+if(!state.profile)openProfile();
+renderStats();renderBoard();renderOffers();renderNews();renderDepartments();renderSuggestions();
 </script>
 </body>
 </html>
