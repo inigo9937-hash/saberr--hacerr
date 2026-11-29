@@ -99,6 +99,35 @@
   .news-link{color:var(--brand);text-decoration:none;font-weight:600;font-size:.85rem;display:inline-block;margin-top:8px}
   footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px}
   .empty{text-align:center;color:var(--muted);padding:40px 0;grid-column:1/-1}
+  .dept-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;
+        box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .12s}
+  .dept-card:hover{transform:translateY(-2px)}
+  .dept-head{display:flex;align-items:center;gap:12px}
+  .dept-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+        font-size:1.5rem;flex:none;color:#fff}
+  .dept-card h3{font-size:1.05rem;line-height:1.2}
+  .dept-card p{font-size:.84rem;color:var(--muted);flex:1;display:-webkit-box;-webkit-line-clamp:3;
+        -webkit-box-orient:vertical;overflow:hidden}
+  .dept-bot-tag{font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:#1d4ed8;align-self:flex-start}
+  .chat-modal{max-height:85vh;display:flex;flex-direction:column;max-width:560px}
+  .chat-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  .chat-bot-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex:none}
+  .chat-bot-name{font-weight:700;font-size:1rem;line-height:1.2}
+  .chat-bot-role{font-size:.75rem;color:var(--muted)}
+  .chat-close{margin-left:auto;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1}
+  #chat-messages{min-height:220px;max-height:40vh;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;
+        background:#f8fafc;border-radius:10px;margin:12px 0}
+  .msg{max-width:85%;padding:9px 13px;border-radius:14px;font-size:.88rem;line-height:1.5;white-space:pre-wrap}
+  .msg.bot{background:#fff;border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .chat-quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chat-quick button{font-size:.76rem;padding:6px 11px;border-radius:999px;background:var(--brand-soft);color:#1d4ed8;
+        border:1px solid transparent;cursor:pointer}
+  .chat-quick button:hover{background:#bfdbfe}
+  .chat-input{display:flex;gap:8px}
+  .chat-input input{flex:1}
+  .chat-input .btn{padding:9px 16px}
+  @media(max-width:560px){.chat-modal{max-width:100%}}
 </style>
 </head>
 <body>
@@ -147,6 +176,7 @@
     <button class="tab active" onclick="showTab('foro')">🗣️ Foro de colaboración</button>
     <button class="tab" onclick="showTab('ofertas')">💼 Ofertas de empleo</button>
     <button class="tab" onclick="showTab('noticias')">📰 Noticias semanales</button>
+    <button class="tab" onclick="showTab('departamentos')">🏢 Departamentos</button>
   </div>
 
   <!-- ============ VISTA FORO ============ -->
@@ -222,6 +252,16 @@
     </div>
     <div id="news-status" style="font-size:.82rem;color:var(--muted);margin-bottom:14px"></div>
     <div class="grid" id="news-grid"></div>
+  </div>
+
+  <!-- ============ VISTA DEPARTAMENTOS ============ -->
+  <div id="view-departments" class="hidden">
+    <div class="notice">
+      <b>🏢 Departamentos con bots directores:</b> cada departamento organiza una área de la web y está dirigido por un
+      <b>bot asistente</b>. Haz clic en un departamento para abrir un chat con su bot y resolver dudas, pedir orientación
+      o saber cómo actúa en esa área. Los bots responden según la función de cada departamento.
+    </div>
+    <div class="grid" id="dept-grid"></div>
   </div>
 
   <!-- ============ VISTA DETALLE FORO ============ -->
@@ -316,6 +356,11 @@
     <div class="modal" id="news-modal-content"></div>
   </div>
 
+  <!-- ============ MODAL CHAT BOT DEPARTAMENTO ============ -->
+  <div id="chat-modal" class="modal-back hidden">
+    <div class="modal chat-modal" id="chat-modal-content"></div>
+  </div>
+
   <!-- ============ MODAL PERFIL ============ -->
   <div id="profile-modal" class="modal-back hidden">
     <div class="modal">
@@ -355,6 +400,96 @@ const ROLES={
 
 let state=JSON.parse(localStorage.getItem("foro_state")||"null")||{profile:null,posts:[],offers:[]};
 let currentId=null, filters={sector:"",status:"",q:""}, of={sector:"",modality:"",q:""}, newsFilter={sector:"",q:""};
+
+// ============ DEPARTAMENTOS CON BOTS DIRECTORES ============
+// Cada departamento tiene: id, nombre, icono, color, funcion, responsabilidades,
+// y un bot director con nombre, rol y un motor de respuestas por palabras clave.
+const DEPARTMENTS=[
+  {id:"moderacion",name:"Moderación y Normativa",icon:"🛡️",color:"#7c3aed",
+   funcion:"Revisa el contenido, aplica las normas y mantiene el foro seguro y ordenado.",
+   responsabilidades:["Revisar publicaciones y respuestas","Aplicar las normas de la comunidad","Gestionar reportes","Mantener el clima de respeto"],
+   bot:{name:"Moderador",icon:"🛡️",color:"#7c3aed",role:"Bot director de Moderación",
+     greeting:"Soy el bot director de Moderación 🛡️. Me encargo de mantener el foro ordenado, seguro y dentro de las normas. ¿En qué puedo ayudarte? Puedes preguntar sobre normas, reportar contenido o pedir orientación para publicar.",
+     quick:["Normas del foro","Cómo reportar contenido","¿Puedo publicar esto?","Reglas de empleo"],
+     keywords:[
+       {k:["norma","reglas","normativa","prohibido","permitido"],r:"Las normas del foro son: 1) Respeto mutuo, sin descalificaciones. 2) Contenido real y lícito. 3) Ofertas solo de empleo real (contrato válido, sin discriminación). 4) No se permite spam ni contenido no relacionado con Educación, Salud, Inclusión o Nutrición. Si ves una infracción, usa la opción de reporte."},
+       {k:["report","reportar","denunciar","inapropiado"],r:"Para reportar contenido: en la publicación o respuesta que quieras reportar, busca el botón o menú 'Reportar'. Indica el motivo (ofensa, spam, oferta no real, discriminación). El equipo de Moderación lo revisará. Gracias por ayudar a mantener el foro seguro."},
+       {k:["puedo","permitido","prohibido","publicar","enviar"],r:"Puedes publicar problemas, respuestas y ofertas de empleo reales. Lo que NO se permite: contenido ofensivo, spam, ofertas falsas o con requisitos discriminatorios, y temas fuera de los sectores de la web. Si dudas sobre una publicación, mejor consulta primero aquí."},
+       {k:["empleo","oferta","contrato","laboral"],r:"Sobre ofertas de empleo: deben ser reales, con contrato legalmente válido, lenguaje neutro y sin requisitos discriminatorios (edad, sexo, raza, creencias). Publicar ofertas no necesita licencia, pero la intermediación laboral sí requiere autorización (RD 1796/2010)."},
+       {k:["spam","propaganda","publicidad"],r:"El spam y la publicidad no autorizada no se permiten. Las publicaciones deben aportar valor al foro. Si detectas spam, reporta la publicación y Moderación la eliminará."},
+       {k:["gracias","ok","vale","perfecto"],r:"De nada 🛡️. Estoy aquí para mantener el foro ordenado y seguro. Cualquier duda sobre normas o reportes, pregúntame."}
+     ]}},
+  {id:"usuarios",name:"Atención al Usuario",icon:"🤝",color:"#2563eb",
+   funcion:"Atiende a los usuarios, resuelve dudas de uso y guía a los nuevos especialistas.",
+   responsabilidades:["Resolver dudas de navegación","Guiar a nuevos usuarios","Ayuda con el perfil","Explicar las funcionalidades"],
+   bot:{name:"Asistente",icon:"🤝",color:"#2563eb",role:"Bot director de Atención al Usuario",
+     greeting:"Hola, soy el bot director de Atención al Usuario 🤝. Estoy aquí para ayudarte a usar la web: crear tu perfil, publicar, navegar o resolver cualquier duda. ¿Qué necesitas?",
+     quick:["Cómo crear mi perfil","Cómo publicar un problema","Cómo navegar","Cómo ver ofertas"],
+     keywords:[
+       {k:["perfil","registro","quien soy","datos"],r:"Para crear tu perfil: al entrar te pedirá nombre, sector (Educación, Salud, Inclusión, Nutrición o Otro) y especialidad. Puedes elegir de la lista sugerida o escribir tu propia. El perfil define cómo apareces en el foro y las ofertas."},
+       {k:["publicar","problema","pregunta","crear","escribir"],r:"Para publicar un problema: ve a la pestaña 'Foro', clica '+ Publicar problema', escribe título, descripción, elige sector y prioridad, y publica. Luego la comunidad te responde, etiquetando sus respuestas como Conocimiento o Práctica."},
+       {k:["navegar","como usar","funcionalidades","como"],r:"La web tiene 4 pestañas: 🗣️ Foro (problemas y respuestas), 💼 Ofertas de empleo, 📰 Noticias semanales (actualizadas automáticamente) y 🏢 Departamentos (con los bots). Usa los filtros y la búsqueda para encontrar lo que busques."},
+       {k:["oferta","empleo","ver ofertas","buscar empleo"],r:"Para ver ofertas: ve a la pestaña 'Ofertas de empleo'. Puedes filtrar por sector y modalidad (presencial, remoto, híbrido) y buscar por texto. Para publicar una, clica '+ Publicar oferta' y cumple los requisitos de veracidad y legalidad."},
+       {k:["noticia","actualizar","rss","fuente"],r:"La sección de Noticias se actualiza automáticamente vía RSS: al abrirla carga las noticias clasificadas por sector. Puedes forzar una recarga con el botón 'Actualizar noticias'. Si el servidor no está disponible, muestra noticias de ejemplo guardadas localmente."},
+       {k:["gracias","ok","vale","perfecto","encantado"],r:"Encantado de ayudarte 🤝. Estoy aquí para lo que necesites para usar la web. Si tienes otra duda, pregúntame."}
+     ]}},
+  {id:"inclusion",name:"Inclusión y Accesibilidad",icon:"♿",color:"#0d9488",
+   funcion:"Orienta sobre prácticas inclusivas y accesibilidad en todos los ámbitos.",
+   responsabilidades:["Guía sobre inclusión educativa","Accesible y diseño inclusivo","Apoyo a necesidades diversas","Recursos de accesibilidad"],
+   bot:{name:"Asesor de Inclusión",icon:"♿",color:"#0d9488",role:"Bot director de Inclusión y Accesibilidad",
+     greeting:"Hola, soy el bot director de Inclusión y Accesibilidad ♿. Ayudo a diseñar entornos, recursos y prácticas que incluyan a todas las personas, sin excluir a nadie. ¿En qué puedo ayudarte?",
+     quick:["Inclusión en el aula","Acceso para discapacidad","Apoyo a NESE","Ajustes razonables"],
+     keywords:[
+       {k:["aula","colegio","educacion","estudiante","alumno"],r:"La inclusión en el aula se basa en adaptar el entorno y los apoyos, no en excluir. Estrategias: planes individualizados, apoyos visuales, adaptaciones curriculares y trabajo en equipo (docente, orientación, familia). La exclusión nunca es la solución; lo correcto es ajustar el apoyo."},
+       {k:["accesible","accesibilidad","discapacidad","visual","motilidad","cognitiva"],r:"La accesibilidad universal cubre lo físico, cognitivo y sensorial: texto alternativo, contraste, lectura fácil, rutas accesibles, formatos adaptables y comunicación alternativa. Es un derecho, no un añadido. La Ley 4/2026 refuerza la accesibilidad universal como derecho."},
+       {k:["nese","apoyo","necesidades","especiales","educativo"],r:"Las Necesidades Específicas de Apoyo Educativo (NESE) se abordan con un plan individual: adaptaciones curriculares, apoyos específicos, y coordinación entre docente, orientación, familia y, si es necesario, profesionales externos. La inclusión implica ajustar el apoyo, no retirar al alumno."},
+       {k:["ajuste","razonable","empleo","trabajo","adaptar"],r:"Los ajustes razonables son las modificaciones necesarias para que una persona con discapacidad pueda ejercer sus derechos en igualdad de condiciones. En el empleo: adaptar herramientas, flexibilizar organización, medios accesibles. La Ley 4/2026 refuerza este marco."},
+       {k:["emocion","emociones","salud mental","psicologico"],r:"La inclusión también es emocional. Acompañar las emociones, regular afectos y prevenir el acoso son parte de un entorno inclusivo. Los psicólogos y terapeutas son expertos en emociones, clave para el bienestar e la inclusión."},
+       {k:["gracias","ok","vale","perfecto"],r:"De nada ♿. Recuerda: inclusión es adaptar el entorno y los apoyos para que todos participen. Cualquier duda sobre accesibilidad o apoyo, pregúntame."}
+     ]}},
+  {id:"noticias",name:"Noticias y Actualización",icon:"📰",color:"#dc2626",
+   funcion:"Gestiona la sección de noticias y explica su funcionamiento y selección.",
+   responsabilidades:["Supervisar las noticias","Clasificación por sector","Fuentes de referencia","Actualización automática"],
+   bot:{name:"Curador de Noticias",icon:"📰",color:"#dc2626",role:"Bot director de Noticias y Actualización",
+     greeting:"Soy el bot director de Noticias y Actualización 📰. Cuido que la sección traiga la actualidad relevante y clasificada por sector para los especialistas. ¿Quieres saber cómo funciona o sobre alguna noticia?",
+     quick:["Cómo se actualiza","De dónde salen","Sectores que cubre","Cómo clasifica"],
+     keywords:[
+       {k:["actualiza","actualizar","cadencia","semanal","automatico","rss"],r:"La sección se actualiza automáticamente: el servidor fetchea feeds RSS en vivo y clasifica las noticias por sector. Al abrir la pestaña se cargan las noticias actuales. También hay un botón 'Actualizar noticias' para refrescar manualmente. Se recargan cada cierto tiempo (cache) para no saturar las fuentes."},
+       {k:["fuente","de donde","origen","rtve","sanidad","medio"],r:"Las noticias salen de fuentes de referencia: 20minutos (general, salud, ciencia, actualidad) y, en la versión con seed, RTVE y Ministerio de Sanidad. El servidor lee los RSS, extrae título, resumen, fecha y enlace, y elimina duplicados."},
+       {k:["sector","educacion","salud","inclusion","nutricion","clasifica"],r:"Cada noticia se clasifica por sector (Educación, Salud, Inclusión, Nutrición, u Otro) usando palabras clave, con mayor peso al título. Si no encaja claramente en uno, va a 'Otro'. Así cada especialista puede filtrar las noticias de su área."},
+       {k:["no hay","vacio","error","falla","no carga"],r:"Si no cargan noticias, puede ser que las fuentes RSS estén temporalmente inaccesibles o el servicio esté en despertar. Pulsa 'Actualizar noticias' o espera un momento. La web muestra noticias de ejemplo guardadas localmente como respaldo."},
+       {k:["agregar","sumar","fuente","otra","mejorar"],r:"Se pueden añadir más fuentes RSS editando la lista FEEDS en server.py. También se puede refinar el clasificador con más palabras clave por sector. Lo ideal es usar fuentes fiables y de referencia para mantener la calidad."},
+       {k:["gracias","ok","vale","perfecto"],r:"De nada 📰. Estoy aquí para explicar cómo funciona la sección y mantenerla actualizada. Cualquier duda, pregúntame."}
+     ]}},
+  {id:"empleo",name:"Empleo y Oportunidades",icon:"💼",color:"#16a34a",
+   funcion:"Atiende la sección de empleo, explica normas y orienta en la publicación de ofertas.",
+   responsabilidades:["Gestión de ofertas","Explicar normativa laboral","Orientar a candidatos y empresas","Verificación de ofertas reales"],
+   bot:{name:"Director de Empleo",icon:"💼",color:"#16a34a",role:"Bot director de Empleo y Oportunidades",
+     greeting:"Soy el bot director de Empleo y Oportunidades 💼. Ayudo con la sección de ofertas: cómo publicar, qué normas cumplir y cómo revisar ofertas. ¿En qué puedo ayudarte?",
+     quick:["Cómo publicar una oferta","Licencias y normativa","Ofertas permitidas","Cómo ver ofertas"],
+     keywords:[
+       {k:["publicar","oferta","crear","agregar","publicar oferta"],r:"Para publicar una oferta: ve a la pestaña 'Ofertas de empleo', clica '+ Publicar oferta' y completa: puesto, centro, ubicación, sector, modalidad, contrato, salario (opcional), descripción y contacto.  debes confirmar que es una oferta real y legalmente válida."},
+       {k:["licencia","permiso","autorizacion","normativa","legal","ley"],r:"Publicar ofertas de empleo en un portal no exige licencia específica. Lo que sí requiere autorización es actuar como agencia de colocación (intermediación laboral), conforme al RD 1796/2010. Las ofertas deben ser reales, con contrato válido y sin discriminación."},
+       {k:["permitido","prohibido","que se puede","no se puede","reglas"],r:"Ofertas permitidas: puestos reales con contrato legalmente válido, info veraz, lenguaje neutro. No permitidas: ofertas falsas, con inversión requerida al candidato, piramidales, o con requisitos discriminatorios (edad, sexo, raza, creencias)."},
+       {k:["ver","consultar","buscar","ofertas","empleo"],r:"Para ver ofertas: pestaña 'Ofertas de empleo'. Filtra por sector y modalidad (presencial, remoto, híbrido) y usa la búsqueda por texto. Cada oferta muestra centro, ubicación, contrato, salario y descripción; al hacer clic se abre el detalle."},
+       {k:["candidato","cv","seleccion","postular","solicitar"],r:"Como candidato, usa los filtros y la búsqueda para encontrar ofertas de tu sector. En la oferta encontrarás la descripción y el contacto. Las ofertas reales incluyen condiciones claras y contrato válido."},
+       {k:["gracias","ok","vale","perfecto"],r:"De nada 💼. Estoy aquí para orientar con la sección de empleo. Cualquier duda sobre publicar o normativa, pregúntame."}
+     ]}},
+  {id:"conocimiento",name:"Conocimiento y Práctica",icon:"📚",color:"#0891b2",
+   funcion:"Explica y promueve la distinción entre conocimiento (teoría) y práctica (experiencia).",
+   responsabilidades:["Etiquetar Conocimiento vs Práctica","Guía sobre la metodología","Reforzar teoría-práctica","Curar respuestas de referencia"],
+   bot:{name:"Director Conocimiento-Práctica",icon:"📚",color:"#0891b2",role:"Bot director de Conocimiento y Práctica",
+     greeting:"Soy el bot director de Conocimiento y Práctica 📚. Mi función es que la distinción entre teoría y práctica esté presente y se use bien en el foro. ¿En qué puedo ayudarte?",
+     quick:["Qué es Conocimiento","Qué es Práctica","Por qué distinguir","Cómo responder"],
+     keywords:[
+       {k:["conocimiento","teoria","evidencia","estudio","concepto"],r:"El **Conocimiento** es la parte teórica y basada en evidencia: lo que dicen las guías, los estudios, la literatura y la teoría. En el foro se etiqueta así las respuestas que aportan fundamento, fundamentación o evidencia."},
+       {k:["practica","práctica","experiencia","resultado","lo que hice"],r:"La **Práctica** es la experiencia y el resultado: lo que realmente se ha implementado, con qué resultado y cómo se adaptó a la realidad. Se etiqueta así las respuestas basadas en experiencias concretas, casos reales y resultados observados."},
+       {k:["diferencia","por que","distincion","diferir","both","ambos"],r:"Distinguimos ambas porque la unión entre teoría y práctica es la esencia de 'Saber y Hacer'. El Conocimiento aporta el fundamento; la Práctica aporta la realidad y los resultados. Ambas retroalimentan: la práctica nutre la teoría y la teoría guía la práctica."},
+       {k:["responder","como responder","etiqueta","participar"],r:"Para responder bien: elige en el desplegable si tu respuesta es 'Conocimiento' o 'Práctica' antes de publicar. Si aportas fundamento o evidencia, usa Conocimiento. Si cuentas tu experiencia o resultado, usa Práctica. Así la comunidad entiende el tipo de aportación."},
+       {k:["metodo","metodologia","como","aprender","enseñar"],r:"La metodología ideal: empezar por el Conocimiento (qué dice la teoría/evidencia), aplicar la Práctica (qué se hizo y resultado), y reflexionar sobre ambas. Este ciclo (teoría → práctica → reflexión) es la base del aprendizaje en el foro."},
+       {k:["gracias","ok","vale","perfecto"],r:"De nada 📚. Recuerda: Conocimiento = teoría/evidencia; Práctica = experiencia/resultado. Ambas son esenciales. Cualquier duda, pregúntame."}
+     ]}}
+];
 
 function save(){localStorage.setItem("foro_state",JSON.stringify(state));}
 
@@ -473,7 +608,8 @@ function renderStats(){
      <div class="stat"><b>${solved}</b>resueltos</div>
      <div class="stat"><b>${sectors.size}</b>sectores en el foro</div>
      <div class="stat"><b>${offers.length}</b>ofertas de empleo</div>
-     <div class="stat"><b>${(state.news||[]).length}</b>noticias semanales</div>`;
+     <div class="stat"><b>${(state.news||[]).length}</b>noticias semanales</div>
+     <div class="stat"><b>${DEPARTMENTS.length}</b>departamentos con bots</div>`;
 }
 
 function renderBoard(){
@@ -598,6 +734,112 @@ async function fetchNews(manual){
   }
 }
 
+function renderDepartments(){
+  const grid=document.getElementById("dept-grid");
+  grid.innerHTML=DEPARTMENTS.map(d=>`
+    <div class="dept-card" onclick="openDept('${d.id}')">
+      <div class="dept-head">
+        <span class="dept-icon" style="background:${d.color}">${d.icon}</span>
+        <h3>${esc(d.name)}</h3>
+      </div>
+      <p>${esc(d.funcion)}</p>
+      <div class="dept-bot-tag">🤖 Bot director: ${esc(d.bot.name)}</div>
+      <div class="meta"><span>Responsabilidades: ${d.responsabilidades.length}</span><span>Haz clic para chatear →</span></div>
+    </div>`).join("");
+}
+
+let currentDept=null, chatHistory={};
+
+function openDept(id){
+  const d=DEPARTMENTS.find(x=>x.id===id);
+  if(!d)return;
+  currentDept=d;
+  if(!chatHistory[id]) chatHistory[id]=[];
+  const content=document.getElementById("chat-modal-content");
+  content.innerHTML=`
+    <div class="chat-top">
+      <span class="chat-bot-icon" style="background:${d.color}">${d.bot.icon}</span>
+      <div>
+        <div class="chat-bot-name">${esc(d.bot.name)}</div>
+        <div class="chat-bot-role">${esc(d.bot.role)} · ${esc(d.name)}</div>
+      </div>
+      <button class="chat-close" onclick="closeChat()">&times;</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="chat-quick" id="chat-quick"></div>
+    <div class="chat-input">
+      <input type="text" id="chat-text" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" onclick="sendChat()">Enviar</button>
+    </div>`;
+  document.getElementById("chat-quick").innerHTML=
+    d.bot.quick.map(q=>`<button onclick="quickChat('${esc(q)}')">${esc(q)}</button>`).join("");
+  const msgs=document.getElementById("chat-messages");
+  const history=chatHistory[id];
+  if(history.length===0){
+    addChatMsg("bot",d.bot.greeting);
+    chatHistory[id].push({role:"bot",text:d.bot.greeting});
+  }else{
+    history.forEach(m=>addChatMsg(m.role,m.text));
+  }
+  scrollChat();
+  document.getElementById("chat-modal").classList.remove("hidden");
+  setTimeout(()=>{const i=document.getElementById("chat-text");if(i)i.focus();},50);
+}
+
+function addChatMsg(role,text){
+  const msgs=document.getElementById("chat-messages");
+  if(!msgs)return;
+  const div=document.createElement("div");
+  div.className="msg "+(role==="bot"?"bot":"user");
+  div.textContent=text;
+  msgs.appendChild(div);
+}
+
+function scrollChat(){
+  const msgs=document.getElementById("chat-messages");
+  if(msgs)msgs.scrollTop=msgs.scrollHeight;
+}
+
+function botReply(text){
+  const d=currentDept;
+  const t=text.toLowerCase();
+  let best=null,bestScore=0;
+  for(const item of d.bot.keywords){
+    const score=item.k.reduce((a,w)=>a+(t.includes(w)?1:0),0);
+    if(score>bestScore){bestScore=score;best=item;}
+  }
+  if(best)return best.r;
+  return `Soy el bot director de ${d.name} (${d.bot.name}). Mi función: ${d.funcion}\n\n`+
+    `Puedo ayudarte con: ${d.responsabilidades.join(", ")}.\n`+
+    `Pregúntame sobre estas materias o usa los botones rápidos arriba.`;
+}
+
+function sendChat(){
+  const input=document.getElementById("chat-text");
+  const text=(input.value||"").trim();
+  if(!text||!currentDept)return;
+  addChatMsg("user",text);
+  chatHistory[currentDept.id].push({role:"user",text});
+  input.value="";
+  scrollChat();
+  setTimeout(()=>{
+    const reply=botReply(text);
+    addChatMsg("bot",reply);
+    chatHistory[currentDept.id].push({role:"bot",text:reply});
+    scrollChat();
+  },450);
+}
+
+function quickChat(q){
+  const input=document.getElementById("chat-text");
+  if(input){input.value=q;sendChat();}
+}
+
+function closeChat(){
+  document.getElementById("chat-modal").classList.add("hidden");
+  currentDept=null;
+}
+
 function openNews(id){
   const n=state.news.find(x=>x.id===id);
   if(!n)return;
@@ -617,29 +859,36 @@ function showTab(tab){
   const foro=document.getElementById("view-board");
   const offers=document.getElementById("view-offers");
   const news=document.getElementById("view-news");
+  const dept=document.getElementById("view-departments");
+  const tabs=document.querySelectorAll(".tab");
+  tabs.forEach(t=>t.classList.remove("active"));
   if(tab==="ofertas"){
-    document.querySelectorAll(".tab")[0].classList.remove("active");
-    document.querySelectorAll(".tab")[1].classList.add("active");
-    document.querySelectorAll(".tab")[2].classList.remove("active");
-    foro.classList.add("hidden");offers.classList.remove("hidden");news.classList.add("hidden");
+    tabs[1].classList.add("active");
+    foro.classList.add("hidden");offers.classList.remove("hidden");news.classList.add("hidden");dept.classList.add("hidden");
     document.getElementById("compose-box").classList.add("hidden");
+    closeChat();
     renderOffers();
   }else if(tab==="noticias"){
-    document.querySelectorAll(".tab")[0].classList.remove("active");
-    document.querySelectorAll(".tab")[1].classList.remove("active");
-    document.querySelectorAll(".tab")[2].classList.add("active");
-    foro.classList.add("hidden");offers.classList.add("hidden");news.classList.remove("hidden");
+    tabs[2].classList.add("active");
+    foro.classList.add("hidden");offers.classList.add("hidden");news.classList.remove("hidden");dept.classList.add("hidden");
     document.getElementById("compose-box").classList.add("hidden");
     document.getElementById("offer-box").classList.add("hidden");
+    closeChat();
     renderNews();
     fetchNews(false);
-  }else{
-    document.querySelectorAll(".tab")[0].classList.add("active");
-    document.querySelectorAll(".tab")[1].classList.remove("active");
-    document.querySelectorAll(".tab")[2].classList.remove("active");
-    offers.classList.add("hidden");news.classList.add("hidden");foro.classList.remove("hidden");
+  }else if(tab==="departamentos"){
+    tabs[3].classList.add("active");
+    foro.classList.add("hidden");offers.classList.add("hidden");news.classList.add("hidden");dept.classList.remove("hidden");
     document.getElementById("compose-box").classList.add("hidden");
     document.getElementById("offer-box").classList.add("hidden");
+    closeChat();
+    renderDepartments();
+  }else{
+    tabs[0].classList.add("active");
+    offers.classList.add("hidden");news.classList.add("hidden");dept.classList.add("hidden");foro.classList.remove("hidden");
+    document.getElementById("compose-box").classList.add("hidden");
+    document.getElementById("offer-box").classList.add("hidden");
+    closeChat();
     renderBoard();
   }
 }
@@ -741,6 +990,9 @@ document.getElementById("btn-refresh-news").addEventListener("click",()=>fetchNe
 document.getElementById("news-modal").addEventListener("click",e=>{
   if(e.target.id==="news-modal")document.getElementById("news-modal").classList.add("hidden");
 });
+document.getElementById("chat-modal").addEventListener("click",e=>{
+  if(e.target.id==="chat-modal")closeChat();
+});
 document.getElementById("btn-export").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
@@ -753,7 +1005,7 @@ document.getElementById("offer-modal").addEventListener("click",e=>{
 seed();
 populateRoles();
 if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();}
-renderStats();renderBoard();renderOffers();renderNews();
+renderStats();renderBoard();renderOffers();renderNews();renderDepartments();
 </script>
 </body>
 </html>
