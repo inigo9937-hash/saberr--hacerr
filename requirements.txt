@@ -1,0 +1,3 @@
+# Este proyecto solo utiliza la librería estándar de Python (http.server, urllib, xml.etree).
+# No requiere dependencias de terceros, por lo que no hay paquetes que instalar.
+# (El archivo se mantiene para que las plataformas de despliegue reconozcan un proyecto Python.)

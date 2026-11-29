@@ -1,0 +1,10 @@
+# docker-compose.yml — lanza el sitio localmente o en un VPS con un solo comando
+services:
+  web:
+    build: .
+    container_name: saber-y-hacer
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - PORT=8080

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<title>Saber y Hacer · Foro colaborativo de especialistas</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --brand:#2563eb; --brand-soft:#dbeafe;
+    --edu:#0d9488; --health:#dc2626; --inclusion:#7c3aed; --nutr:#16a34a;
+    --border:#e5e7eb; --shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:18px 24px;
+         box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{display:flex;align-items:center;justify-content:center;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+  .brand-text h1{font-size:1.3rem;line-height:1.1;letter-spacing:.2px}
+  .brand-text p{font-size:.8rem;opacity:.88;margin-top:3px}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+  .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .tab{cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--muted);
+       padding:9px 18px;border-radius:10px;font-size:.9rem;font-weight:600;transition:all .15s}
+  .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+  .toolbar input,.toolbar select{padding:9px 12px;border:1px solid var(--border);border-radius:10px;
+       font-size:.9rem;background:#fff;color:var(--ink)}
+  .toolbar input[type=text]{flex:1;min-width:180px}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:9px 16px;font-size:.9rem;font-weight:600;
+       background:var(--brand);color:#fff;transition:filter .15s}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px;
+        box-shadow:var(--shadow);font-size:.8rem;color:var(--muted)}
+  .stat b{display:block;font-size:1.3rem;color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;
+        box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .12s}
+  .card:hover{transform:translateY(-2px)}
+  .card h3{font-size:1.02rem}
+  .card p{font-size:.85rem;color:var(--muted);flex:1;display:-webkit-box;-webkit-line-clamp:3;
+          -webkit-box-orient:vertical;overflow:hidden}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+  .b-edu{background:#ccfbf1;color:#0f766e}
+  .b-health{background:#fee2e2;color:#b91c1c}
+  .b-inclusion{background:#ede9fe;color:#6d28d9}
+  .b-nutr{background:#dcfce7;color:#15803d}
+  .b-other{background:#f3f4f6;color:#4b5563}
+  .b-open{background:#dcfce7;color:#15803d}
+  .b-progress{background:#dbeafe;color:#1d4ed8}
+  .b-solved{background:#f3e8ff;color:#7e22ce}
+  .b-high{background:#fee2e2;color:#b91c1c}
+  .b-med{background:#fef9c3;color:#a16207}
+  .b-low{background:#e0f2fe;color:#0369a1}
+  .b-know{background:#cffafe;color:#0e7490}
+  .b-practice{background:#fef3c7;color:#b45309}
+  .b-pres{background:#dcfce7;color:#15803d}
+  .b-rem{background:#dbeafe;color:#1d4ed8}
+  .b-hib{background:#ede9fe;color:#6d28d9}
+  .b-contrato{background:#f3f4f6;color:#4b5563}
+  .card .meta{font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .author{display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .detail-back{margin-bottom:14px}
+  .detail{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .detail h2{margin-bottom:8px}
+  .detail .body{white-space:pre-wrap;margin:12px 0}
+  .detail .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+  .reply{border-top:1px solid var(--border);padding:14px 0}
+  .reply .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+  .reply .body{white-space:pre-wrap;font-size:.92rem}
+  .status-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .status-btns .btn{padding:6px 12px;font-size:.78rem;background:#fff;color:var(--muted);border:1px solid var(--border)}
+  .status-btns .btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .compose,.modal{background:var(--card);border:1px solid var(--border);border-radius:14px;
+        box-shadow:var(--shadow);padding:20px;margin-top:18px}
+  .compose h3,.modal h3{margin-bottom:12px}
+  textarea,.compose input,.compose select,.modal input,.modal select{width:100%;padding:10px 12px;
+        border:1px solid var(--border);border-radius:10px;font-size:.9rem;font-family:inherit;margin-bottom:10px;
+        background:#fff;color:var(--ink)}
+  textarea{min-height:90px;resize:vertical}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;
+        justify-content:center;z-index:50;padding:16px}
+  .modal{width:100%;max-width:520px}
+  .hidden{display:none}
+  .notice{background:#fffbeb;border-left:4px solid #d97706;border-radius:10px;padding:12px 16px;
+        font-size:.82rem;color:#78350f;margin-bottom:18px;line-height:1.6}
+  .notice b{color:#92400e}
+  .check{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:6px 0 12px;color:var(--muted)}
+  .check input{margin-top:3px;flex:none}
+  .salary{font-weight:600;color:#0f766e;font-size:.9rem}
+  .news-date{font-size:.75rem;color:var(--muted)}
+  .news-link{color:var(--brand);text-decoration:none;font-weight:600;font-size:.85rem;display:inline-block;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;grid-column:1/-1}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo" aria-label="Logo Saber y Hacer">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#1e3a8a"/>
+            <stop offset="1" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#bg)"/>
+        <g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.95">
+          <line x1="32" y1="32" x2="15" y2="19"/>
+          <line x1="32" y1="32" x2="49" y2="19"/>
+          <line x1="32" y1="32" x2="49" y2="45"/>
+          <line x1="32" y1="32" x2="15" y2="45"/>
+          <line x1="15" y1="19" x2="49" y2="19"/>
+          <line x1="49" y1="19" x2="49" y2="45"/>
+          <line x1="49" y1="45" x2="15" y2="45"/>
+          <line x1="15" y1="45" x2="15" y2="19"/>
+        </g>
+        <g fill="#ffffff">
+          <circle cx="15" cy="19" r="4.2"/>
+          <circle cx="49" cy="19" r="4.2"/>
+          <circle cx="49" cy="45" r="4.2"/>
+          <circle cx="15" cy="45" r="4.2"/>
+        </g>
+        <circle cx="32" cy="32" r="6.6" fill="#ffffff"/>
+        <circle cx="32" cy="32" r="3" fill="#2563eb"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1>Saber y Hacer</h1>
+      <p>El foro donde el conocimiento y la práctica colaboran · Educación · Inclusión · Salud · Nutrición</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('foro')">🗣️ Foro de colaboración</button>
+    <button class="tab" onclick="showTab('ofertas')">💼 Ofertas de empleo</button>
+    <button class="tab" onclick="showTab('noticias')">📰 Noticias semanales</button>
+  </div>
+
+  <!-- ============ VISTA FORO ============ -->
+  <div id="view-board">
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="🔍 Buscar por título o texto...">
+      <select id="filter-sector">
+        <option value="">Todos los sectores</option>
+        <option value="Educación">Educación</option>
+        <option value="Salud">Salud</option>
+        <option value="Inclusión">Inclusión</option>
+        <option value="Nutrición">Nutrición</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <select id="filter-status">
+        <option value="">Todos los estados</option>
+        <option value="Abierto">Abierto</option>
+        <option value="En curso">En curso</option>
+        <option value="Resuelto">Resuelto</option>
+      </select>
+      <button class="btn" id="btn-compose">+ Publicar problema</button>
+      <button class="btn ghost" id="btn-export">Exportar datos</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- ============ VISTA OFERTAS ============ -->
+  <div id="view-offers" class="hidden">
+    <div class="notice">
+      <b>⚖️ Normativa sobre la sección de empleo:</b> publicar ofertas de empleo en un portal <b>no exige licencia específica</b> por sí sola.
+      Lo que sí requiere autorización es actuar como <b>agencia de colocación</b> (intermediación laboral entre empresas y candidatos),
+      conforme al <b>Real Decreto 1796/2010</b>. Las ofertas deben corresponder a puestos reales, con contrato legalmente válido,
+      redactadas con lenguaje neutral y sin exigencias discriminatorias. El publicador es responsable de la veracidad y legalidad de la oferta.
+    </div>
+    <div class="toolbar">
+      <input type="text" id="search-offers" placeholder="🔍 Buscar ofertas por título, centro o ubicación...">
+      <select id="filter-offer-sector">
+        <option value="">Todos los sectores</option>
+        <option value="Educación">Educación</option>
+        <option value="Salud">Salud</option>
+        <option value="Inclusión">Inclusión</option>
+        <option value="Nutrición">Nutrición</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <select id="filter-offer-modality">
+        <option value="">Todas las modalidades</option>
+        <option value="Presencial">Presencial</option>
+        <option value="Remoto">Remoto</option>
+        <option value="Híbrido">Híbrido</option>
+      </select>
+      <button class="btn" id="btn-offer">+ Publicar oferta</button>
+    </div>
+    <div class="grid" id="offers-grid"></div>
+  </div>
+
+  <!-- ============ VISTA NOTICIAS ============ -->
+  <div id="view-news" class="hidden">
+    <div class="notice">
+      <b>📰 Sección de noticias semanales:</b> resume de la actualidad relevante para los especialistas de Educación, Salud, Inclusión y Nutrición.
+      Se actualiza semanalmente con noticias reales de fuentes oficiales y de referencia. Para una actualización <b>automática</b> se necesita un backend o feed; mientras tanto, el contenido se revisa manualmente cada semana.
+    </div>
+    <div class="toolbar">
+      <input type="text" id="search-news" placeholder="🔍 Buscar noticias por título o texto...">
+      <select id="filter-news-sector">
+        <option value="">Todos los sectores</option>
+        <option value="Educación">Educación</option>
+        <option value="Salud">Salud</option>
+        <option value="Inclusión">Inclusión</option>
+        <option value="Nutrición">Nutrición</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <button class="btn ghost" id="btn-refresh-news">↻ Actualizar noticias</button>
+    </div>
+    <div id="news-status" style="font-size:.82rem;color:var(--muted);margin-bottom:14px"></div>
+    <div class="grid" id="news-grid"></div>
+  </div>
+
+  <!-- ============ VISTA DETALLE FORO ============ -->
+  <div id="view-detail" class="hidden">
+    <button class="btn ghost detail-back" onclick="goBoard()">← Volver al foro</button>
+    <div class="detail" id="detail"></div>
+    <div class="compose" id="reply-box">
+      <h3>Responder y colaborar</h3>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">
+        Etiqueta tu respuesta como <b>Conocimiento</b> (qué dice la teoría/evidencia) o
+        <b>Práctica</b> (qué hiciste y qué resultado tuvo). Esta distinción es la esencia del foro.</p>
+      <select id="reply-type">
+        <option value="Conocimiento">Conocimiento (teoría / evidencia)</option>
+        <option value="Práctica">Práctica (experiencia / resultado)</option>
+      </select>
+      <textarea id="reply-text" placeholder="Escribe tu enfoque, experiencia, recursos o propuesta..."></textarea>
+      <button class="btn" onclick="addReply()">Publicar respuesta</button>
+    </div>
+  </div>
+
+  <!-- ============ FORMULARIO PUBLICAR PROBLEMA ============ -->
+  <div id="compose-box" class="compose hidden">
+    <h3>Publicar un problema para la comunidad</h3>
+    <input id="p-title" placeholder="Título del problema (p. ej.: Apoyo a alumno con diabetes tipo 1 en clase de educación física)">
+    <textarea id="p-body" placeholder="Describe el problema: contexto, qué has probado, qué necesitas de los demás especialistas..."></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <select id="p-sector" style="flex:1;min-width:140px">
+        <option value="Educación">Educación</option>
+        <option value="Salud">Salud</option>
+        <option value="Inclusión">Inclusión</option>
+        <option value="Nutrición">Nutrición</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <select id="p-priority" style="flex:1;min-width:140px">
+        <option value="Alta">Alta prioridad</option>
+        <option value="Media">Media prioridad</option>
+        <option value="Baja">Baja prioridad</option>
+      </select>
+    </div>
+    <button class="btn" onclick="addPost()">Publicar</button>
+    <button class="btn ghost" onclick="document.getElementById('compose-box').classList.add('hidden')">Cancelar</button>
+  </div>
+
+  <!-- ============ FORMULARIO PUBLICAR OFERTA ============ -->
+  <div id="offer-box" class="compose hidden">
+    <h3>Publicar una oferta de empleo</h3>
+    <div class="notice">
+      Por favor, publica solo <b>ofertas reales y lícitas</b>: puesto de trabajo real, contrato legalmente válido,
+      información veraz y lenguaje neutro (sin requisitos de edad, sexo, raza o creencias). El publicador es responsable de la oferta.
+    </div>
+    <input id="o-title" placeholder="Título del puesto (p. ej.: Docente de primaria en centro inclusivo)">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="o-center" style="flex:1;min-width:180px" placeholder="Centro, empresa o entidad ofertante">
+      <input id="o-location" style="flex:1;min-width:140px" placeholder="Ubicación (p. ej.: Madrid)">
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <select id="o-sector" style="flex:1;min-width:140px">
+        <option value="Educación">Educación</option>
+        <option value="Salud">Salud</option>
+        <option value="Inclusión">Inclusión</option>
+        <option value="Nutrición">Nutrición</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <select id="o-modality" style="flex:1;min-width:140px">
+        <option value="Presencial">Presencial</option>
+        <option value="Remoto">Remoto</option>
+        <option value="Híbrido">Híbrido</option>
+      </select>
+      <select id="o-contract" style="flex:1;min-width:140px">
+        <option value="Indefinido">Contrato indefinido</option>
+        <option value="Temporal">Contrato temporal</option>
+        <option value="Prácticas">Prácticas</option>
+        <option value="Medio tiempo">Medio tiempo</option>
+        <option value="Voluntariado">Voluntariado</option>
+      </select>
+    </div>
+    <input id="o-salary" placeholder="Salario (opcional, p. ej.: 24.000 € brutos anuales)">
+    <textarea id="o-desc" placeholder="Descripción: funciones principales, requisitos, condiciones y cuantas datos relevantes..."></textarea>
+    <input id="o-contact" placeholder="Contacto para candidaturas (correo electrónico)">
+    <label class="check"><input type="checkbox" id="o-check"> Confirmo que es una oferta de empleo real, legalmente válida y que cumple la normativa laboral (contrato válido, sin discriminación).</label>
+    <button class="btn" onclick="addOffer()">Publicar oferta</button>
+    <button class="btn ghost" onclick="document.getElementById('offer-box').classList.add('hidden')">Cancelar</button>
+  </div>
+
+  <!-- ============ MODAL DETALLE OFERTA ============ -->
+  <div id="offer-modal" class="modal-back hidden">
+    <div class="modal" id="offer-modal-content"></div>
+  </div>
+
+  <!-- ============ MODAL DETALLE NOTICIA ============ -->
+  <div id="news-modal" class="modal-back hidden">
+    <div class="modal" id="news-modal-content"></div>
+  </div>
+
+  <!-- ============ MODAL PERFIL ============ -->
+  <div id="profile-modal" class="modal-back hidden">
+    <div class="modal">
+      <h3>👤 Cuéntanos quién eres</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">
+        Tu perfil define cómo apareces en el foro y en las ofertas. Elige tu sector y tu especialidad (o escribe una propia).
+        Es solo para esta sesión (se guarda en tu navegador).</p>
+      <input id="u-name" placeholder="Nombre o apodo">
+      <select id="u-sector">
+        <option value="Educación">Educación</option>
+        <option value="Salud">Salud</option>
+        <option value="Inclusión">Inclusión</option>
+        <option value="Nutrición">Nutrición</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <input id="u-role" placeholder="Especialidad (elige de la lista o escribe la tuya)" list="role-options">
+      <datalist id="role-options"></datalist>
+      <button class="btn" style="width:100%" onclick="setProfile()">Guardar perfil y entrar</button>
+    </div>
+  </div>
+
+  <footer>Saber y Hacer · foro colaborativo · datos guardados localmente en tu navegador · exporta tus datos cuando quieras</footer>
+</div>
+
+<script>
+const SECTOR_COLORS={Educación:"#0d9488", Salud:"#dc2626", Inclusión:"#7c3aed", Nutrición:"#16a34a", Otro:"#6b7280"};
+const SECTOR_CLASS={Educación:"b-edu", Salud:"b-health", Inclusión:"b-inclusion", Nutrición:"b-nutr", Otro:"b-other"};
+
+// Especialidades predefinidas por sector
+const ROLES={
+  "Educación":["Docente de infantil","Docente de primaria","Docente de secundaria","Profesor/a de educación física","Orientador/a educativo/a","Profesor/a de educación especial","Director/a de centro","Monitor/a escolar","Profesor/a de lengua","Profesor/a de matemáticas"],
+  "Salud":["Enfermera/o","Médico/a de atención primaria","Pediatra","Psicólogo/a clínico/a","Psicólogo/a experto/a en emociones","Terapeuta emocional","Psicoterapeuta","Fisioterapeuta","Trabajador/a social","Técnico/a de salud","Dietista","Rehabilitador/a"],
+  "Inclusión":["Psicólogo/a educativo/a","Psicólogo/a experto/a en emociones","Terapeuta emocional","Terapeuta ocupacional","Mediador/a escolar","Orientador/a","Asesor/a de inclusión","Apoyo a la vida independiente","Técnico/a de integración social","Facilitador/a de lenguaje"],
+  "Nutrición":["Nutricionista clínico/a","Nutricionista escolar","Dietista","Técnico/a de seguridad alimentaria","Nutricionista comunitario/a"],
+  "Otro":["Investigador/a","Estudiante","Otro"]
+};
+
+let state=JSON.parse(localStorage.getItem("foro_state")||"null")||{profile:null,posts:[],offers:[]};
+let currentId=null, filters={sector:"",status:"",q:""}, of={sector:"",modality:"",q:""}, newsFilter={sector:"",q:""};
+
+function save(){localStorage.setItem("foro_state",JSON.stringify(state));}
+
+function sectorBadge(s){return `<span class="badge ${SECTOR_CLASS[s]||'b-other'}">${s}</span>`;}
+function statusBadge(s){
+  const cls=s==="Abierto"?"b-open":s==="En curso"?"b-progress":"b-solved";
+  return `<span class="badge ${cls}">${s}</span>`;
+}
+function prioBadge(p){return `<span class="badge b-${p.toLowerCase()}">${p} prioridad</span>`;}
+function esc(t){const d=document.createElement('div');d.textContent=t||"";return d.innerHTML;}
+// Sanitizar URL externa: solo se permiten http/https (evita javascript:, data:, etc.)
+function safeUrl(u){
+  const s=(u||"").trim();
+  if(/^https?:\/\//i.test(s)) return s;
+  return "#";
+}
+function timeAgo(ts){const d=Math.floor((Date.now()-ts)/1000);if(d<3600)return "hace "+Math.floor(d/60)+" min";if(d<86400)return "hace "+Math.floor(d/3600)+" h";return "hace "+Math.floor(d/86400)+" d";}
+function modalityBadge(m){
+  const cls=m==="Presencial"?"b-pres":m==="Remoto"?"b-rem":"b-hib";
+  return `<span class="badge ${cls}">${m}</span>`;
+}
+
+function seed(){
+  if(state.posts.length===0){
+    state.profile={name:"Equipo Demo",sector:"Inclusión",role:"Coordinador de convivencia"};
+    state.posts=[
+      {id:"d1",title:"Apoyo a alumno con diabetes tipo 1 en clase de educación física",
+       body:"Tenemos un alumno de 12 años con diabetes tipo 1. Sus niveles de glucosa bajan durante el deporte y la familia pide que no haga ejercicio. ¿Educadores y profesionales de salud: cómo adaptar la actividad sin excluirle?",
+       sector:"Salud",priority:"Alta",status:"Abierto",author:{name:"Docente de EFD",sector:"Educación",role:"Profesor de educación física"},
+       createdAt:Date.now()-86400000*2,replies:[
+         {id:"r1",type:"Conocimiento",body:"La actividad física no debe prohibirse: lo que se recomienda es monitorizar glucosa antes/durante/después, tener carbohidratos rápidos disponibles y ajustar la medicación con el endocrino. La exclusión es la peor opción desde el punto de vista de la inclusión.",author:{name:"Nutricionista",sector:"Nutrición",role:"Nutrición clínica"},createdAt:Date.now()-86400000},
+         {id:"r2",type:"Práctica",body:"En mi centro diseñamos un plan en equipo: el alumno mide glucosa antes de la sesión, hace ejercicio en el primer bloque, tiene un compañero 'pareja de vigilancia' y un bote de glucosa en la mochila del docente. Funciona y el alumno participa al igual que los demás.",author:{name:"Tutor 3º ESO",sector:"Educación",role:"Docente de primaria"},createdAt:Date.now()-3600000*20}
+       ]},
+      {id:"d2",title:"¿Cómo transmitir a las familias que la inclusión no es 'ponerle trabas' al resto?",
+       body:"En reuniones de aula, algunas familias se quejan de que los recursos para alumnos con Necesidades Educativas Especiales perjudican a los demás. ¿Qué estrategias de comunicación han funcionado para educadores e especialistas en inclusión?",
+       sector:"Inclusión",priority:"Media",status:"En curso",author:{name:"Orientadora",sector:"Educación",role:"Orientador/a educativo/a"},
+       createdAt:Date.now()-86400000*1,replies:[
+         {id:"r3",type:"Conocimiento",body:"La evidencia muestra que las familias responden mejor cuando se muestran datos concretos: mejora académica global, clima de aula, y se explican los beneficios para todo el grupo, no solo para el alumno que recibe apoyo.",author:{name:"Psicóloga educativa",sector:"Inclusión",role:"Psicólogo/a educativo/a"},createdAt:Date.now()-3600000*10}
+       ]},
+      {id:"d3",title:"Plan de comedor escolar con intolerancias: ¿cómo asegurar la inclusión alimentaria?",
+       body:"Queremos armar un plan de comedor escolar que incluya alumnas y alumnos con alergias alimentarias (celiaquía, intolerancia a la lactosa). ¿Qué criterios de nutrición, sanidad y convivencia deberíamos tener? Busco retroalimentación entre nutricionistas, educadores y personal de cocina.",
+       sector:"Nutrición",priority:"Media",status:"Abierto",author:{name:"Nutricionista escolar",sector:"Nutrición",role:"Nutricionista escolar"},
+       createdAt:Date.now()-3600000*4,replies:[
+         {id:"r4",type:"Conocimiento",body:"Lo primero es protocolizar: listas de alérgenos, sistemas de entrega separada de alimentos, identificación clara de platos y formación del equipo de cocina. La inclusión alimentaria depende en gran parte de la seguridad alimentaria.",author:{name:"Técnico de seguridad alimentaria",sector:"Salud",role:"Técnico/a de salud"},createdAt:Date.now()-3600000*2}
+       ]}
+    ];
+    state.offers=[
+      {id:"of1",title:"Docente de primaria en centro inclusivo",
+       center:"Colegio Integrado San José",sector:"Educación",location:"Madrid",modality:"Presencial",
+       contract:"Indefinido",salary:"24.000 € brutos anuales",
+       desc:"Buscamos docente de primaria con experiencia en inclusión y manejo de aula diversa. Funciones: planificación inclusiva, atención a NESE, coordinación con orientación.",
+       contact:"rrhh@colegiosanjose.example",author:{name:"Colegio Integrado San José",sector:"Educación",role:"Dirección"},
+       createdAt:Date.now()-86400000},
+      {id:"of2",title:"Enfermera/o escolar",
+       center:"Consorcio de Salud Madrid",sector:"Salud",location:"Madrid",modality:"Presencial",
+       contract:"Indefinido",salary:"28.000 € brutos anuales",
+       desc:"Atención sanitaria escolar, seguimiento de planes individuales de salud, coordinación con familias y equipo docente. Experiencia en atención primaria deseable.",
+       contact:"empleo@consorciosaludmadrid.example",author:{name:"Consorcio de Salud Madrid",sector:"Salud",role:"Recursos humanos"},
+       createdAt:Date.now()-3600000*12},
+      {id:"of3",title:"Terapeuta ocupacional infantil",
+       center:"Asociación Inclusión sin Fronteras",sector:"Inclusión",location:"Madrid (híbrido)",modality:"Híbrido",
+       contract:"Temporal",salary:"22.000 € brutos anuales",
+       desc:"Atención a niños/as con necesidades de apoyo, intervención en entornos naturales, coordinación con escuelas y familias.",
+       contact:"trabajo@inclusionsf.example",author:{name:"Asociación Inclusión sin Fronteras",sector:"Inclusión",role:"Coordinación"},
+       createdAt:Date.now()-3600000*6}
+    ];
+    state.news=[
+      {id:"n1",sector:"Educación",title:"Nuevas ratios en escuelas infantiles: qué se ha aprobado y cuándo entran en vigor",
+       summary:"El Gobierno aprueba bajar las ratios de infantil: en el segundo ciclo será de 20 alumnos por aula y en Bachillerato, 30 estudiantes. La medida prevé entrar en vigor a partir del curso 2027-2028, aunque la patronal del sector denuncia falta de diálogo y de financiación.",
+       source:"RTVE",date:"26/11/2026",url:"https://www.rtve.es/temas/educacion/8130/"},
+      {id:"n2",sector:"Educación",title:"Los docentes madrileños inician su séptima semana de huelga",
+       summary:"Los profesores de la Comunidad de Madrid mantienen la huelga indefinida. La oposición califica el 'modelo de neutralidad' del Gobierno regional de censura, mientras el Ejecutivo insiste que las aulas no son lugares de adoctrinamiento. Cientos de docentes se manifiestan ante la Consejería de Educación.",
+       source:"RTVE",date:"24/11/2026",url:"https://www.rtve.es/temas/educacion/8130/"},
+      {id:"n3",sector:"Educación",title:"Los docentes se manifiestan en Barcelona por salarios dignos y más recursos",
+       summary:"Los educadores exigen elevar la inversión en educación hasta el 6% del PIB, bajar las ratios en las aulas y destinar más recursos a la escuela pública y a la escuela inclusiva.",
+       source:"RTVE",date:"21/11/2026",url:"https://www.rtve.es/temas/educacion/8130/"},
+      {id:"n4",sector:"Salud",title:"La leche humana donada permitió tratar a 4.738 recién nacidos en 2025",
+       summary:"El Ministerio de Sanidad da a conocer el impacto del donación de leche humana en la atención neonatal: en 2025 permitió tratar a 4.738 recién nacidos, una pieza clave en la atención a los primeros días de vida.",
+       source:"Ministerio de Sanidad",date:"27/11/2026",url:"https://www.sanidad.gob.es/gabinete/notasPrensa.do"},
+      {id:"n5",sector:"Salud",title:"El Gobierno aprueba el Plan Estatal de Preparación y Respuesta frente a amenazas graves",
+       summary:"El Consejo de Ministros aprueba el plan que marca el marco de preparación y respuesta del sistema de salud ante amenazas graves, así como el nuevo Estatuto de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).",
+       source:"Ministerio de Sanidad",date:"24/11/2026",url:"https://www.sanidad.gob.es/gabinete/notasPrensa.do"},
+      {id:"n6",sector:"Salud",title:"La obesidad infantil afecta a cerca del 11% de los menores más desfavorecidos",
+       summary:"El Ministerio de Sanidad alerta de la desigualdad en la obesidad infantil: afecta a casi el 11% de los menores más desfavorecidos, tres veces más que en los grupos favorecidos, una brecha con impacto en la salud a largo plazo.",
+       source:"Ministerio de Sanidad",date:"20/11/2026",url:"https://www.sanidad.gob.es/gabinete/notasPrensa.do"},
+      {id:"n7",sector:"Inclusión",title:"La Ley 4/2026 amplía derechos de personas con discapacidad y refuerza la inclusión",
+       summary:"Publicada en el BOE, la Ley 4/2026 refuerza la autonomía, la inclusión y la accesibilidad universal. Equipara los grados de dependencia con porcentajes de discapacidad, reconoce la asistencia personal como servicio y refuerza los ajustes razonables en el empleo.",
+       source:"Iberley",date:"05/10/2026",url:"https://www.iberley.es/noticias/publicada-ley-4-2026-que-amplia-los-derechos-discapacidad-dependencia-37059"},
+      {id:"n8",sector:"Inclusión",title:"El sistema braille, declarado Patrimonio Cultural Inmaterial de España",
+       summary:"El Consejo de Ministros aprueba el Real Decreto que reconoce el sistema de lectoescritura braille como manifestación representativa del patrimonio cultural inmaterial, un paso histórico para la inclusión de las personas ciegas.",
+       source:"Red Inclusiva",date:"14/07/2026",url:"https://redinclusiva.com/actualidad"},
+      {id:"n9",sector:"Inclusión",title:"Reforma de la Ley de Dependencia aprobada: 6.200 millones hasta 2027",
+       summary:"El Congreso aprueba la reforma que refunda el Sistema para la Autonomía y Atención a la Dependencia, ampliando la teleasistencia y la asistencia personal, acortando plazos de resolución y reforzando la vida independiente.",
+       source:"Red Inclusiva",date:"14/07/2026",url:"https://redinclusiva.com/actualidad"},
+      {id:"n10",sector:"Nutrición",title:"Estudio en Nature: España empieza a revertir la tendencia al alza de la obesidad",
+       summary:"El mayor estudio mundial sobre obesidad (datos de 200 países entre 1980 y 2024) confirma que España es uno de los pocos países occidentales donde la prevalencia de obesidad ha comenzado a estabilizarse e incluso descender entre la población adulta.",
+       source:"AdelgazarPro",date:"08/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-08-09-2026/"},
+      {id:"n11",sector:"Nutrición",title:"PREDIMED-Plus: la dieta mediterránea reduce el riesgo de diabetes un 31%",
+       summary:"El ensayo español de referencia, con más de 4.700 participantes, confirma que una dieta mediterránea con restricción calórica moderada y ejercicio reduce el riesgo de desarrollar diabetes tipo 2 hasta un 31%, además de favorecer la pérdida de peso sostenida.",
+       source:"AdelgazarPro",date:"20/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-20-septiembre-2026/"},
+      {id:"n12",sector:"Nutrición",title:"HERMEX alerta: la adherencia a la dieta mediterránea cae por debajo del 50%",
+       summary:"El estudio HERMEX, con 2.833 adultos españoles, alerta de que la adherencia real a la dieta mediterránea está por debajo del 50%, con exceso de ultraprocesados y escaso consumo de frutas, verduras, legumbres y pescado.",
+       source:"AdelgazarPro",date:"06/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-06-09-2026/"}
+    ];
+    save();
+  }
+}
+
+function renderStats(){
+  const posts=state.posts, offers=state.offers;
+  const solved=posts.filter(p=>p.status==="Resuelto").length;
+  const sectors=new Set(posts.flatMap(p=>[p.sector,...p.replies.map(r=>r.author.sector)]));
+  document.getElementById("stats").innerHTML=
+    `<div class="stat"><b>${posts.length}</b>problemas publicados</div>
+     <div class="stat"><b>${posts.reduce((a,p)=>a+p.replies.length,0)}</b>respuestas colaborativas</div>
+     <div class="stat"><b>${solved}</b>resueltos</div>
+     <div class="stat"><b>${sectors.size}</b>sectores en el foro</div>
+     <div class="stat"><b>${offers.length}</b>ofertas de empleo</div>
+     <div class="stat"><b>${(state.news||[]).length}</b>noticias semanales</div>`;
+}
+
+function renderBoard(){
+  const q=filters.q.toLowerCase();
+  const list=state.posts
+    .filter(p=>(!filters.sector||p.sector===filters.sector)&&(!filters.status||p.status===filters.status))
+    .filter(p=>!q||p.title.toLowerCase().includes(q)||p.body.toLowerCase().includes(q))
+    .sort((a,b)=>b.createdAt-a.createdAt);
+  const grid=document.getElementById("grid");
+  if(list.length===0){grid.innerHTML='<div class="empty">No hay publicaciones que coincidan con los filtros.</div>';return;}
+  grid.innerHTML=list.map(p=>`
+    <div class="card" onclick="openPost('${p.id}')">
+      <div class="badges">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}</div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.body)}</p>
+      <div class="meta">
+        <span class="author"><span class="dot" style="background:${SECTOR_COLORS[p.author.sector]}"></span>
+        ${esc(p.author.name)} · ${esc(p.author.role||p.author.sector)}</span>
+        <span>💬 ${p.replies.length} · ${timeAgo(p.createdAt)}</span>
+      </div>
+    </div>`).join("");
+}
+
+function renderOffers(){
+  const q=of.q.toLowerCase();
+  const list=state.offers
+    .filter(o=>(!of.sector||o.sector===of.sector)&&(!of.modality||o.modality===of.modality))
+    .filter(o=>!q||o.title.toLowerCase().includes(q)||o.center.toLowerCase().includes(q)||(o.location||"").toLowerCase().includes(q))
+    .sort((a,b)=>b.createdAt-a.createdAt);
+  const grid=document.getElementById("offers-grid");
+  if(list.length===0){grid.innerHTML='<div class="empty">No hay ofertas que coincidan con los filtros.</div>';return;}
+  grid.innerHTML=list.map(o=>`
+    <div class="card" onclick="openOffer('${o.id}')">
+      <div class="badges">${sectorBadge(o.sector)}${modalityBadge(o.modality)}<span class="badge b-contrato">${esc(o.contract)}</span></div>
+      <h3>${esc(o.title)}</h3>
+      <p>${esc(o.desc)}</p>
+      <div class="meta">
+        <span class="author"><span class="dot" style="background:${SECTOR_COLORS[o.sector]}"></span>${esc(o.center)} · ${esc(o.location)}</span>
+        <span>${o.salary?`<span class="salary">${esc(o.salary)}</span>`:""}<br>${timeAgo(o.createdAt)}</span>
+      </div>
+    </div>`).join("");
+}
+
+function renderDetail(){
+  const p=state.posts.find(x=>x.id===currentId);
+  if(!p){goBoard();return;}
+  document.getElementById("detail").innerHTML=`
+    <div class="row">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}</div>
+    <h2>${esc(p.title)}</h2>
+    <div class="row"><span class="author"><span class="dot" style="background:${SECTOR_COLORS[p.author.sector]}"></span>
+      ${esc(p.author.name)} · ${esc(p.author.role||p.author.sector)} · ${timeAgo(p.createdAt)}</span></div>
+    <div class="body">${esc(p.body)}</div>
+    <div class="status-btns">
+      <button class="btn ${p.status==='Abierto'?'active':''}" onclick="setStatus('Abierto')">Abierto</button>
+      <button class="btn ${p.status==='En curso'?'active':''}" onclick="setStatus('En curso')">En curso</button>
+      <button class="btn ${p.status==='Resuelto'?'active':''}" onclick="setStatus('Resuelto')">Resuelto ✅</button>
+    </div>
+    <h3 style="margin-top:18px">${p.replies.length} respuestas</h3>
+    ${p.replies.length===0?'<p style="color:var(--muted);font-size:.88rem">Aún no hay respuestas. Sé el primero en colaborar.</p>':''}
+    ${p.replies.map(r=>`
+      <div class="reply">
+        <div class="row">
+          <span class="badge ${r.type==='Conocimiento'?'b-know':'b-practice'}">${r.type==='Conocimiento'?'📚 Conocimiento':'🛠 Práctica'}</span>
+          <span class="author"><span class="dot" style="background:${SECTOR_COLORS[r.author.sector]}"></span>
+          ${esc(r.author.name)} · ${esc(r.author.role||r.author.sector)}</span>
+          <span style="font-size:.75rem;color:var(--muted)">${timeAgo(r.createdAt)}</span>
+        </div>
+        <div class="body">${esc(r.body)}</div>
+      </div>`).join('')}`;
+}
+
+function renderOfferDetail(o){
+  document.getElementById("offer-modal-content").innerHTML=`
+    <h3 style="margin-bottom:10px">💼 ${esc(o.title)}</h3>
+    <div class="row" style="margin-bottom:10px">${sectorBadge(o.sector)}${modalityBadge(o.modality)}<span class="badge b-contrato">${esc(o.contract)}</span></div>
+    <p style="margin-bottom:6px"><b>Centro:</b> ${esc(o.center)}</p>
+    <p style="margin-bottom:6px"><b>Ubicación:</b> ${esc(o.location)}</p>
+    ${o.salary?`<p style="margin-bottom:6px"><b>Salario:</b> <span class="salary">${esc(o.salary)}</span></p>`:""}
+    <div class="body" style="white-space:pre-wrap;margin:10px 0">${esc(o.desc)}</div>
+    <p style="margin-bottom:12px"><b>Contacto:</b> ${esc(o.contact)}</p>
+    <button class="btn ghost" style="width:100%" onclick="document.getElementById('offer-modal').classList.add('hidden')">Cerrar</button>
+  `;
+}
+
+function renderNews(){
+  const q=newsFilter.q.toLowerCase();
+  const list=(state.news||[])
+    .filter(n=>(!newsFilter.sector||n.sector===newsFilter.sector))
+    .filter(n=>!q||n.title.toLowerCase().includes(q)||n.summary.toLowerCase().includes(q))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  const grid=document.getElementById("news-grid");
+  if(list.length===0){grid.innerHTML='<div class="empty">No hay noticias que coincidan con los filtros.</div>';return;}
+  grid.innerHTML=list.map(n=>`
+    <div class="card" onclick="openNews('${n.id}')">
+      <div class="badges">${sectorBadge(n.sector)}<span class="badge b-open">${n.date}</span></div>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.summary)}</p>
+      <div class="meta">
+        <span class="author"><span class="dot" style="background:${SECTOR_COLORS[n.sector]}"></span>${esc(n.source)}</span>
+        <span>Leer más →</span>
+      </div>
+    </div>`).join("");
+}
+
+async function fetchNews(manual){
+  const status=document.getElementById("news-status");
+  if(manual) status.textContent="🔄 Cargando noticias desde los feeds...";
+  try{
+    const r=await fetch("/api/news",{cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const data=await r.json();
+    if(data.news && data.news.length){
+      state.news=data.news;
+      save();
+      status.innerHTML=`✅ <b>${data.count}</b> noticias actualizadas <b>${esc(data.updated)}</b> (vía RSS automático)`;
+      renderNews();
+    }else{
+      status.innerHTML=`ℹ️ No se recibieron noticias de los feeds. Mostrando noticias de ejemplo guardadas localmente.`;
+    }
+  }catch(e){
+    status.innerHTML=`⚠️ Servidor de noticias no disponible (${esc(e.message)}). Mostrando noticias guardadas localmente.`;
+  }
+}
+
+function openNews(id){
+  const n=state.news.find(x=>x.id===id);
+  if(!n)return;
+  document.getElementById("news-modal-content").innerHTML=`
+    <div class="row" style="margin-bottom:8px">${sectorBadge(n.sector)}<span class="badge b-open">${n.date}</span></div>
+    <h3 style="margin-bottom:10px">${esc(n.title)}</h3>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">Fuente: ${esc(n.source)}</p>
+    <div class="body">${esc(n.summary)}</div>
+    <a class="news-link" href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer nofollow">Leer la noticia completa ↗</a>
+    <div style="margin-top:16px">
+      <button class="btn ghost" style="width:100%" onclick="document.getElementById('news-modal').classList.add('hidden')">Cerrar</button>
+    </div>`;
+  document.getElementById("news-modal").classList.remove("hidden");
+}
+
+function showTab(tab){
+  const foro=document.getElementById("view-board");
+  const offers=document.getElementById("view-offers");
+  const news=document.getElementById("view-news");
+  if(tab==="ofertas"){
+    document.querySelectorAll(".tab")[0].classList.remove("active");
+    document.querySelectorAll(".tab")[1].classList.add("active");
+    document.querySelectorAll(".tab")[2].classList.remove("active");
+    foro.classList.add("hidden");offers.classList.remove("hidden");news.classList.add("hidden");
+    document.getElementById("compose-box").classList.add("hidden");
+    renderOffers();
+  }else if(tab==="noticias"){
+    document.querySelectorAll(".tab")[0].classList.remove("active");
+    document.querySelectorAll(".tab")[1].classList.remove("active");
+    document.querySelectorAll(".tab")[2].classList.add("active");
+    foro.classList.add("hidden");offers.classList.add("hidden");news.classList.remove("hidden");
+    document.getElementById("compose-box").classList.add("hidden");
+    document.getElementById("offer-box").classList.add("hidden");
+    renderNews();
+    fetchNews(false);
+  }else{
+    document.querySelectorAll(".tab")[0].classList.add("active");
+    document.querySelectorAll(".tab")[1].classList.remove("active");
+    document.querySelectorAll(".tab")[2].classList.remove("active");
+    offers.classList.add("hidden");news.classList.add("hidden");foro.classList.remove("hidden");
+    document.getElementById("compose-box").classList.add("hidden");
+    document.getElementById("offer-box").classList.add("hidden");
+    renderBoard();
+  }
+}
+
+function goBoard(){document.getElementById("view-detail").classList.add("hidden");
+  document.getElementById("view-board").classList.remove("hidden");
+  document.getElementById("compose-box").classList.add("hidden");
+  currentId=null;renderStats();renderBoard();}
+function openPost(id){currentId=id;
+  document.getElementById("view-board").classList.add("hidden");
+  document.getElementById("view-detail").classList.remove("hidden");
+  document.getElementById("compose-box").classList.add("hidden");
+  renderDetail();}
+function setStatus(s){const p=state.posts.find(x=>x.id===currentId);if(p){p.status=s;save();renderDetail();renderStats();renderBoard();}}
+function addPost(){
+  const title=document.getElementById("p-title").value.trim();
+  const body=document.getElementById("p-body").value.trim();
+  if(!title||!body){alert("Completa el título y la descripción.");return;}
+  state.posts.unshift({id:"p"+Date.now(),title,body,
+    sector:document.getElementById("p-sector").value,
+    priority:document.getElementById("p-priority").value,
+    status:"Abierto",author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role},
+    createdAt:Date.now(),replies:[]});
+  save();
+  document.getElementById("p-title").value="";document.getElementById("p-body").value="";
+  document.getElementById("compose-box").classList.add("hidden");
+  renderStats();renderBoard();
+}
+function addReply(){
+  const p=state.posts.find(x=>x.id===currentId);
+  const text=document.getElementById("reply-text").value.trim();
+  if(!text){alert("Escribe tu respuesta.");return;}
+  p.replies.push({id:"r"+Date.now(),type:document.getElementById("reply-type").value,body:text,
+    author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role},createdAt:Date.now()});
+  save();document.getElementById("reply-text").value="";renderDetail();renderStats();renderBoard();
+}
+function addOffer(){
+  const t=document.getElementById("o-title").value.trim();
+  const c=document.getElementById("o-center").value.trim();
+  const desc=document.getElementById("o-desc").value.trim();
+  const contact=document.getElementById("o-contact").value.trim();
+  if(!t||!c||!desc||!contact){alert("Completa título, centro, descripción y contacto.");return;}
+  if(!document.getElementById("o-check").checked){alert("Debes confirmar que la oferta es real y legalmente válida.");return;}
+  state.offers.unshift({id:"of"+Date.now(),title:t,center:c,
+    sector:document.getElementById("o-sector").value,
+    location:document.getElementById("o-location").value.trim(),
+    modality:document.getElementById("o-modality").value,
+    contract:document.getElementById("o-contract").value,
+    salary:document.getElementById("o-salary").value.trim(),
+    desc,contact,
+    author:{name:c,sector:document.getElementById("o-sector").value,role:"Empleo"},
+    createdAt:Date.now()});
+  save();
+  ["o-title","o-center","o-location","o-salary","o-desc","o-contact"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("o-check").checked=false;
+  document.getElementById("offer-box").classList.add("hidden");
+  renderStats();renderOffers();
+}
+function openOffer(id){
+  const o=state.offers.find(x=>x.id===id);
+  if(!o)return;
+  document.getElementById("offer-modal").classList.remove("hidden");
+  renderOfferDetail(o);
+}
+function setProfile(){
+  const name=document.getElementById("u-name").value.trim();
+  if(!name){alert("Indica tu nombre o apodo.");return;}
+  state.profile={name,sector:document.getElementById("u-sector").value,role:document.getElementById("u-role").value.trim()};
+  save();
+  document.getElementById("profile-modal").classList.add("hidden");
+  renderStats();renderBoard();renderOffers();
+}
+function populateRoles(){
+  const sector=document.getElementById("u-sector").value;
+  document.getElementById("role-options").innerHTML=
+    ROLES[sector].map(r=>`<option value="${r}">`).join("");
+}
+
+document.getElementById("u-sector").addEventListener("change",populateRoles);
+document.getElementById("btn-compose").addEventListener("click",()=>{
+  if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();return;}
+  document.getElementById("compose-box").classList.remove("hidden");
+  document.getElementById("compose-box").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("btn-offer").addEventListener("click",()=>{
+  if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();return;}
+  document.getElementById("offer-box").classList.remove("hidden");
+  document.getElementById("offer-box").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("search").addEventListener("input",e=>{filters.q=e.target.value;renderBoard();});
+document.getElementById("filter-sector").addEventListener("change",e=>{filters.sector=e.target.value;renderBoard();});
+document.getElementById("filter-status").addEventListener("change",e=>{filters.status=e.target.value;renderBoard();});
+document.getElementById("search-offers").addEventListener("input",e=>{of.q=e.target.value;renderOffers();});
+document.getElementById("filter-offer-sector").addEventListener("change",e=>{of.sector=e.target.value;renderOffers();});
+document.getElementById("filter-offer-modality").addEventListener("change",e=>{of.modality=e.target.value;renderOffers();});
+document.getElementById("search-news").addEventListener("input",e=>{newsFilter.q=e.target.value;renderNews();});
+document.getElementById("filter-news-sector").addEventListener("change",e=>{newsFilter.sector=e.target.value;renderNews();});
+document.getElementById("btn-refresh-news").addEventListener("click",()=>fetchNews(true));
+document.getElementById("news-modal").addEventListener("click",e=>{
+  if(e.target.id==="news-modal")document.getElementById("news-modal").classList.add("hidden");
+});
+document.getElementById("btn-export").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="foro-colaborativo-datos.json";a.click();
+});
+document.getElementById("offer-modal").addEventListener("click",e=>{
+  if(e.target.id==="offer-modal")document.getElementById("offer-modal").classList.add("hidden");
+});
+
+seed();
+populateRoles();
+if(!state.profile){document.getElementById("profile-modal").classList.remove("hidden");populateRoles();}
+renderStats();renderBoard();renderOffers();renderNews();
+</script>
+</body>
+</html>
