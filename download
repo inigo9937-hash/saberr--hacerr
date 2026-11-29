@@ -1,0 +1,17 @@
+# Archivos de entorno y dependencias
+.env
+.env.*
+*.log
+
+# Cachés y virtualenvs
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistemas
+.DS_Store
+Thumbs.db
+
+# Carpetas de despliegue
+node_modules/
