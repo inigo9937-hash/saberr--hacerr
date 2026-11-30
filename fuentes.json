@@ -1,0 +1,509 @@
+{
+ "revision": "2026-11-30",
+ "proxima_revision": "2027-01-01",
+ "ventana_dias": 120,
+ "areas": {
+  "inclusion": {
+   "nombre": "♿ Inclusión y accesibilidad",
+   "bot": "Asesor de Inclusión",
+   "archivo": "bot-inclusion.js",
+   "enlaces_total": 0,
+   "enlaces_rotos": [],
+   "enlaces_bloquean": [],
+   "leyes": [],
+   "leyes_cambiadas": [],
+   "novedades": [
+    {
+     "titulo": "Concepciones docentes sobre educación inclusiva y diseño de experiencias de aprendizaje en Educación Superior",
+     "autores": "María Gabriela Guillén-Guerrero, Alex Leonel Merizalde-Vera",
+     "fecha": "2026-10-14",
+     "revista": "CONECTIVIDAD",
+     "url": "https://doi.org/10.37431/conectividad.v7i3.498",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "educación inclusiva",
+     "nueva": true
+    },
+    {
+     "titulo": "Educación ambiental inclusiva y Buen Vivir: equidad entre niñeses sordas y oyentes",
+     "autores": "Wilson Andrés Losada Trujillo, Catalina Trujillo Vanegas",
+     "fecha": "2026-10-22",
+     "revista": "Educación y Educadores",
+     "url": "https://doi.org/10.5294/edu.2026.29.2.6",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "educación inclusiva",
+     "nueva": true
+    },
+    {
+     "titulo": "Narrativas del contexto educativo sobre el modelo de educación inclusiva",
+     "autores": "Maria Andrea Castellanos Mantilla, Steve Fernando Pedraza Vargasq",
+     "fecha": "2026-09-16",
+     "revista": "Areté, Revista Digital del Doctorado en Educación",
+     "url": "https://doi.org/10.55560/arete.2026.24.12.10",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "educación inclusiva",
+     "nueva": true
+    },
+    {
+     "titulo": "Inclusión educativa de estudiantes con discapacidad en contextos universitarios: Revisión sistemática de literatura",
+     "autores": "Jimmy Vinicio Román Proaño, Edison Fernando Vallejo Chávez",
+     "fecha": "2026-09-10",
+     "revista": "Perspectivas Sociales y Administrativas",
+     "url": "https://doi.org/10.61347/psa.v4i2.188",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "inclusión educativa discapacidad",
+     "nueva": true
+    },
+    {
+     "titulo": "Inclusión educativa de estudiantes con discapacidad en la Universidad de Guanajuato: acciones y tendencias",
+     "autores": "Luis Jesús Ibarra Manrique, Marcos Jacobo Estrada Ruiz, Hermes Antonio Villafuerte Molina",
+     "fecha": "2026-11-25",
+     "revista": "JÓVENES EN LA CIENCIA",
+     "url": "https://doi.org/10.15174/jc.2026.5403",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "inclusión educativa discapacidad",
+     "nueva": true
+    },
+    {
+     "titulo": "Estrategias curriculares, metodológicas y tecnológicas para la educación inclusiva en Colombia: una revisión crítica desde el diseño universal para el aprendizaje, las barreras para el aprendizaje y la justicia educativa",
+     "autores": "Karla Yaneth Mora Bonilla, Irene Becerril Arostegui, Freskmann Danilo Silva Marín",
+     "fecha": "2026-08-30",
+     "revista": "Revista de investigación multidisiplinaria, Iberoamericana",
+     "url": "https://doi.org/10.69850/rimi.vi3.289",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "diseño universal para el aprendizaje",
+     "nueva": true
+    }
+   ],
+   "errores_busqueda": [
+    "openalex: 429"
+   ]
+  },
+  "moderacion": {
+   "nombre": "🛡️ Moderación y normativa",
+   "bot": "Moderador",
+   "archivo": "bot-moderacion.js",
+   "enlaces_total": 12,
+   "enlaces_rotos": [],
+   "enlaces_bloquean": [],
+   "leyes": [
+    "BOE-A-1982-11196",
+    "BOE-A-1995-25444",
+    "BOE-A-1996-8930",
+    "BOE-A-2000-15060",
+    "BOE-A-2002-13758",
+    "BOE-A-2010-20151",
+    "BOE-A-2015-11430",
+    "BOE-A-2018-16673",
+    "BOE-A-2021-9347",
+    "BOE-A-2022-11589",
+    "BOE-A-2023-17869"
+   ],
+   "leyes_cambiadas": [
+    "BOE-A-2000-15060",
+    "BOE-A-2015-11430",
+    "BOE-A-2018-16673",
+    "BOE-A-2021-9347"
+   ],
+   "novedades": [
+    {
+     "titulo": "Discurso de odio: Análisis de tres canciones de Shakira dedicada a Gerard Piqué",
+     "autores": "Mercedes Sarapura Sarapura, Eliana Alejandra Quijandría Cayo",
+     "fecha": "2026-09-07",
+     "revista": "Revista Logos",
+     "url": "https://doi.org/10.15443/rl3645",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "discurso de odio",
+     "nueva": true
+    },
+    {
+     "titulo": "Yihad de la palabra. El factor religioso en el discurso de odio yihadista",
+     "autores": "Ángel López-Sidro López",
+     "fecha": "2026-11-18",
+     "revista": "Anuario de Derecho Eclesiástico del Estado",
+     "url": "https://doi.org/10.55104/adee_00056",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "discurso de odio",
+     "nueva": true
+    },
+    {
+     "titulo": "Evaluación de Redes Neuronales para la Identificación de Discurso de Odio en Español Utilizando Características Estilométricas",
+     "autores": "Oscar León Granizo, Valeria Nicol Jaramillo Ramírez, Kevin Javier Lamilla Vera",
+     "fecha": "2026-09-30",
+     "revista": "Ecuadorian Science Journal",
+     "url": "https://doi.org/10.46480/esj.10.2.295",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "discurso de odio",
+     "nueva": true
+    },
+    {
+     "titulo": "Derechos humanos en la era digital: el derecho al olvido frente a la libertad de expresión en internet",
+     "autores": "Marco Santiago Villacres Santamaría, Jessica Esthela Vásquez Cherrez, Gissela Estefanía Pilco Guamán",
+     "fecha": "2026-09-30",
+     "revista": "Journal of Multidisciplinary Novel Journeys &amp; Explorations",
+     "url": "https://doi.org/10.63688/jbwrgf28",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "libertad de expresión internet",
+     "nueva": true
+    }
+   ],
+   "errores_busqueda": []
+  },
+  "usuarios": {
+   "nombre": "🤝 Atención al usuario y comunidad",
+   "bot": "Asistente",
+   "archivo": "bot-usuarios.js",
+   "enlaces_total": 0,
+   "enlaces_rotos": [],
+   "enlaces_bloquean": [],
+   "leyes": [],
+   "leyes_cambiadas": [],
+   "novedades": [
+    {
+     "titulo": "La Accesibilidad Web como Espacio Inclusivo: Estándares Internacionales y Evaluación de Sitios Web en Universidades Públicas Mexicanas",
+     "autores": "Patricia Zavaleta Carrillo, José Felipe Cocón Juárez, Dámaris Pérez Cruz",
+     "fecha": "2026-08-06",
+     "revista": "Ciencia y Reflexión",
+     "url": "https://doi.org/10.70747/cr.v5i3.1235",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "accesibilidad web",
+     "nueva": true
+    },
+    {
+     "titulo": "SWEBOK y pruebas de software. Estudios preliminares en accesibilidad web",
+     "autores": "Sonia Itati Mariño, Pedro L. Alfonzo, Verónica K. Pagnoni",
+     "fecha": "2026-10-04",
+     "revista": "Etic@net. Revista científica electrónica de Educación y Comunicación en la Sociedad del Conocimiento",
+     "url": "https://doi.org/10.30827/eticanet.v26i2.31219",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "accesibilidad web",
+     "nueva": true
+    },
+    {
+     "titulo": "Aprender accesibilidad web a través de la creación de ejemplos. Un estudio sobre percepción, dificultad y estrategias en la aplicación de las WCAG",
+     "autores": "Afra Pascual Almenara, Alberto Pedrero Esteban, Susana Bautista",
+     "fecha": "2026-09-29",
+     "revista": "Revista de la Asociación Interacción Persona Ordenador (AIPO)",
+     "url": "https://doi.org/10.65234/interaccion.154",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "accesibilidad web",
+     "nueva": true
+    },
+    {
+     "titulo": "Efectos de la Brecha Digital en el Proceso Educativo Fase 2: Intervención Aplicada en la Brecha Digital Educativa",
+     "autores": "Darwin Daniel Espín Salas",
+     "fecha": "2026-09-01",
+     "revista": "Dominio de las Ciencias",
+     "url": "https://doi.org/10.23857/dc.v12i3.5073",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "brecha digital",
+     "nueva": true
+    },
+    {
+     "titulo": "BRECHA DIGITAL Y EXCLUSIÓN FINANCIERA DIGITAL EN PERSONAS ADULTAS MAYORES DEL PERÚ, 2024",
+     "autores": "Jorge Enrique Chavez Lazarte",
+     "fecha": "2026-10-31",
+     "revista": "UDA AKADEM",
+     "url": "https://doi.org/10.33324/udaakadem.vi18.1222",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "brecha digital",
+     "nueva": true
+    },
+    {
+     "titulo": "Brecha Digital Y Transformación Pedagógica: Una Mirada A La Educación Rural Actual",
+     "autores": "Erica Paola Bate Espitia, Jazmín Andrea Godoy Rojas",
+     "fecha": "2026-09-22",
+     "revista": "TRASCENDERE",
+     "url": "https://doi.org/10.56219/trascendere.v2i8.6323",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "brecha digital",
+     "nueva": true
+    }
+   ],
+   "errores_busqueda": []
+  },
+  "empleo": {
+   "nombre": "💼 Orientación laboral y empleo",
+   "bot": "Director de Empleo",
+   "archivo": "bot-empleo.js",
+   "enlaces_total": 9,
+   "enlaces_rotos": [],
+   "enlaces_bloquean": [],
+   "leyes": [
+    "BOE-A-2007-13588",
+    "BOE-A-2010-20151",
+    "BOE-A-2013-12632",
+    "BOE-A-2018-16673",
+    "BOE-A-2022-11589",
+    "BOE-A-2023-5365"
+   ],
+   "leyes_cambiadas": [
+    "BOE-A-2013-12632",
+    "BOE-A-2018-16673",
+    "BOE-A-2023-5365"
+   ],
+   "novedades": [
+    {
+     "titulo": "Tensiones y desafíos en la inserción sociolaboral de los posdoctorantes CONAHCyT en México",
+     "autores": "Andrea Catalán, Isabel Izquierdo",
+     "fecha": "2026-10-13",
+     "revista": "Education Policy Analysis Archives",
+     "url": "https://doi.org/10.14507/epaa.34.9208",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "inserción sociolaboral",
+     "nueva": true
+    },
+    {
+     "titulo": "Diseño de un programa de intervención para el desarrollo de competencias sociolaborales orientadas a la inserción laboral en alumnado de formación profesional",
+     "autores": "Nieves Jiménez-Escalante, Rafael Baena-González",
+     "fecha": "2026-11-10",
+     "revista": "Revista Iberoamericana de Educación Osuna Journal",
+     "url": "https://doi.org/10.59650/dapp2093",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "inserción sociolaboral",
+     "nueva": true
+    },
+    {
+     "titulo": "Estrategias de orientación vocacional para la elección profesional en estudiantes de Bachillerato ecuatoriano",
+     "autores": "Diego Benigno Martínez Capa, Richard Eduardo Ruiz Ordóñez",
+     "fecha": "2026-08-12",
+     "revista": "Boletín Científico Ideas y Voces",
+     "url": "https://doi.org/10.60100/bciv.v6i3.325",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "orientación profesional",
+     "nueva": true
+    },
+    {
+     "titulo": "Inteligencia Artificial y Proyecto de Vida: Una Estrategia Pedagógica para Fortalecer la Orientación Profesional en Educación Media",
+     "autores": "María Cristina Martínez Reyes",
+     "fecha": "2026-08-11",
+     "revista": "Ibero Ciencias - Revista Científica y Académica - ISSN 3072-7197",
+     "url": "https://doi.org/10.63371/ic.v5.n3.a1469",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "orientación profesional",
+     "nueva": true
+    },
+    {
+     "titulo": "Barreras durante la búsqueda de empleo de jóvenes egresados universitarios con discapacidad visual",
+     "autores": "Amaya Gilda Sarduy-Medina",
+     "fecha": "2026-08-25",
+     "revista": "Revista Latinoamericana de Ciencias Sociales, Niñez y Juventud",
+     "url": "https://doi.org/10.11600/rlcsnj.24.3.7667",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "búsqueda de empleo",
+     "nueva": true
+    }
+   ],
+   "errores_busqueda": []
+  },
+  "marketing": {
+   "nombre": "📣 Comunicación y difusión",
+   "bot": "Leo el Difusor",
+   "archivo": "bot-marketing.js",
+   "enlaces_total": 10,
+   "enlaces_rotos": [],
+   "enlaces_bloquean": [],
+   "leyes": [
+    "BOE-A-1982-11196",
+    "BOE-A-1996-8930",
+    "BOE-A-2002-13758",
+    "BOE-A-2011-9617",
+    "BOE-A-2018-16673"
+   ],
+   "leyes_cambiadas": [
+    "BOE-A-2011-9617",
+    "BOE-A-2018-16673"
+   ],
+   "novedades": [
+    {
+     "titulo": "La divulgación científica: cuando la universidad sale de la torre de marfil",
+     "autores": "Dionisio L. Lorenzo Villegas",
+     "fecha": "2026-10-01",
+     "revista": "La Mecedora Divulga",
+     "url": "https://doi.org/10.63083/lamec.2026.18.dlv",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "divulgación científica",
+     "nueva": true
+    },
+    {
+     "titulo": "Análisis de la divulgación científica como estrategia de comunicación en el grado en Nutrición Humana y Dietética",
+     "autores": "Dionisio Lorenzo Villegas",
+     "fecha": "2026-11-24",
+     "revista": "La Mecedora Divulga",
+     "url": "https://doi.org/10.63083/lamec.2026.39.dlv",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "divulgación científica",
+     "nueva": true
+    },
+    {
+     "titulo": "“Desafíos de la divulgación científica para el Acceso Universal al Conocimiento”",
+     "autores": "Marco Antonio Esquivel Hernández",
+     "fecha": "2026-09-24",
+     "revista": "Revista del Centro de Investigación de la Universidad la Salle",
+     "url": "https://doi.org/10.26457/recein.2027.4446",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "divulgación científica",
+     "nueva": true
+    },
+    {
+     "titulo": "Transferencia de conocimiento Universidad – Organizaciones. Rol de motivación intrínseca y valor funcional",
+     "autores": "Miguel Javier Yuqui Ketil, Mayra Liuviana Vega Chica, Raúl Arturo Bustos Intriago",
+     "fecha": "2026-09-03",
+     "revista": "Revista Venezolana de Gerencia",
+     "url": "https://doi.org/10.52080/rvgluz.31.116.17",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "transferencia de conocimiento universidad",
+     "nueva": true
+    },
+    {
+     "titulo": "Aprendizaje informal, inmersión lingüística y transferencia del conocimiento en la enseñanza del español LE/L2/LH de Jorge Martí-Contreras y Mercedes Sanz Gil (eds), Castellón: Universitat Jaume I, 2026",
+     "autores": "Beatriz Sedano Cuevas",
+     "fecha": "2026-11-10",
+     "revista": "Cultura, Lenguaje y Representación",
+     "url": "https://doi.org/10.6035/clr.9971",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "transferencia de conocimiento universidad",
+     "nueva": true
+    },
+    {
+     "titulo": "Comunicación y publicación de investigación médico-científica: desafío en la era digital y de redes sociales",
+     "autores": "Yoleydis Elena Collazos Lara, Carlos Eduardo Herrera Avendaño",
+     "fecha": "2026-08-30",
+     "revista": "Revista de investigación multidisiplinaria, Iberoamericana",
+     "url": "https://doi.org/10.69850/rimi.vi3.306",
+     "abierto": null,
+     "origen": "Crossref",
+     "tema": "comunicación científica redes sociales",
+     "nueva": true
+    }
+   ],
+   "errores_busqueda": []
+  }
+ },
+ "leyes": {
+  "BOE-A-1982-11196": {
+   "titulo": "Ley Orgánica 1/1982, de 5 de mayo, de protección civil del derecho al honor, a la intimidad personal y familiar y a la propia imagen.",
+   "actualizada": "2025-12-16",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1982-11196"
+  },
+  "BOE-A-1995-25444": {
+   "titulo": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal.",
+   "actualizada": "2026-04-09",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"
+  },
+  "BOE-A-1996-8930": {
+   "titulo": "Real Decreto Legislativo 1/1996, de 12 de abril, por el que se aprueba el texto refundido de la Ley de Propiedad Intelectual, regularizando, aclarando y armonizando las disposiciones legales vigentes sobre la materia.",
+   "actualizada": "2026-07-31",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930"
+  },
+  "BOE-A-2000-15060": {
+   "titulo": "Real Decreto Legislativo 5/2000, de 4 de agosto, por el que se aprueba el texto refundido de la Ley sobre Infracciones y Sanciones en el Orden Social.",
+   "actualizada": "2026-11-18",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060"
+  },
+  "BOE-A-2002-13758": {
+   "titulo": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+   "actualizada": "2025-12-18",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758"
+  },
+  "BOE-A-2007-13588": {
+   "titulo": "Real Decreto 870/2007, de 2 de julio, por el que se regula el programa de empleo con apoyo como medida de fomento de empleo de personas con discapacidad en el mercado ordinario de trabajo.",
+   "actualizada": "2025-12-19",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13588"
+  },
+  "BOE-A-2010-20151": {
+   "titulo": "Real Decreto 1796/2010, de 30 de diciembre, por el que se regulan las agencias de colocación.",
+   "actualizada": "2025-12-19",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-20151"
+  },
+  "BOE-A-2011-9617": {
+   "titulo": "Ley 14/2011, de 1 de junio, de la Ciencia, la Tecnología y la Innovación.",
+   "actualizada": "2026-11-27",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-9617"
+  },
+  "BOE-A-2013-12632": {
+   "titulo": "Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social.",
+   "actualizada": "2026-10-06",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632"
+  },
+  "BOE-A-2015-11430": {
+   "titulo": "Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto de los Trabajadores.",
+   "actualizada": "2026-11-26",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
+  },
+  "BOE-A-2018-16673": {
+   "titulo": "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.",
+   "actualizada": "2026-10-08",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"
+  },
+  "BOE-A-2021-9347": {
+   "titulo": "Ley Orgánica 8/2021, de 4 de junio, de protección integral a la infancia y la adolescencia frente a la violencia.",
+   "actualizada": "2026-11-27",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347"
+  },
+  "BOE-A-2022-11589": {
+   "titulo": "Ley 15/2022, de 12 de julio, integral para la igualdad de trato y la no discriminación.",
+   "actualizada": "2026-07-27",
+   "derogada": false,
+   "cambio": false,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589"
+  },
+  "BOE-A-2023-5365": {
+   "titulo": "Ley 3/2023, de 28 de febrero, de Empleo.",
+   "actualizada": "2026-11-18",
+   "derogada": false,
+   "cambio": true,
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-5365"
+  }
+ },
+ "otros_enlaces_rotos": []
+}

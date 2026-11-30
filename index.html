@@ -247,6 +247,15 @@
   .auth-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:12px}
   .auth-box .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .auth-msg{font-size:.82rem;margin-top:8px;color:var(--muted)}
+  .legal-links{text-align:center;margin:6px 0 90px;font-size:.8rem}
+  .legal-note{font-size:.76rem;color:var(--muted);margin:8px 0 0}
+  .legal-note .link-btn,.legal-links .link-btn{margin-top:0;font-size:inherit}
+  #normas-content h4{margin:16px 0 6px;font-size:.95rem}
+  #normas-content p,#normas-content li{font-size:.86rem;line-height:1.5}
+  #normas-content ol,#normas-content ul{padding-left:20px}
+  .pc-item{border-left:4px solid #f59e0b;background:#fffbeb;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:.86rem}
+  .pc-item.lv2{border-color:#dc2626;background:#fef2f2}
+  .pc-item b{display:block;margin-bottom:2px}
   .link-btn{background:none;border:none;color:var(--brand);cursor:pointer;font-size:.8rem;text-decoration:underline;padding:0;margin-top:8px}
   .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .rep-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.85rem}
@@ -475,6 +484,7 @@
       </select>
       <textarea id="reply-text" placeholder="Escribe tu enfoque, experiencia, recursos o propuesta..."></textarea>
       <button class="btn" onclick="addReply()">Publicar respuesta</button>
+      <p class="legal-note">Al publicar aceptas las <button class="link-btn" onclick="openNormas()">normas del foro</button>.</p>
     </div>
   </div>
 
@@ -499,6 +509,7 @@
     </div>
     <button class="btn" onclick="addPost()">Publicar</button>
     <button class="btn ghost" onclick="document.getElementById('compose-box').classList.add('hidden')">Cancelar</button>
+    <p class="legal-note">Al publicar aceptas las <button class="link-btn" onclick="openNormas()">normas del foro</button>. Recuerda: sin datos personales y con los casos anonimizados.</p>
   </div>
 
   <!-- ============ FORMULARIO PUBLICAR OFERTA ============ -->
@@ -540,6 +551,7 @@
     <label class="check"><input type="checkbox" id="o-check"> Confirmo que es una oferta de empleo real, legalmente válida y que cumple la normativa laboral (contrato válido, sin discriminación).</label>
     <button class="btn" onclick="addOffer()">Publicar oferta</button>
     <button class="btn ghost" onclick="document.getElementById('offer-box').classList.add('hidden')">Cancelar</button>
+    <p class="legal-note">Al publicar aceptas las <button class="link-btn" onclick="openNormas()">normas del foro</button>.</p>
   </div>
 
   <!-- ============ MODAL DETALLE OFERTA ============ -->
@@ -558,6 +570,12 @@
   </div>
 
   <!-- ============ MODAL MODERACIÓN ============ -->
+  <div id="normas-modal" class="modal-back hidden" role="dialog" aria-modal="true" aria-labelledby="normas-title">
+    <div class="modal" style="max-width:720px" id="normas-content"></div>
+  </div>
+  <div id="precheck-modal" class="modal-back hidden" role="dialog" aria-modal="true" aria-labelledby="precheck-title">
+    <div class="modal" style="max-width:560px" id="precheck-content"></div>
+  </div>
   <div id="mod-modal" class="modal-back hidden">
     <div class="modal" style="max-width:640px" id="mod-modal-content"></div>
   </div>
@@ -604,6 +622,7 @@
 
       <label class="check" style="margin-top:12px">
         <input type="checkbox" id="u-check"> <span id="u-check-text">Doy mi consentimiento para que mi nombre, sector y especialidad aparezcan en mis publicaciones dentro de este navegador.</span></label>
+      <p class="legal-note"><button class="link-btn" onclick="openNormas()">📜 Leer las normas y términos de uso</button></p>
       </div>
 
       <div style="display:flex;gap:10px;margin-top:14px" id="profile-actions">
@@ -625,11 +644,17 @@
     <button class="a11y-btn" id="a11y-voice" title="Leer en voz alta" aria-label="Leer en voz alta">🔊</button>
   </div>
 
+  <div class="legal-links"><button class="link-btn" onclick="openNormas()">📜 Normas y términos de uso</button></div>
   <footer id="site-footer">Saber y Hacer · foro colaborativo · datos guardados localmente en tu navegador · exporta tus datos cuando quieras · <b>accesible para todas las personas</b></footer>
 </div>
 
 <script src="config.js"></script>
 <script src="bot-inclusion.js"></script>
+<script src="bot-moderacion.js"></script>
+<script src="bot-usuarios.js"></script>
+<script src="bot-empleo.js"></script>
+<script src="bot-marketing.js"></script>
+<script src="bot-coordinador.js"></script>
 <script>
 const SECTOR_COLORS={Educación:"#0d9488", Salud:"#dc2626", Inclusión:"#7c3aed", Nutrición:"#16a34a", Otro:"#6b7280"};
 const SECTOR_CLASS={Educación:"b-edu", Salud:"b-health", Inclusión:"b-inclusion", Nutrición:"b-nutr", Otro:"b-other"};
@@ -680,20 +705,36 @@ let currentId=null, filters={sector:"",status:"",q:""}, of={sector:"",modality:"
 // Cada departamento tiene: id, nombre, icono, color, funcion, responsabilidades,
 // y un bot director con nombre, rol y un motor de respuestas por palabras clave.
 const DEPARTMENTS=[
+  {id:"coordinador",name:"Coordinación de Bots",icon:"🧭",color:"#1e3a8a",
+   funcion:"Coordina a todos los bots: te dirige al que sabe de tu pregunta, cuida que todos respondan con los mismos datos y revisa cada 3 meses sus fuentes.",
+   responsabilidades:["Dirigir cada pregunta al bot especialista","Que todos los bots respondan con coherencia","Datos comunes: teléfonos de ayuda, contacto y web","Revisión trimestral de fuentes (BOE, enlaces y publicaciones)","Avisar de leyes que han cambiado","Informe para el equipo"],
+   bot:{name:"Coordinador",icon:"🧭",color:"#1e3a8a",role:"Bot coordinador del trabajo de todos los bots",html:true,
+     knowledge:"Mi criterio es que la persona usuaria reciba siempre la respuesta del bot que mejor conoce el tema, con los mismos datos en todos los bots y con fuentes al día.",
+     resources:[
+       {label:"📄 fuentes.json — última revisión de fuentes (interno)",tipo:"interno"},
+       {label:"BOE — Datos abiertos (legislación consolidada)",tipo:"externo",url:"https://www.boe.es/datosabiertos/"},
+       {label:"OpenAlex — catálogo abierto de publicaciones científicas",tipo:"externo",url:"https://openalex.org/"}
+     ],
+     greeting:"¡Hola! 🧭 Soy el <b>Coordinador de Bots</b>. Organizo el trabajo de todos los bots de Saber y Hacer para que respondan con coherencia:\n\n• Si no sabes a quién preguntar, escríbeme tu duda: te contesta el bot especialista y te dejo un botón para seguir con él.\n• Mantengo los mismos datos en todos: teléfonos de ayuda, contacto y enlace de la web.\n• Cada 3 meses reviso las fuentes de cada bot: leyes del BOE, enlaces y publicaciones recientes.\n\nPrueba: «¿Cómo preparo una entrevista de trabajo?», «Estado de las fuentes» o «Comprobar coherencia».",
+     quick:["¿Qué bot me ayuda?","📋 Lista de bots","🗂️ Estado de las fuentes","🆕 Novedades","✅ Comprobar coherencia","🤝 Cómo trabajáis juntos","📞 Teléfonos de ayuda"],
+     keywords:[]}},
   {id:"moderacion",name:"Moderación y Normativa",icon:"🛡️",color:"#7c3aed",
    funcion:"Revisa el contenido, aplica las normas y mantiene el foro seguro y ordenado.",
-   responsabilidades:["Revisar publicaciones y respuestas","Aplicar las normas de la comunidad","Gestionar reportes","Mantener el clima de respeto"],
+   responsabilidades:["Revisar publicaciones y respuestas","Aplicar las normas de la comunidad","Gestionar reportes","Mantener el clima de respeto","Explicar la normativa (LSSI, Servicios Digitales, Código Penal, datos)","Revisar textos antes de publicarlos","Atender reclamaciones de moderación"],
    bot:{name:"Moderador",icon:"🛡️",color:"#7c3aed",role:"Bot director de Moderación",
-     knowledge:"Mi criterio se basa en mantener un clima de respeto, contenido real y lícito, y contratos válidos. Evalúo cada situación con sentido práctico y marco legal (LOPD-GDD para datos, RD 1796/2010 para empleo), buscando siempre el equilibrio entre libertad de participación y seguridad de la comunidad.",
+     knowledge:"Mi criterio combina las normas del foro con el marco legal español y europeo: LSSI (art. 16), Reglamento de Servicios Digitales, Código Penal (honor, odio, amenazas, acoso), protección de datos, propiedad intelectual e igualdad en el empleo. Busco el equilibrio entre libertad de expresión y protección de las personas, con decisiones proporcionadas, motivadas y que se pueden reclamar.",
      resources:[
        {label:"📜 Normas del foro (interno)",tipo:"interno"},
        {label:"📝 Guía para publicar correctamente (Foro)",tipo:"interno"},
        {label:"🚨 Cómo reportar contenido",tipo:"interno"},
-       {label:"RD 1796/2010 — Agencias de colocación (boe.es)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2010-20151"},
-       {label:"LOPD-GDD — Protección de datos de candidatos",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"}
+       {label:"Reglamento (UE) 2022/2065 de Servicios Digitales (EUR-Lex)",tipo:"externo",url:"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022R2065"},
+       {label:"Ley 34/2002 LSSI — responsabilidad de los foros, art. 16 (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758"},
+       {label:"Código Penal — honor, odio, amenazas (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"},
+       {label:"LOPDGDD — Protección de datos (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"},
+       {label:"RD 1796/2010 — Agencias de colocación (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2010-20151"}
      ],
-     greeting:"Soy el bot director de Moderación 🛡️. Me encargo de mantener el foro ordenado, seguro y dentro de las normas. ¿En qué puedo ayudarte? Puedes preguntar sobre normas, reportar contenido o pedir orientación para publicar.",
-     quick:["Normas del foro","Cómo reportar contenido","¿Puedo publicar esto?","Reglas de empleo"],
+     greeting:"Soy el bot director de Moderación 🛡️. Me encargo de que el foro sea un espacio seguro, respetuoso y dentro de la ley.\n\nPuedo explicarte las normas, qué no está permitido (con ejemplos), cómo denunciar o reclamar y qué dicen las leyes (LSSI, Servicios Digitales, Código Penal, protección de datos).\n\nY antes de publicar, puedo revisar tu texto: escribe «Revisa:» seguido del texto.",
+     quick:["📜 Normas del foro","🔎 Revisar un texto","¿Qué no está permitido?","Cómo denunciar","Me han retirado un contenido","Compartir un caso de alumnado o pacientes","Ofertas de empleo","⚖️ Leyes que se aplican"],
      keywords:[
        {k:["norma","reglas","normativa","prohibido","permitido"],r:"Las normas del foro son: 1) Respeto mutuo, sin descalificaciones. 2) Contenido real y lícito. 3) Ofertas solo de empleo real (contrato válido, sin discriminación). 4) No se permite spam ni contenido no relacionado con Educación, Salud, Inclusión o Nutrición. Si ves una infracción, usa la opción de reporte."},
        {k:["report","reportar","denunciar","inapropiado"],r:"Para reportar contenido: en la publicación o respuesta que quieras reportar, busca el botón o menú 'Reportar'. Indica el motivo (ofensa, spam, oferta no real, discriminación). El equipo de Moderación lo revisará. Gracias por ayudar a mantener el foro seguro."},
@@ -704,9 +745,9 @@ const DEPARTMENTS=[
      ]}},
   {id:"usuarios",name:"Atención al Usuario",icon:"🤝",color:"#2563eb",
    funcion:"Atiende a los usuarios, resuelve dudas de uso y guía a los nuevos especialistas.",
-   responsabilidades:["Resolver dudas de navegación","Guiar a nuevos usuarios","Ayuda con el perfil","Explicar las funcionalidades"],
+   responsabilidades:["Resolver dudas de navegación","Guiar a nuevos usuarios","Ayuda con el perfil","Explicar las funcionalidades","Solución de problemas técnicos","Accesibilidad y privacidad","Conectar con una persona del equipo","Buenas prácticas de gestión de la comunidad"],
    bot:{name:"Asistente",icon:"🤝",color:"#2563eb",role:"Bot director de Atención al Usuario",
-     knowledge:"Conozco la web de primera mano y mi criterio es guiar paso a paso, con empatía y clarity: primero oriento para que el usuario entienda qué hay y cómo funciona, luego le ayudo a resolver su necesidad concreta, enseñándole a usar cada herramienta en su contexto.",
+     knowledge:"Conozco la web de primera mano y mi criterio es guiar paso a paso, con empatía y claridad: primero ayudo a que cada persona resuelva por su cuenta (autoservicio), luego la conecto con la comunidad (ayuda entre iguales) y, si hace falta, con una persona del equipo. Escucho las quejas y sugerencias porque son la mejor pista para mejorar.",
      resources:[
        {label:"🗣️ Foro de colaboración (interno)",tipo:"interno"},
        {label:"💼 Ofertas de empleo (interno)",tipo:"interno"},
@@ -715,14 +756,14 @@ const DEPARTMENTS=[
        {label:"Guía de usabilidad: evitar barras y ofrecer opciones claras (buena práctica)",tipo:"externo",url:"https://www.nngroup.com/articles/"},
        {label:"Tutoriales de inicio rápido para comunidades (buena práctica)",tipo:"externo",url:"https://www.w3.org/WAI/users/browse/"}
      ],
-     greeting:"Hola, soy el bot director de Atención al Usuario 🤝. Estoy aquí para ayudarte a usar la web: crear tu perfil, publicar, navegar o resolver cualquier duda. ¿Qué necesitas?",
-     quick:["Cómo crear mi perfil","Cómo publicar un problema","Cómo navegar","Cómo ver ofertas"],
+     greeting:"Hola, soy el bot director de Atención al Usuario 🤝. Te ayudo a sacar partido a la web paso a paso: crear tu perfil, publicar y responder, buscar, ofertas, accesibilidad, privacidad o cualquier problema técnico.\n\nSi no consigo resolverlo, te digo cómo hablar con una persona del equipo. ¿Qué necesitas?",
+     quick:["Primeros pasos","Crear mi perfil","Publicar un problema","Cómo hacer una buena pregunta","Problemas sin respuesta","Accesibilidad","Tengo un problema técnico","Hablar con una persona"],
      keywords:[
        {k:["perfil","registro","quien soy","datos"],r:"Para crear tu perfil: al entrar te pedirá nombre, sector (Educación, Salud, Inclusión, Nutrición o Otro) y especialidad. Puedes elegir de la lista sugerida o escribir tu propia. El perfil define cómo apareces en el foro y las ofertas."},
        {k:["publicar","problema","pregunta","crear","escribir"],r:"Para publicar un problema: ve a la pestaña 'Foro', clica '+ Publicar problema', escribe título, descripción, elige sector y prioridad, y publica. Luego la comunidad te responde, etiquetando sus respuestas como Conocimiento o Práctica."},
-       {k:["navegar","como usar","funcionalidades","como"],r:"La web tiene 4 pestañas: 🗣️ Foro (problemas y respuestas), 💼 Ofertas de empleo, 📰 Noticias semanales (actualizadas automáticamente) y 🏢 Departamentos (con los bots). Usa los filtros y la búsqueda para encontrar lo que busques."},
+       {k:["navegar","como usar","funcionalidades","como"],r:"La web tiene 6 pestañas: 🗣️ Foro (problemas y respuestas), 💼 Ofertas de empleo, 📰 Noticias (se actualizan solas cada día), 🏢 Departamentos (con los bots), 💡 Sugerencias y ✉️ Contacto. Usa los filtros y la búsqueda para encontrar lo que necesites."},
        {k:["oferta","empleo","ver ofertas","buscar empleo"],r:"Para ver ofertas: ve a la pestaña 'Ofertas de empleo'. Puedes filtrar por sector y modalidad (presencial, remoto, híbrido) y buscar por texto. Para publicar una, clica '+ Publicar oferta' y cumple los requisitos de veracidad y legalidad."},
-       {k:["noticia","actualizar","rss","fuente"],r:"La sección de Noticias se actualiza automáticamente vía RSS: al abrirla carga las noticias clasificadas por sector. Puedes forzar una recarga con el botón 'Actualizar noticias'. Si el servidor no está disponible, muestra noticias de ejemplo guardadas localmente."},
+       {k:["noticia","actualizar","rss","fuente"],r:"La sección de Noticias se actualiza sola cada día con medios y entidades de cada sector, clasificadas por sector. Puedes volver a cargarlas con el botón «↻ Actualizar noticias»."},
        {k:["gracias","ok","vale","perfecto","encantado"],r:"Encantado de ayudarte 🤝. Estoy aquí para lo que necesites para usar la web. Si tienes otra duda, pregúntame."}
      ]}},
   {id:"inclusion",name:"Inclusión y Accesibilidad",icon:"♿",color:"#0d9488",
@@ -772,22 +813,25 @@ const DEPARTMENTS=[
        {k:["gracias","ok","vale","perfecto"],r:"De nada 📰. Estoy aquí para explicar cómo funciona la sección y mantenerla actualizada. Cualquier duda, pregúntame."}
      ]}},
   {id:"empleo",name:"Empleo y Oportunidades",icon:"💼",color:"#16a34a",
-   funcion:"Atiende la sección de empleo, explica normas y orienta en la publicación de ofertas.",
-   responsabilidades:["Gestión de ofertas","Explicar normativa laboral","Orientar a candidatos y empresas","Verificación de ofertas reales"],
+   funcion:"Orientación laboral y búsqueda de empleo: itinerarios de inserción, CV, entrevistas, dinámicas para talleres y gestión de las ofertas de la web.",
+   responsabilidades:["Orientación laboral e itinerarios de inserción","CV, carta y entrevistas","Dinámicas para talleres de empleabilidad","Coaching y objetivos SMART","Empleo con apoyo y discapacidad","Gestión y normativa de ofertas"],
    bot:{name:"Director de Empleo",icon:"💼",color:"#16a34a",role:"Bot director de Empleo y Oportunidades",
-     knowledge:"Mi criterio es veracidad y legalidad: toda oferta debe ser real, con contrato válido, lenguaje neutro y sin discriminación. Guío tanto a empresas (cómo publicar correctamente) como a candidatos (cómo buscar), usando el marco legal como referencia (RD 1796/2010, LOPD-GDD) y recursos útiles para ambas partes.",
+     knowledge:"Entiendo la orientación como un acompañamiento continuo y centrado en la persona: perfil individualizado, itinerario personalizado y tutorización, como recoge la Ley 3/2023 de Empleo. Ayudo a quien busca empleo (CV, entrevistas, estrategias), a profesionales de la orientación (fases del itinerario, coaching, dinámicas, empleo con apoyo) y a quien publica ofertas, que deben ser reales, legales y sin discriminación.",
      resources:[
        {label:"💼 Ofertas de empleo (interno)",tipo:"interno"},
        {label:"🔎 Filtros de empleo por sector y modalidad (interno)",tipo:"interno"},
        {label:"📜 Normas para publicar ofertas (Dept. Moderación)",tipo:"interno"},
        {label:"RD 1796/2010 — Agencias de colocación (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2010-20151"},
-       {label:"SEPE — Polítiques de empleo y ofertas",tipo:"externo",url:"https://www.sep.es/"},
+       {label:"Lanbide — Servicio Vasco de Empleo",tipo:"externo",url:"https://www.lanbide.euskadi.eus/"},
+       {label:"SEPE — Servicio Público de Empleo Estatal",tipo:"externo",url:"https://www.sepe.es/"},
+       {label:"Ley 3/2023 de Empleo (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2023-5365"},
+       {label:"RD 870/2007 — Empleo con apoyo (BOE)",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2007-13588"},
        {label:"LOPD-GDD — Protección de datos de candidatos",tipo:"externo",url:"https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673"}
      ],
-     greeting:"Soy el bot director de Empleo y Oportunidades 💼. Ayudo con la sección de ofertas: cómo publicar, qué normas cumplir y cómo revisar ofertas. ¿En qué puedo ayudarte?",
-     quick:["Cómo publicar una oferta","Licencias y normativa","Ofertas permitidas","Cómo ver ofertas"],
+     greeting:"Soy el bot director de Empleo y Oportunidades 💼, especializado en orientación laboral y búsqueda de empleo.\n\n• Si buscas trabajo: CV, carta, entrevistas (método STAR) y estrategias de búsqueda.\n• Si te dedicas a la orientación: las 5 fases del itinerario de inserción, coaching, empleo con apoyo, IA y dinámicas para talleres.\n• Si quieres publicar una oferta: cómo hacerlo y qué normas cumplir.\n\nTambién reviso tu presentación profesional («Revisa mi presentación: …») o un objetivo («Revisa mi objetivo: …»). ¿Por dónde empezamos?",
+     quick:["🧭 Las 5 fases del itinerario","📄 Mejorar mi CV","🎤 Preparar una entrevista","🎯 Objetivos SMART","🧩 Dinámicas para talleres","🤖 IA en la orientación","🤝 Empleo con apoyo","Publicar una oferta"],
      keywords:[
-       {k:["publicar","oferta","crear","agregar","publicar oferta"],r:"Para publicar una oferta: ve a la pestaña 'Ofertas de empleo', clica '+ Publicar oferta' y completa: puesto, centro, ubicación, sector, modalidad, contrato, salario (opcional), descripción y contacto.  debes confirmar que es una oferta real y legalmente válida."},
+       {k:["publicar","oferta","crear","agregar","publicar oferta"],r:"Para publicar una oferta: ve a la pestaña 'Ofertas de empleo', pulsa '+ Publicar oferta' y completa: puesto, centro, ubicación, sector, modalidad, contrato, salario (opcional), descripción y contacto. Debes confirmar que es una oferta real y legalmente válida."},
        {k:["licencia","permiso","autorizacion","normativa","legal","ley"],r:"Publicar ofertas de empleo en un portal no exige licencia específica. Lo que sí requiere autorización es actuar como agencia de colocación (intermediación laboral), conforme al RD 1796/2010. Las ofertas deben ser reales, con contrato válido y sin discriminación."},
        {k:["permitido","prohibido","que se puede","no se puede","reglas"],r:"Ofertas permitidas: puestos reales con contrato legalmente válido, info veraz, lenguaje neutro. No permitidas: ofertas falsas, con inversión requerida al candidato, piramidales, o con requisitos discriminatorios (edad, sexo, raza, creencias)."},
        {k:["ver","consultar","buscar","ofertas","empleo"],r:"Para ver ofertas: pestaña 'Ofertas de empleo'. Filtra por sector y modalidad (presencial, remoto, híbrido) y usa la búsqueda por texto. Cada oferta muestra centro, ubicación, contrato, salario y descripción; al hacer clic se abre el detalle."},
@@ -817,27 +861,28 @@ const DEPARTMENTS=[
        {k:["gracias","ok","vale","perfecto"],r:"De nada 📚. Recuerda: Conocimiento = teoría/evidencia; Práctica = experiencia/resultado. Ambas son esenciales. Cualquier duda, pregúntame."}
      ]}},
   {id:"marketing",name:"Marketing y Difusión",icon:"📣",color:"#f59e0b",
-   funcion:"Difunde la web, atrae especialistas y promociona el foro con un tono cercano y atractivo.",
-   responsabilidades:["Promocionar la web","Atraer especialistas","Ideas de difusión","Posicionar la marca"],
+   funcion:"Comunicación, difusión y transferencia de conocimiento: planes de comunicación, redes sociales, prensa, marketing cultural y difusión de Saber y Hacer.",
+   responsabilidades:["Plan de comunicación y marketing","Difusión y transferencia de resultados","Redes sociales y contenidos","Prensa y medios propios","Marketing cultural y comunitario","Comunicación accesible y legal","Promocionar Saber y Hacer"],
    bot:{name:"Leo el Difusor",icon:"📣",color:"#f59e0b",role:"Bot de marketing y difusión",
-     knowledge:"Mi criterio es difundir con corazón y estrategia: conecto lo que la web ofrece con las necesidades de cada especialista, usando un tono cercano, convincente y auténtico. Adapto el mensaje al público y a cada canal, destacando los beneficios reales (visibilidad, colaboración, empleo, actualidad) y ofreciendo recursos prácticos para que la difusión sea efectiva.",
+     knowledge:"Mi criterio es difundir con corazón y estrategia. Distingo tres niveles: comunicar (dar a conocer el proyecto), difundir (poner los resultados al servicio de quien puede usarlos) y transferir (convertirlos en soluciones con impacto). Todo empieza con un plan: qué decir, a quién, para qué, por qué canales y cómo medirlo, adaptando siempre el mensaje a cada público y a cada canal.",
      resources:[
        {label:"🎨 Logotipo y marca (interno)",tipo:"interno"},
        {label:"📣 Dept. Marketing y Difusión (interno)",tipo:"interno"},
        {label:"🔗 Enlace oficial de la web",tipo:"interno",url:"https://saberr-hacerr.onrender.com"},
        {label:"LinkedIn — difusión profesional",tipo:"externo",url:"https://www.linkedin.com/"},
-       {label:"Guía de buenos contenidos y mensajes para redes",tipo:"externo",url:"https://neilpatel.com/blog/"},
-       {label:"Guía de buenas prácticas en difusión de comunidades",tipo:"externo",url:"https://www.communityrelay.org/"}
+       {label:"SEPIE — Cómo comunicar tu proyecto (guía)",tipo:"externo",url:"http://sepie.es/doc/comunicacion/publicaciones/2022/como_comunicar_tu_proyecto_es.pdf"},
+       {label:"Plataforma de Resultados de Proyectos Erasmus+",tipo:"externo",url:"https://erasmus-plus.ec.europa.eu/projects"},
+       {label:"ARASAAC — Pictogramas para comunicación accesible",tipo:"externo",url:"https://arasaac.org/"}
      ],
-     greeting:"¡Hola, qué alegría que hayas llegado! 📣 Soy Leo, el bot de marketing y difusión de Saber y Hacer. Mi pasión es dar a conocer este foro y atraer a los mejores especialistas. ¿Quieres que te ayude a difundirlo o sabes qué hace esta web? ¡Explícame lo que necesitas y lo arreglamos juntos! ✨",
-     quick:["Qué es Saber y Hacer","Cómo atraer especialistas","Ideas para difundir","Dónde promocionar"],
+     greeting:"¡Hola! 📣 Soy Leo, el bot de Marketing y Difusión. Te ayudo a comunicar tu proyecto (europeo, cultural, científico, educativo o social):\n\n• Diferenciar comunicación, difusión y transferencia.\n• Diseñar un plan de comunicación paso a paso.\n• Redes sociales, redes académicas, prensa y boletines.\n• Marketing cultural, marca y proyectos comunitarios.\n• Comunicación accesible, derechos de imagen y requisitos europeos.\n\nTambién reviso tus publicaciones antes de difundirlas: escribe «Revisa mi post:» y pega el texto. ¿Por dónde empezamos? ✨",
+     quick:["Comunicación vs difusión vs transferencia","📝 Plan de comunicación","Redes sociales","🎓 Redes académicas","📰 Nota de prensa","🇪🇺 Proyectos europeos","🎭 Marketing cultural","🔎 Revisar un post","Difundir Saber y Hacer"],
      keywords:[
        {k:["que es","qué es","saber y hacer","de que se trata","explica","explícame","web"],r:"🌟 **Saber y Hacer** es el foro colaborativo donde especialistas de Educación, Salud, Inclusión y Nutrición comparten conocimiento (teoría/evidencia) y práctica (experiencia/resultado). Hay foro de colaboración, ofertas de empleo y noticias semanales automáticas. Es un espacio para cooperar, resolver problemas reales y crecer juntos. ¡Una idea brillante que ya está viva! 🎉"},
-       {k:["atraer","especialistas","miembros","comunidad","nuevos","profesionales","captar"],r:"Para atraer especialistas, elige el canje que más les seduzca: este foro les da **visibilidad**, **colaboración real** con peers de distintos sectores, **ofertas de empleo** y **noticias actualizadas** de su área. Comparte la web en sus centros, redes y asociaciones, y deja claro que aquí su conocimiento vale y se comparte. ¡La mejor forma de fidelizar es mostrarles que aquí su voz importa! 💬"},
+       {k:["atraer","especialistas","miembros","comunidad","nuevos","profesionales","captar"],r:"Para atraer especialistas, elige el beneficio que más les seduzca: este foro les da **visibilidad**, **colaboración real** con peers de distintos sectores, **ofertas de empleo** y **noticias actualizadas** de su área. Comparte la web en sus centros, redes y asociaciones, y deja claro que aquí su conocimiento vale y se comparte. ¡La mejor forma de fidelizar es mostrarles que aquí su voz importa! 💬"},
        {k:["difundir","difusión","compartir","dar a conocer","promover","publicar","esparcir"],r:"¡Hay muchas formas de difundir! 1) Comparte el enlace **https://saberr-hacerr.onrender.com** en redes (LinkedIn, X, WhatsApp, Telegram). 2) Envíalo a centros educativos, centros de salud, asociaciones y comedores escolares. 3) Invita a profesionales con un mensaje personalizado que resuelva su necesidad. 4) Reutiliza el lema: «El foro donde el conocimiento y la práctica colaboran». ¡Cuenta la historia, no solo el link! ✨"},
        {k:["donde","lugar","canal","redes","link","enlace","url","direccion"],r:"Puedes promocionar en: **LinkedIn** (ideal para profesionales), **X/Twitter**, **WhatsApp y Telegram** (grupos de docentes, sanitarios, nutricionistas), **foros sectoriales**, **boletines** de centros y asociaciones, y por **correo** a colegas. Y siempre con este link directo: **https://saberr-hacerr.onrender.com** 🔗 ¡Recuerda: el mejor boca a boca es que la web sea útil y fácil de usar!"},
        {k:["logo","lema","marca","imagen","diseño","identidad"],r:"La marca está lista: **logotipo** (insignia azul de nodos conectados, que representa la colaboración), nombre **«Saber y Hacer»** y el lema **«El foro donde el conocimiento y la práctica colaboran»**. Usa el logo en todo lo que difundas para que la web se reconozca. La identidad ya está integrada en la propia web. 🎨"},
-       {k:["campaña","estrategia","plan","ideas","receta","truco"],r:"Mi idea de campaña: un mensaje claro por sector. «¿Profe de Educación? Aquí resolvedor problemas de aula con otros docentes y especialistas». Similar para Salud, Inclusión y Nutrición. Compartid testimonios reales, las noticias semanales y las ofertas de empleo. ¡Una combinación de contenido útil + comunidad cercana es la fórmula que más funciona! 🚀"},
+       {k:["campaña","estrategia","plan","ideas"],r:"Mi idea de campaña: un mensaje claro por sector. «¿Profe de Educación? Aquí resuelves problemas de aula con otros docentes y especialistas». Similar para Salud, Inclusión y Nutrición. Compartid testimonios reales, las noticias semanales y las ofertas de empleo. ¡Una combinación de contenido útil + comunidad cercana es la fórmula que más funciona! 🚀"},
        {k:["gracias","ok","vale","perfecto","encantado","genial"],r:"¡De nada, me alegra ayudarte! 📣 Recuerda: la difusión es una historia que se cuenta con calor. Cuéntala, comparte el link y atrae a esos especialistas que le aportarán mucho al foro. ¡Vamos a hacer que Saber y Hacer crezca! ✨"}
      ]}},
   {id:"limpieza",name:"Limpieza y Mantenimiento",icon:"🧹",color:"#475569",
@@ -965,6 +1010,11 @@ const DEPARTMENTS=[
      ]}}
 
 ];
+// Bots entrenados: botón de novedades de la revisión trimestral de fuentes
+["inclusion","moderacion","usuarios","empleo","marketing"].forEach(id=>{
+  const d=DEPARTMENTS.find(x=>x.id===id);
+  if(d&&d.bot.quick.indexOf("🆕 Novedades")<0)d.bot.quick.push("🆕 Novedades");
+});
 
 function save(){
   const data=SHARED?{profile:state.profile,news:state.news||[],posts:[],offers:[],suggestions:[]}:state;
@@ -1286,6 +1336,14 @@ async function fetchNews(manual){
     :"ℹ️ No se han podido cargar las noticias en este momento. Vuelve a intentarlo más tarde.";
 }
 
+// Revisión trimestral de fuentes (fuentes.json, lo genera GitHub Actions cada 3 meses)
+async function fetchFuentes(){
+  try{
+    const r=await fetch("fuentes.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok)window.SYH_FUENTES=await r.json();
+  }catch(e){}
+}
+
 function renderDepartments(){
   const grid=document.getElementById("dept-grid");
   grid.innerHTML=DEPARTMENTS.map(d=>`
@@ -1328,17 +1386,19 @@ function toggleSuggestBox(){
       <div style="display:flex;gap:10px">
         <button class="btn" style="flex:1" onclick="addSuggestion()">Enviar sugerencia</button>
         <button class="btn ghost" onclick="document.getElementById('suggest-box').classList.add('hidden')">Cancelar</button>
-      </div>`;
+      </div>
+      <p class="legal-note">Al enviar aceptas las <button class="link-btn" onclick="openNormas()">normas del foro</button>.</p>`;
   }
 }
 
-function addSuggestion(){
+async function addSuggestion(){
   const title=document.getElementById("s-title").value.trim();
   const body=document.getElementById("s-body").value.trim();
   const emailEl=document.getElementById("s-email");
   const email=emailEl?emailEl.value.trim():"";
   if(!title||!body){alert("Completa el título y el detalle.");return;}
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("El email no parece válido.");return;}
+  if((!SHARED&&state.profile)||(SHARED&&canPost())){if(!(await preCheck(title+"\n"+body)))return;}
   if(SHARED){
     if(!canPost()){openProfile();return;}
     sharedWrite("POST","suggestions",{title,category:document.getElementById("s-cat").value,body}).then(ok=>{
@@ -1731,10 +1791,7 @@ function kwScore(t,list){
   let s=0;(list||[]).forEach(w=>{const n=normTxt(w);if(n.trim()&&t.includes(n))s+=n.trim().split(" ").length;});return s;
 }
 function libLine(it){return "• "+it.t+" — "+it.a+".\n   "+it.d;}
-function inclusionReply(text){
-  const K=window.SYH_INCLUSION;
-  const t=normTxt(text);
-  // Seguridad primero: señales de riesgo
+function crisisReply(t){
   if(/(suicid|quitar(me|se|te) la vida|no quier[eo] vivir|ganas de vivir|quier[eo] morir(me)?|quiere morirse|hacer(me|se) dano|autolesi|se corta|me corto|cortarme|cortarse|matarme|matarse)/.test(t)){
     return "💛 Lo que cuentas es importante y no tienes por qué pasarlo a solas.\n\n"+
       "• Si hay peligro inmediato, llama al 112.\n"+
@@ -1742,6 +1799,13 @@ function inclusionReply(text){
       "• Niñas, niños y adolescentes: Fundación ANAR, 900 20 20 10 (gratuito, 24 horas).\n\n"+
       "Si es un alumno o alumna quien lo dice, no le dejes solo, escúchale sin juzgar y comunícalo hoy mismo al equipo de orientación y a la familia, siguiendo el protocolo de tu centro.";
   }
+  return null;
+}
+function inclusionReply(text){
+  const K=window.SYH_INCLUSION;
+  const t=normTxt(text);
+  // Seguridad primero: señales de riesgo
+  const cr=crisisReply(t);if(cr)return cr;
   if(!K||!K.TEMAS||!K.BIBLIOTECA)return null;
   const lib={};K.BIBLIOTECA.forEach(x=>lib[x.id]=x);
   // Biblioteca completa o por eje
@@ -1784,11 +1848,181 @@ function inclusionReply(text){
   return r;
 }
 
+// ============ MODERADOR: normas, ley y revisión de textos (bot-moderacion.js) ============
+function moderacionReply(text){
+  const K=window.SYH_MODERACION;
+  const raw=String(text||"").trim();
+  const t=normTxt(raw);
+  const cr=crisisReply(t);if(cr)return cr;
+  if(!K||!K.TEMAS)return null;
+  const disclaimer="\n\nℹ️ Información general y orientativa, no es asesoramiento jurídico. Para un caso concreto, consulta con un profesional del Derecho.";
+  // a) Revisión de un texto antes de publicarlo
+  const r2=raw.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ¿¡"«“]+/,"");
+  let m=r2.match(/^(?:revis[aá](?:me)?|revisar|comprueba|comprobar)(?:\s+(?:este texto|esto|el texto|mi texto|mi mensaje))?\s*[:\-–]\s*([\s\S]+)$/i)
+      ||r2.match(/^(?:revis[aá](?:me)?|revisar)\s+([\s\S]{25,})$/i)
+      ||r2.match(/puedo publicar(?:\s+esto)?\s*\??\s*[:\-–]\s*([\s\S]+)$/i)
+      ||(/(publicar|revis|permitid|puedo)/.test(t)?r2.match(/[«"“]([\s\S]{8,})[»"”]/):null);
+  if(m&&m[1].trim().length>=6){
+    return "🔎 Revisión del texto antes de publicar\n\n"+K.revisar(m[1].trim().replace(/^[«"“]|[»"”]$/g,""));
+  }
+  if(/^(¿\s*)?(revis|puedo publicar|comprob)/i.test(r2.normalize("NFD").replace(/[\u0300-\u036f]/g,""))){
+    return "🔎 Revisión de textos\n\nEscribe «Revisa:» y, a continuación, pega el texto que quieres publicar. Por ejemplo:\n\nRevisa: El orientador de mi centro no hace nada, es un inútil.\n\nTe diré si veo insultos, datos personales, casos identificables, posible spam, desinformación sanitaria, requisitos de empleo discriminatorios u otros problemas, y cómo mejorarlo.";
+  }
+  // b) Temas
+  const temas=K.TEMAS.map(x=>({x,s:kwScore(t,x.k)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  // c) Normas del foro
+  const wantsNormas=/ (normas|reglas|norma|regla) /.test(t);
+  if(/ (normas|reglas) (del foro|de la comunidad|de la web|de saber y hacer) /.test(t)||(wantsNormas&&(!temas.length||temas[0].s<2))){
+    return "📜 Normas del foro Saber y Hacer\n\n"+K.NORMAS.map((n,i)=>(i+1)+". "+n.n+": "+n.d).join("\n")+
+      "\n\nSi alguien las incumple: aviso → retirada del contenido → suspensión → expulsión (directa en casos graves). Toda decisión se explica y se puede reclamar.\n\nLa versión completa, con privacidad y vías de reclamación, está en «📜 Normas y términos de uso», al final de la página.\n\nPregúntame «qué no está permitido» para ver ejemplos, o escribe «Revisa:» y tu texto para comprobarlo antes de publicar.";
+  }
+  // d) Leyes
+  if(/ (leyes|ley|legislacion|normativa|marco legal|marco juridico|que dice la ley|legal|legalidad|leyes que se aplican) /.test(t)&&(!temas.length||temas[0].s<2)){
+    return "⚖️ Normativa que se aplica a un foro en España\n\n"+Object.values(K.LEYES).map(l=>"• "+l.t+"\n   "+l.d+"\n   → "+l.url).join("\n\n")+
+      "\n\nPregúntame por un tema concreto (responsabilidad del foro, DSA, injurias, odio, datos personales…) y te lo explico con ejemplos."+disclaimer;
+  }
+  if(!temas.length){
+    // Texto largo sin pregunta reconocible: lo revisamos como si fuera a publicarse
+    if(raw.length>=70&&!/\?/.test(raw))return "No he encontrado una pregunta sobre normas, así que he revisado tu texto como si fuera a publicarse:\n\n"+K.revisar(raw);
+    return null;
+  }
+  const top=temas[0].x;
+  const canal=canalDenuncia();
+  let r="🛡️ "+top.titulo+"\n\n"+top.r.replace("{{CANAL}}",canal);
+  const refs=(top.refs||[]).map(id=>K.LEYES[id]).filter(Boolean).slice(0,3);
+  if(refs.length)r+="\n\n⚖️ Normativa de referencia:\n"+refs.map(l=>"• "+l.t+" → "+l.url).join("\n");
+  const extra=temas.slice(1,3).filter(o=>o.s>=Math.max(1,temas[0].s-1)).map(o=>o.x.titulo);
+  if(extra.length)r+="\n\n🔗 También puede interesarte: "+extra.join(" · ")+" (pregúntame).";
+  return r+disclaimer;
+}
+
+// ============ ASISTENTE (Atención al Usuario): guías paso a paso (bot-usuarios.js) ============
+function canalDenuncia(){
+  return (typeof SHARED!=="undefined"&&SHARED)
+    ?"Cómo denunciar en Saber y Hacer:\n1) Inicia sesión con tu cuenta.\n2) En la publicación, respuesta u oferta, pulsa 🚩 Denunciar.\n3) Escribe el motivo y envía.\nSi no tienes cuenta, o quieres aportar más información, escribe desde ✉️ Contacto con el asunto «Denuncia de contenido»."
+    :"Cómo denunciar en Saber y Hacer:\nEscribe al equipo desde la pestaña ✉️ Contacto, con el asunto «Denuncia de contenido». Cuando el foro compartido con cuentas esté activado, cada publicación tendrá además un botón 🚩 Denunciar.";
+}
+function usuariosReply(text){
+  const K=window.SYH_USUARIOS;
+  const t=normTxt(text);
+  const cr=crisisReply(t);if(cr)return cr;
+  if(!K||!K.TEMAS)return null;
+  const temas=K.TEMAS.map(x=>({x,s:kwScore(t,x.k)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  if(!temas.length)return null;
+  const top=temas[0].x;
+  const S=(typeof SHARED!=="undefined"&&SHARED);
+  const pend=(state.posts||[]).filter(p=>!p.hidden&&p.status!=="Resuelto"&&(!p.replies||p.replies.length===0)).slice(0,6);
+  const F={
+    PERFIL:S?"Para participar necesitas una cuenta gratuita y un perfil:\n1) Pulsa 👤 Mi perfil (arriba a la derecha).\n2) Crea tu cuenta con correo y contraseña, o entra si ya la tienes. Te llegará un correo para confirmarla.\n3) Rellena el perfil y acepta que tu nombre, sector, especialidad y presentación sean públicos. Tu correo nunca se muestra.\n4) Pulsa «Guardar perfil»."
+            :"1) Pulsa 👤 Mi perfil (arriba a la derecha).\n2) Rellena los campos y marca la casilla de consentimiento.\n3) Pulsa «Guardar perfil».\nTu perfil se guarda en este navegador: si cambias de dispositivo o borras los datos del navegador, tendrás que crearlo de nuevo.",
+    CUENTA:S?"• Crear cuenta: 👤 Mi perfil → escribe tu correo y una contraseña → «Crear cuenta». Revisa tu correo (también la carpeta de spam) y confirma.\n• Entrar: 👤 Mi perfil → correo y contraseña → «Entrar».\n• ¿Has olvidado la contraseña? En la misma ventana pulsa «He olvidado mi contraseña» y te llegará un enlace para crear una nueva.\n• Salir: 👤 Mi perfil → «Cerrar sesión».\n\nSi no te llega el correo de confirmación, espera unos minutos y mira en spam. Si sigue sin llegar, escríbenos desde ✉️ Contacto."
+            :"Ahora mismo la web funciona sin cuentas ni contraseñas: solo necesitas crear tu perfil (👤 Mi perfil), que se guarda en tu navegador. No tienes que recordar ninguna contraseña.\n\nCuando se active el foro compartido, podrás crear una cuenta con correo y contraseña para participar desde cualquier dispositivo.",
+    CUENTA_CORTA:S?" y que has iniciado sesión":"",
+    ESTADO:S?"Solo quien publicó el problema (o el equipo de moderación) puede cambiar su estado, y para ello tiene que haber iniciado sesión.":"Los botones aparecen en las publicaciones guardadas en tu navegador.",
+    DATOS:S?"Qué se guarda:\n• Tu correo, solo para iniciar sesión. Nunca se muestra.\n• Tu perfil público: nombre, sector, especialidad y presentación.\n• Lo que publicas, que es visible para toda la comunidad.\n\nPara cambiar tu perfil: 👤 Mi perfil. Para borrar algo que has publicado: botón 🗑️ Borrar en esa publicación.\nPara borrar tu cuenta y todos tus datos, o ejercer tus derechos (acceso, rectificación, supresión…): escribe desde ✉️ Contacto o a "+CONTACT_EMAIL+"."
+           :"Ahora la web guarda tus datos (perfil, publicaciones, sugerencias) solo en tu navegador: no se envían a ningún servidor.\n• Exportar: en el 🗣️ Foro, botón «Exportar datos». Descarga un archivo con todo.\n• Borrar: el bot 🧹 Limpieza y Mantenimiento tiene la opción «Limpiar datos de la web».\n• Si escribes desde ✉️ Contacto, tu mensaje nos llega por correo electrónico para poder responderte.",
+    PERDIDOS:S?"Tus publicaciones están guardadas en el servidor: si no las ves, recarga la página o vuelve a iniciar sesión."
+              :"Importante: ahora los datos se guardan en tu navegador. Si borras el historial o los datos del navegador, o entras desde otro dispositivo, no verás tus publicaciones. Usa «Exportar datos» de vez en cuando para guardar una copia.",
+    DENUNCIA:canalDenuncia(),
+    EMAIL:CONTACT_EMAIL,
+    SINRESPUESTA:pend.length
+      ?"Estos problemas aún no tienen ninguna respuesta. ¡Tu experiencia puede ayudar!\n\n"+pend.map(p=>"• "+p.title+" ("+p.sector+")").join("\n")+"\n\nBúscalos por el título en el 🗣️ Foro, ábrelos y responde en «Responder y colaborar»."
+      :"¡Buenas noticias! Ahora mismo todos los problemas tienen al menos una respuesta. Puedes revisar los que siguen abiertos (filtro «Abierto» o «En curso» del Foro) y aportar otro punto de vista."
+  };
+  let r=top.r.replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>F[k]!==undefined?F[k]:m);
+  const frustr=/ (no funciona|no va|no puedo|harto|harta|fatal|horrible|error|fallo|enfadad[oa]|molest[oa]) /.test(t);
+  r=(frustr&&top.id!=="queja"?"Siento las molestias 🙏 Vamos a solucionarlo.\n\n":"")+"🤝 "+top.titulo+"\n\n"+r;
+  const extra=temas.slice(1,3).filter(o=>o.s>=Math.max(1,temas[0].s-1)).map(o=>o.x.titulo);
+  if(extra.length)r+="\n\n🔗 También puede interesarte: "+extra.join(" · ")+" (pregúntame).";
+  if(!["contacto","comunidad"].includes(top.id))r+="\n\n¿No se ha resuelto? Escríbeme con otras palabras o pide «hablar con una persona».";
+  return r;
+}
+
+// ============ EMPLEO: orientación laboral y búsqueda de empleo (bot-empleo.js) ============
+function empleoReply(text){
+  const K=window.SYH_EMPLEO;
+  const t=normTxt(text);
+  const cr=crisisReply(t);if(cr)return cr;
+  if(!K||!K.TEMAS)return null;
+  const raw=String(text||"");
+  // Revisiones: «Revisa mi presentación: …» / «Revisa mi objetivo: …»
+  const mP=raw.match(/^\s*(?:revisa(?:r|me)?\s+)?(?:mi\s+)?(?:presentaci[oó]n(?:\s+profesional)?|pitch|propuesta de valor)\s*:\s*([\s\S]+)$/i);
+  if(mP&&mP[1].trim().length>8)return "🔎 Revisión de tu presentación profesional\n\n"+K.revisarPresentacion(mP[1]);
+  const mO=raw.match(/^\s*(?:revisa(?:r|me)?\s+)?(?:mi\s+)?objetivo(?:\s+smart)?\s*:\s*([\s\S]+)$/i);
+  if(mO&&mO[1].trim().length>4)return "🔎 Revisión de tu objetivo\n\n"+K.revisarObjetivo(mO[1]);
+  if(/ revisa(r|me)? (mi )?(presentacion|pitch) /.test(t))return "Escribe «Revisa mi presentación:» seguido de tu texto. Por ejemplo:\n\nRevisa mi presentación: Soy educadora infantil con 3 años de experiencia…\n\nComprobaré la regla «Prohibido decir soy» y los 4 ejes de la propuesta de valor.";
+  if(/ revisa(r|me)? (mi )?objetivo /.test(t))return "Escribe «Revisa mi objetivo:» seguido de tu objetivo. Por ejemplo:\n\nRevisa mi objetivo: Enviar 5 candidaturas a ofertas de monitor de comedor cada semana durante marzo";
+  // «fase 3», «tercera fase»…
+  const FID=["acogida","diagnostico","plan","acompanamiento","seguimiento"];
+  const ORD={primera:1,segunda:2,tercera:3,cuarta:4,quinta:5};
+  let fase=(t.match(/ fase (\d) /)||[])[1];
+  const fo=t.match(/ (primera|segunda|tercera|cuarta|quinta) fase /);if(fo)fase=ORD[fo[1]];
+  let temas;
+  if(fase&&FID[fase-1]){temas=[{x:K.TEMAS.find(z=>z.id===FID[fase-1]),s:9}];}
+  else temas=K.TEMAS.map(x=>({x,s:kwScore(t,x.k)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  if(!temas.length||!temas[0].x)return null;
+  const top=temas[0].x;
+  if(top.id==="gracias"&&t.trim().split(" ").length>4&&temas.length>1)temas.shift();
+  const T2=temas[0].x;
+  const nOf=(state.offers||[]).filter(o=>!o.hidden).length;
+  const F={
+    FASES:K.FASES.map((f,i)=>(i+1)+") "+f.n+": "+f.d).join("\n"),
+    DINAMICAS:K.DINAMICAS.map((d,i)=>(i+1)+") "+d.n).join("\n"),
+    OFERTAS:nOf?("Ahora hay "+nOf+(nOf===1?" oferta publicada.":" ofertas publicadas.")):"Ahora mismo no hay ofertas publicadas; se añaden a menudo, así que vuelve a mirar.",
+    EMAIL:CONTACT_EMAIL
+  };
+  if(T2.id==="gracias")return T2.r;
+  let r="💼 "+T2.titulo+"\n\n"+T2.r.replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>F[k]!==undefined?F[k]:m);
+  const refs=(T2.ley||[]).map(id=>K.LEYES[id]).filter(Boolean).slice(0,3);
+  if(refs.length)r+="\n\n📚 Para saber más:\n"+refs.map(l=>"• "+l.t+" → "+l.url).join("\n");
+  const extra=temas.slice(1,3).filter(o=>o.x.id!=="gracias"&&o.s>=Math.max(1,temas[0].s-1)).map(o=>o.x.titulo);
+  if(extra.length)r+="\n\n🔗 También puede interesarte: "+extra.join(" · ")+" (pregúntame).";
+  return r;
+}
+
+// ============ MARKETING Y DIFUSIÓN (bot-marketing.js) ============
+function marketingReply(text){
+  const K=window.SYH_MARKETING;
+  const t=normTxt(text);
+  const cr=crisisReply(t);if(cr)return cr;
+  if(!K||!K.TEMAS)return null;
+  const raw=String(text||"");
+  const mP=raw.match(/^\s*(?:revisa(?:r|me)?\s+)?(?:mi\s+|este\s+|esta\s+)?(?:post|publicaci[oó]n|tuit|tweet|texto|copy|mensaje)(?:\s+para\s+redes)?\s*:\s*([\s\S]+)$/i);
+  if(mP&&mP[1].trim().length>5){
+    let mod="";
+    const M=window.SYH_MODERACION;
+    if(M&&M.analizar){
+      const a=M.analizar(mP[1]);
+      if(a&&a.nivel>0)mod=(a.nivel===2?"⛔ Antes de nada: así no conviene publicarlo. El Moderador ha detectado:\n":"⚠️ El Moderador ha detectado algo que conviene revisar:\n")+
+        a.items.map(i=>"• "+i.icon+" "+i.titulo+"\n   "+i.detalle).join("\n")+"\n\n— Y en cuanto a la difusión —\n";
+    }
+    return "🔎 Revisión de tu publicación\n\n"+mod+K.revisarPost(mP[1]);
+  }
+  const temas=K.TEMAS.map(x=>({x,s:kwScore(t,x.k)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  if(!temas.length)return null;
+  if(temas[0].x.id==="gracias"&&t.trim().split(" ").length>4&&temas.length>1)temas.shift();
+  const top=temas[0].x;
+  if(top.id==="gracias")return top.r;
+  const F={PLAN:K.PLAN.map((p,i)=>(i+1)+") "+p.n+" "+p.d).join("\n"),WEB:location.origin&&/^https?:/.test(location.origin)&&!/localhost|127\.0\.0\.1/.test(location.origin)?location.origin:"https://saberr-hacerr.onrender.com"};
+  let r="📣 "+top.titulo+"\n\n"+top.r.replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>F[k]!==undefined?F[k]:m);
+  const refs=(top.ley||[]).map(id=>K.FUENTES[id]).filter(Boolean).slice(0,3);
+  if(refs.length)r+="\n\n📚 Para saber más:\n"+refs.map(l=>"• "+l.t+" → "+l.url).join("\n");
+  const extra=temas.slice(1,3).filter(o=>o.x.id!=="gracias"&&o.s>=Math.max(1,temas[0].s-1)).map(o=>o.x.titulo);
+  if(extra.length)r+="\n\n🔗 También puede interesarte: "+extra.join(" · ")+" (pregúntame).";
+  return r;
+}
+
 function botReply(text){
   const d=currentDept;
   const t=(" "+text.toLowerCase()+" ");
+  // Coordinador de Bots: deriva al especialista, fuentes y coherencia
+  if(d.id==="coordinador"&&window.SYH_COORDINADOR)return window.SYH_COORDINADOR.responder(text);
   // Asesor de Inclusión: primero la biblioteca especializada
   if(d.id==="inclusion"){const ir=inclusionReply(text);if(ir)return ir;}
+  if(d.id==="moderacion"){const mr=moderacionReply(text);if(mr)return mr;}
+  if(d.id==="usuarios"){const ur=usuariosReply(text);if(ur)return ur;}
+  if(d.id==="empleo"){const er=empleoReply(text);if(er)return er;}
+  if(d.id==="marketing"){const mk=marketingReply(text);if(mk)return mk;}
 
   // 0) Bot buscador: realizar búsqueda real y devolver resultados HTML
   if(d.bot.html){
@@ -1824,6 +2058,30 @@ function botReply(text){
     return r+formatResources(d);
   }
 
+  // Marketing sin coincidencias
+  if(d.id==="marketing"&&window.SYH_MARKETING&&window.SYH_MARKETING.TEMAS&&!/\b(hola|buenas|buenos|hey)\b/.test(t)){
+    return "No tengo una respuesta concreta para eso, pero puedo ayudarte con:\n\n"+
+      window.SYH_MARKETING.TEMAS.filter(x=>x.id!=="gracias").map(x=>"• "+x.titulo).join("\n")+
+      "\n\nEscribe el tema con tus palabras (por ejemplo «plan de comunicación», «nota de prensa» o «Instagram»). También reviso tus publicaciones: «Revisa mi post: …».";
+  }
+  // Empleo sin coincidencias
+  if(d.id==="empleo"&&window.SYH_EMPLEO&&window.SYH_EMPLEO.TEMAS&&!/\b(hola|buenas|buenos|hey)\b/.test(t)){
+    return "No tengo una respuesta concreta para eso, pero puedo ayudarte con:\n\n"+
+      window.SYH_EMPLEO.TEMAS.filter(x=>x.id!=="gracias").map(x=>"• "+x.titulo).join("\n")+
+      "\n\nEscribe el tema con tus palabras (por ejemplo «entrevista», «fase de diagnóstico» o «dinámica STAR»). También reviso tu presentación («Revisa mi presentación: …») o un objetivo («Revisa mi objetivo: …»).";
+  }
+  // Asistente sin coincidencias
+  if(d.id==="usuarios"&&window.SYH_USUARIOS&&window.SYH_USUARIOS.TEMAS){
+    return "No estoy seguro de haber entendido tu pregunta. Puedo ayudarte con:\n\n"+
+      window.SYH_USUARIOS.TEMAS.filter(x=>x.id!=="comunidad").map(x=>"• "+x.titulo).join("\n")+
+      "\n\nEscríbeme el tema con tus palabras (por ejemplo «publicar», «perfil» o «no carga»). Si prefieres que te atienda una persona, escribe desde ✉️ Contacto o a "+CONTACT_EMAIL+".";
+  }
+  // Moderador sin coincidencias
+  if(d.id==="moderacion"&&window.SYH_MODERACION&&window.SYH_MODERACION.TEMAS){
+    return "No tengo una respuesta concreta para eso, pero puedo ayudarte con:\n\n"+
+      window.SYH_MODERACION.TEMAS.map(x=>"• "+x.titulo).join("\n")+
+      "\n\nTambién puedo enseñarte las «normas» del foro, las «leyes» que se aplican o revisar un texto: escribe «Revisa:» y pégalo.";
+  }
   // Asesor de Inclusión sin coincidencias: orientar hacia lo que sí sabe
   if(d.id==="inclusion"&&window.SYH_INCLUSION&&window.SYH_INCLUSION.TEMAS){
     const T=window.SYH_INCLUSION.TEMAS;
@@ -1857,11 +2115,32 @@ function sendChat(){
   input.value="";
   scrollChat();
   setTimeout(()=>{
-    const reply=botReply(text);
+    if(!currentDept)return;
+    const C=window.SYH_COORDINADOR, id=currentDept.id;
+    let reply=null;
+    try{if(C&&id!=="coordinador")reply=C.novedadesPara(id,text);}catch(e){}
+    if(!reply){
+      reply=botReply(text);
+      try{if(C&&id!=="coordinador"&&!currentDept.bot.html)reply=C.armonizar(reply,id);}catch(e){}
+    }
     addChatMsg("bot",reply);
-    chatHistory[currentDept.id].push({role:"bot",text:reply});
+    chatHistory[id].push({role:"bot",text:reply});
+    try{if(C&&id!=="coordinador"){const hd=C.derivar(text,id,reply);if(hd)addHandoff(hd);}}catch(e){}
     scrollChat();
   },450);
+}
+
+// Coordinador: sugiere el bot que lleva el tema y le pasa la pregunta
+function addHandoff(hd){
+  const msgs=document.getElementById("chat-messages");
+  if(!msgs)return;
+  const div=document.createElement("div");
+  div.className="msg bot coord-hint";
+  div.style.cssText="border-color:#1e3a8a;background:#eef2ff;color:#1e293b;font-size:.82rem";
+  const q=(chatHistory[currentDept.id].filter(m=>m.role==="user").slice(-1)[0]||{}).text||"";
+  div.innerHTML=`🧭 <b>Coordinador:</b> ${hd.motivo==="fuera"?"esto no es de mi área,":"esta pregunta"} la lleva mejor <b>${esc(hd.icon+" "+hd.bot)}</b> (${esc(hd.name)}).<div><button class="btn" style="margin-top:6px;padding:6px 10px;font-size:.8rem;background:#1e3a8a">Preguntar a ${esc(hd.bot)} →</button></div>`;
+  div.querySelector("button").onclick=()=>{openDept(hd.id);if(q)setTimeout(()=>quickChat(q),120);};
+  msgs.appendChild(div);
 }
 
 function quickChat(q){
@@ -1923,11 +2202,115 @@ function openPost(id){currentId=id;
 function setStatus(s){
   if(SHARED){sharedWrite("PATCH","posts?id=eq."+currentId,{status:s});return;}
   const p=state.posts.find(x=>x.id===currentId);if(p){p.status=s;save();renderDetail();renderStats();renderBoard();}}
-function addPost(){
+// ============ Revisión automática antes de publicar (usa bot-moderacion.js) ============
+let _pcResolve=null,_pcLastFocus=null;
+function closePreCheck(ok){
+  document.getElementById("precheck-modal").classList.add("hidden");
+  const r=_pcResolve;_pcResolve=null;
+  if(_pcLastFocus&&_pcLastFocus.focus)try{_pcLastFocus.focus();}catch(e){}
+  if(r)r(ok);
+}
+function preCheck(texto,opts){
+  const M=window.SYH_MODERACION;
+  if(!M||!M.analizar)return Promise.resolve(true);
+  const res=M.analizar(texto,opts);
+  if(!res||res.nivel===0)return Promise.resolve(true);
+  const grave=res.nivel===2;
+  const items=res.items.filter(i=>i.lv>0);
+  document.getElementById("precheck-content").innerHTML=`
+    <h3 id="precheck-title">${grave?"⛔ Antes de publicar, revisa esto":"⚠️ Antes de publicar, revisa esto"}</h3>
+    <p style="font-size:.88rem;margin-bottom:6px">${grave?"Hemos detectado algo que probablemente <b>incumple las normas del foro o la ley</b>:":"Hemos detectado algo que conviene revisar:"}</p>
+    ${items.map(i=>`<div class="pc-item ${i.lv===2?"lv2":""}"><b>${esc(i.icon+" "+i.titulo)}</b>${esc(i.detalle)}</div>`).join("")}
+    <p style="font-size:.78rem;color:var(--muted);margin:10px 0 14px">Es una revisión automática y puede equivocarse (no entiende la ironía ni el contexto). ${grave?"Si lo publicas igualmente y incumple las normas, el equipo de moderación lo retirará.":""} <button class="link-btn" onclick="openNormas()">Ver normas</button></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="pc-edit" style="flex:1" onclick="closePreCheck(false)">✏️ Volver a editar</button>
+      <button class="btn ghost" id="pc-go" onclick="closePreCheck(true)">Publicar igualmente</button>
+    </div>`;
+  _pcLastFocus=document.activeElement;
+  document.getElementById("precheck-modal").classList.remove("hidden");
+  setTimeout(()=>{const b=document.getElementById("pc-edit");if(b)b.focus();},30);
+  return new Promise(res2=>{_pcResolve=res2;});
+}
+
+// ============ Normas y términos de uso ============
+function openNormas(){
+  const M=window.SYH_MODERACION||{};
+  const N=M.NORMAS||[];
+  const L=M.LEYES||{};
+  const tit=(CFG.TITULAR||"").trim(),nif=(CFG.NIF||"").trim(),dom=(CFG.DOMICILIO||"").trim();
+  const denuncia=SHARED
+    ?"Con tu cuenta iniciada, pulsa <b>🚩 Denunciar</b> en la publicación, respuesta u oferta e indica el motivo. Sin cuenta, o para aportar más información, escribe desde <b>✉️ Contacto</b> con el asunto «Denuncia de contenido»."
+    :"Escribe desde la pestaña <b>✉️ Contacto</b> con el asunto «Denuncia de contenido», indicando qué contenido es y el motivo.";
+  const datos=SHARED
+    ?`<li>Para participar se crea una cuenta con correo electrónico y contraseña. El correo <b>nunca se muestra</b> públicamente.</li>
+      <li>Tu perfil (nombre o apodo, sector, especialidad y presentación) y lo que publicas son <b>públicos</b> para toda la comunidad.</li>
+      <li>Los datos se alojan en el servicio Supabase. Solo se usan para que el foro funcione y para moderarlo.</li>`
+    :`<li>Ahora mismo tu perfil y tus publicaciones se guardan <b>solo en tu navegador</b>: no se envían a ningún servidor. Puedes exportarlos (botón «Exportar datos» del foro) o borrarlos (bot 🧹 Limpieza y Mantenimiento).</li>`;
+  document.getElementById("normas-content").innerHTML=`
+    <h3 id="normas-title">📜 Normas y términos de uso de Saber y Hacer</h3>
+    <p style="color:var(--muted);font-size:.8rem">Última actualización: noviembre de 2026</p>
+
+    <h4>1. Qué es Saber y Hacer</h4>
+    <p>Un foro colaborativo y gratuito para que profesionales de Educación, Salud, Inclusión y Nutrición compartan conocimiento y práctica.
+    ${tit?`Titular: <b>${esc(tit)}</b>${nif?" · NIF: "+esc(nif):""}${dom?" · "+esc(dom):""}. `:""}Contacto: <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a> o la pestaña ✉️ Contacto.</p>
+
+    <h4>2. Normas del foro</h4>
+    <ol>${N.map(n=>`<li><b>${esc(n.n)}:</b> ${esc(n.d)}</li>`).join("")}</ol>
+
+    <h4>3. Ejemplos de lo que no está permitido</h4>
+    <ul>
+      <li>Insultos o acusaciones sin pruebas: «X es un estafador».</li>
+      <li>Generalizaciones despectivas o llamadas a excluir a un colectivo.</li>
+      <li>Amenazas: «Sé dónde trabajas, te vas a enterar».</li>
+      <li>Datos de terceros: teléfonos, direcciones, capturas de chats privados, fotos.</li>
+      <li>Casos identificables: «Lucía, 8 años, 3.º B del colegio San José, tiene TDAH».</li>
+      <li>Fotos o vídeos de menores.</li>
+      <li>Enlaces a libros, manuales o tests completos sin permiso.</li>
+      <li>«Deja la medicación», promesas de curas o venta de medicamentos.</li>
+      <li>Ofertas con requisitos discriminatorios: «menor de 30, sin hijos, buena presencia».</li>
+      <li>Spam, publicidad no solicitada, trolling, cuentas múltiples o suplantación.</li>
+    </ul>
+
+    <h4>4. Cómo moderamos</h4>
+    <ul>
+      <li>Las decisiones de moderación las toman <b>personas</b>. Antes de publicar, la web hace una revisión automática que solo <b>avisa</b> a quien escribe: no retira nada por sí sola.</li>
+      <li>El foro no usa algoritmos de recomendación: las publicaciones se ordenan por fecha.</li>
+      <li>Cada persona es responsable de lo que publica. Cuando el equipo tiene conocimiento de un contenido ilícito, lo retira con diligencia (art. 16 de la LSSI).</li>
+      <li>Ante un posible delito que amenace la vida o la seguridad de alguien, se avisa a las autoridades.</li>
+    </ul>
+
+    <h4>5. Sanciones</h4>
+    <p>Según la gravedad y la reincidencia: aviso → retirada del contenido → suspensión temporal → expulsión. Las amenazas, el odio grave, la difusión de datos o imágenes íntimas, cualquier contenido sexual con menores, la suplantación y el spam masivo conllevan la expulsión directa. Toda decisión se comunica con su motivo.</p>
+
+    <h4>6. Cómo denunciar un contenido</h4>
+    <p>${denuncia} Las denuncias son confidenciales. Si hay peligro inmediato, llama al 112.</p>
+
+    <h4>7. Cómo reclamar una decisión</h4>
+    <p>Si crees que se ha retirado un contenido tuyo o se te ha sancionado por error, escribe desde ✉️ Contacto con el asunto «Reclamación de moderación» en un plazo de 6 meses. Explica qué contenido era y por qué crees que cumple las normas. Te responderemos de forma motivada y, si es posible, revisará el caso otra persona del equipo. También puedes acudir a la vía judicial o, en materia de datos, a la AEPD.</p>
+
+    <h4>8. Datos personales</h4>
+    <ul>
+      ${datos}
+      <li>Los mensajes del formulario de contacto se envían a nuestro correo mediante el servicio FormSubmit, solo para responderte.</li>
+      <li>Las noticias enlazan a medios externos, con sus propias políticas.</li>
+      <li>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</li>
+    </ul>
+
+    <h4>9. Marco legal</h4>
+    <ul>${["dsa","lssi","cp","lopd","lpi","igual"].filter(k=>L[k]).map(k=>`<li><a href="${esc(L[k].url)}" target="_blank" rel="noopener noreferrer">${esc(L[k].t)}</a></li>`).join("")}</ul>
+
+    <p style="margin-top:12px;font-size:.84rem">¿Dudas? Pregunta al bot <b>🛡️ Moderación</b> (en 🏢 Departamentos): te explica cada norma con ejemplos y revisa tus textos antes de publicarlos.</p>
+    <button class="btn" style="margin-top:12px;width:100%" onclick="document.getElementById('normas-modal').classList.add('hidden')">Entendido</button>`;
+  document.getElementById("normas-modal").classList.remove("hidden");
+  const m=document.querySelector("#normas-modal .modal");if(m)m.scrollTop=0;
+}
+
+async function addPost(){
   const title=document.getElementById("p-title").value.trim();
   const body=document.getElementById("p-body").value.trim();
   if(!title||!body){alert("Completa el título y la descripción.");return;}
   if(!canPost()){openProfile();return;}
+  if(!(await preCheck(title+"\n"+body)))return;
   if(SHARED){
     sharedWrite("POST","posts",{title,body,sector:document.getElementById("p-sector").value,
       priority:document.getElementById("p-priority").value}).then(ok=>{
@@ -1948,12 +2331,13 @@ function addPost(){
   document.getElementById("compose-box").classList.add("hidden");
   renderStats();renderBoard();
 }
-function addReply(){
+async function addReply(){
   const p=state.posts.find(x=>x.id===currentId);
   const text=document.getElementById("reply-text").value.trim();
   if(!text){alert("Escribe tu respuesta.");return;}
   if(!p)return;
   if(!canPost()){openProfile();return;}
+  if(!(await preCheck(text)))return;
   if(SHARED){
     sharedWrite("POST","replies",{post_id:p.id,type:document.getElementById("reply-type").value,body:text}).then(ok=>{
       if(ok)document.getElementById("reply-text").value="";
@@ -1965,7 +2349,7 @@ function addReply(){
       email:state.profile.email,bio:state.profile.bio,aportar:state.profile.aportar||[]},createdAt:Date.now()});
   save();document.getElementById("reply-text").value="";renderDetail();renderStats();renderBoard();
 }
-function addOffer(){
+async function addOffer(){
   const t=document.getElementById("o-title").value.trim();
   const c=document.getElementById("o-center").value.trim();
   const desc=document.getElementById("o-desc").value.trim();
@@ -1973,6 +2357,7 @@ function addOffer(){
   if(!t||!c||!desc||!contact){alert("Completa título, centro, descripción y contacto.");return;}
   if(!document.getElementById("o-check").checked){alert("Debes confirmar que la oferta es real y legalmente válida.");return;}
   if(!canPost()){openProfile();return;}
+  if(!(await preCheck(t+"\n"+desc,{oferta:true})))return;
   if(SHARED){
     if(desc.length<10){alert("La descripción es demasiado corta.");return;}
     sharedWrite("POST","offers",{title:t,center:c,sector:document.getElementById("o-sector").value,
@@ -2462,12 +2847,20 @@ document.getElementById("btn-export").addEventListener("click",()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="foro-colaborativo-datos.json";a.click();
 });
+document.getElementById("normas-modal").addEventListener("click",e=>{
+  if(e.target.id==="normas-modal")document.getElementById("normas-modal").classList.add("hidden");
+});
+document.getElementById("precheck-modal").addEventListener("click",e=>{
+  if(e.target.id==="precheck-modal")closePreCheck(false);
+});
+if(location.hash==="#normas")setTimeout(openNormas,300);
 document.getElementById("mod-modal").addEventListener("click",e=>{
   if(e.target.id==="mod-modal")document.getElementById("mod-modal").classList.add("hidden");
 });
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape")return;
-  ["news-modal","offer-modal","mod-modal","profile-modal"].forEach(id=>{const m=document.getElementById(id);if(m)m.classList.add("hidden");});
+  if(!document.getElementById("precheck-modal").classList.contains("hidden")){closePreCheck(false);return;}
+  ["news-modal","offer-modal","mod-modal","profile-modal","normas-modal"].forEach(id=>{const m=document.getElementById(id);if(m)m.classList.add("hidden");});
 });
 document.getElementById("offer-modal").addEventListener("click",e=>{
   if(e.target.id==="offer-modal")document.getElementById("offer-modal").classList.add("hidden");
@@ -2495,6 +2888,7 @@ applyModeTexts();
 renderProfileBadge();
 renderStats();renderBoard();renderOffers();renderNews();renderDepartments();renderSuggestions();
 fetchNews(false);
+fetchFuentes();
 if(SHARED)initShared();
 </script>
 </body>
