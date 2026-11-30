@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Saber y Hacer · Conocimiento del bot «Director de Empleo»
+   Compartir para crear · Conocimiento del bot «Director de Empleo»
    (Empleo y Oportunidades · Orientación laboral y búsqueda de empleo)
    --------------------------------------------------------------------------
    Basado en el material aportado por el equipo (modelo de orientación,
@@ -155,7 +155,7 @@ window.SYH_EMPLEO = (function(){
      r:"Es normal sentirse así: buscar empleo desgasta, y los «no» no dicen nada de tu valor como persona. 💛\n\nAlgunas ideas:\n1) Divide la búsqueda en metas pequeñas y celebra cada paso: un CV adaptado, una llamada.\n2) Analiza sin culparte: ¿llegan respuestas a tu CV? Si no, revisa el CV. ¿Llegas a entrevistas pero no pasas? Entrena las entrevistas.\n3) Mantén rutinas, contacto social y algo de actividad física.\n4) Pide apoyo: un servicio de orientación (Lanbide o una entidad social), el 🗣️ Foro o personas cercanas.\n5) Si el malestar dura o te desborda, habla con tu centro de salud.\n\nSi en algún momento tienes pensamientos de hacerte daño, llama al 024 (gratuito, 24 horas)."},
 
     /* ---------------- OFERTAS EN LA WEB ---------------- */
-    {id:"publicaroferta", titulo:"Cómo publicar una oferta en Saber y Hacer",
+    {id:"publicaroferta", titulo:"Cómo publicar una oferta en Compartir para crear",
      k:["publicar oferta","publicar una oferta","publico una oferta","crear oferta","poner una oferta","anunciar","soy empresa","contratar","busco profesional","agregar oferta"],
      r:"1) Ve a la pestaña 💼 Ofertas de empleo y pulsa «+ Publicar oferta».\n2) Completa: puesto, centro o entidad, ubicación, sector, modalidad, tipo de contrato, salario (recomendado), descripción y contacto.\n3) Marca la casilla que confirma que la oferta es real y legalmente válida, y pulsa «Publicar oferta».\n\nAntes de publicar, la web revisa el texto y avisa si encuentra requisitos discriminatorios (edad, sexo, «sin hijos», «buena presencia»…).\n\nConsejos para recibir buenas candidaturas: funciones concretas, requisitos imprescindibles separados de los deseables, salario visible y lenguaje inclusivo."},
 

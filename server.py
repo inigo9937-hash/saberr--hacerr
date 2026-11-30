@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Servidor opcional de Saber y Hacer (para Docker, Railway o pruebas en tu ordenador).
+Servidor opcional de Compartir para crear (para Docker, Railway o pruebas en tu ordenador).
 
 La web NO necesita este servidor: funciona como sitio estático (Render Static
 Site o GitHub Pages) porque las noticias se guardan en news.json, que GitHub
@@ -51,8 +51,8 @@ SECURITY_HEADERS = {
 
 # Solo se sirven estos archivos (evita exponer server.py, Dockerfile, etc.)
 ALLOWED_STATIC = {
-    "/", "/index.html", "/logo.svg", "/favicon.ico", "/config.js", "/bot-inclusion.js",
-    "/news.json", "/og-image.png", "/robots.txt",
+    "/", "/index.html", "/logo.svg", "/favicon.ico", "/config.js", "/bot-inclusion.js", "/bot-moderacion.js", "/bot-usuarios.js", "/bot-empleo.js", "/bot-marketing.js",
+    "/bot-coordinador.js", "/fuentes.json", "/news.json", "/og-image.png", "/robots.txt",
 }
 
 
@@ -142,5 +142,5 @@ def free_port(start):
 
 if __name__ == "__main__":
     port = free_port(PORT)
-    print(f"Saber y Hacer en http://0.0.0.0:{port}")
+    print(f"Compartir para crear en http://0.0.0.0:{port}")
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

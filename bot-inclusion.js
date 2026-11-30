@@ -1,5 +1,5 @@
 /* =====================================================================
-   Saber y Hacer · CONOCIMIENTO DEL BOT «ASESOR DE INCLUSIÓN»
+   Compartir para crear · CONOCIMIENTO DEL BOT «ASESOR DE INCLUSIÓN»
    ---------------------------------------------------------------------
    Este archivo «entrena» al bot del departamento Inclusión y Accesibilidad.
    - BIBLIOTECA: documentos de referencia (título, autoría, resumen).

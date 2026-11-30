@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Saber y Hacer · Conocimiento del bot «Moderador» (Moderación y Normativa)
+   Compartir para crear · Conocimiento del bot «Moderador» (Moderación y Normativa)
    --------------------------------------------------------------------------
    - NORMAS:  las normas del foro (lo que ve quien pregunta «normas»).
    - LEYES:   normativa de referencia con enlace oficial (BOE / EUR-Lex).
@@ -213,15 +213,15 @@ window.SYH_MODERACION = (function(){
     {id:"dsa", titulo:"Reglamento de Servicios Digitales (DSA)",
      k:["dsa","ley de servicios digitales","reglamento de servicios digitales","servicios digitales","digital services act","union europea","europa","europeo","cnmc","coordinador","notificacion y accion","transparencia","obligaciones"],
      r:"La «Ley de Servicios Digitales» es en realidad un Reglamento europeo: el Reglamento (UE) 2022/2065, directamente aplicable en España desde el 17 de febrero de 2024. El coordinador de servicios digitales en España es la CNMC.\n\n"+
-       "Obligaciones para cualquier web que aloje contenidos de usuarios, también las pequeñas como Saber y Hacer:\n"+
+       "Obligaciones para cualquier web que aloje contenidos de usuarios, también las pequeñas como Compartir para crear:\n"+
        "• Términos de uso claros que expliquen qué se modera y cómo (art. 14).\n"+
        "• Un mecanismo sencillo de notificación y acción para que cualquiera avise de contenidos ilícitos (art. 16).\n"+
        "• Explicar los motivos al usuario cuando se retira su contenido o se suspende su cuenta, indicando las vías de recurso (art. 17).\n"+
        "• Avisar a las autoridades si se detecta un posible delito que amenace la vida o la seguridad de alguien (art. 18).\n\n"+
-       "Obligaciones de las plataformas medianas y grandes, de las que están exentas las micro y pequeñas empresas: sistema interno de reclamaciones, alertadores fiables, informes de transparencia… Aun así, ofrecer una vía de reclamación es una buena práctica, y Saber y Hacer la tiene (pregúntame «apelar»).",
+       "Obligaciones de las plataformas medianas y grandes, de las que están exentas las micro y pequeñas empresas: sistema interno de reclamaciones, alertadores fiables, informes de transparencia… Aun así, ofrecer una vía de reclamación es una buena práctica, y Compartir para crear la tiene (pregúntame «apelar»).",
      refs:["dsa","lssi"]},
 
-    {id:"denunciar", titulo:"Cómo denunciar un contenido en Saber y Hacer",
+    {id:"denunciar", titulo:"Cómo denunciar un contenido en Compartir para crear",
      k:["denunciar","denuncia","denuncio","reportar","reporte","reporto","avisar","notificar","inapropiado","contenido ilegal","contenido ilicito","boton","bandera","como denuncio","quiero denunciar"],
      r:"{{CANAL}}\n\n"+
        "Para que la denuncia sea útil:\n"+
@@ -301,7 +301,7 @@ window.SYH_MODERACION = (function(){
        "• Cómo denunciar un contenido y cómo reclamar una decisión.\n"+
        "• Qué datos personales se tratan y para qué (con su política de privacidad).\n"+
        "• Que cada persona es responsable de lo que publica.\n\n"+
-       "En Saber y Hacer, quien se registra acepta publicar con su perfil público y respetar las normas del foro. Escribe «normas» para verlas completas.",
+       "En Compartir para crear, quien se registra acepta publicar con su perfil público y respetar las normas del foro. Escribe «normas» para verlas completas.",
      refs:["dsa","lssi","lopd"]}
   ];
 

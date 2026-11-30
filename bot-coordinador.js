@@ -1,5 +1,5 @@
 /* =====================================================================
-   Saber y Hacer · 🧭 Coordinador de Bots
+   Compartir para crear · 🧭 Coordinador de Bots
    ---------------------------------------------------------------------
    Coordina el trabajo de todos los bots de la web:
    1. DERIVA: averigua qué bot sabe más de cada pregunta (puntúa los temas
@@ -152,7 +152,7 @@ window.SYH_COORDINADOR = (function () {
 
   /* En los demás bots: si la pregunta es claramente de otro, se sugiere */
   function derivar(text, actual, reply) {
-    if (!text || /\b(112|024)\b/.test(reply || "") || NOVEDADES_RX.test(N(text))) return null;
+    if (!text || /\b(112|024)\b/.test(reply || "") || NOVEDADES_RX.test(N(text)) || /compartir para crear|saber y hacer/.test(N(text))) return null;   // preguntas sobre la propia web: las responde cualquiera
     const da = dept(actual);
     if (da && (da.bot.quick || []).some((q) => N(q) === N(text))) return null;   // sus propios botones
     const P = puntuar(text);
@@ -321,7 +321,7 @@ window.SYH_COORDINADOR = (function () {
 
   /* ---------- 5. Respuestas del propio Coordinador ---------- */
   function listaBots() {
-    return "📋 <b>Los bots de Saber y Hacer</b> (pulsa para abrir):\n<div>" +
+    return "📋 <b>Los bots de Compartir para crear</b> (pulsa para abrir):\n<div>" +
       DEPARTMENTS.filter((d) => d.id !== "coordinador").map((d) => boton(d.id, d.icon + " " + d.name)).join("") + "</div>";
   }
 

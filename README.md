@@ -1,4 +1,4 @@
-# Saber y Hacer · Foro colaborativo de especialistas
+# Compartir para crear · Foro colaborativo de especialistas
 
 Foro multidisciplinar para profesionales de **Educación, Salud, Inclusión y Nutrición**, donde el conocimiento (*qué dice la evidencia*) y la práctica (*qué ha funcionado en el aula, la consulta o el comedor*) colaboran para resolver problemas reales.
 
@@ -75,4 +75,4 @@ python3 server.py        # abre http://localhost:8080
 
 ## Licencia
 
-Contenido y código © Saber y Hacer. Las noticias enlazan a sus medios de origen, que conservan todos sus derechos.
+Contenido y código © Compartir para crear. Las noticias enlazan a sus medios de origen, que conservan todos sus derechos.

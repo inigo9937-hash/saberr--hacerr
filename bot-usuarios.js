@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Saber y Hacer · Conocimiento del bot «Asistente» (Atención al Usuario)
+   Compartir para crear · Conocimiento del bot «Asistente» (Atención al Usuario)
    --------------------------------------------------------------------------
    Guías paso a paso basadas en las funciones reales de la web, buenas
    prácticas de atención al usuario en foros (autoservicio, ayuda entre
@@ -15,9 +15,9 @@
 window.SYH_USUARIOS = (function(){
 
   const TEMAS = [
-    {id:"inicio", titulo:"Primeros pasos en Saber y Hacer",
-     k:["empezar","primeros pasos","soy nuevo","soy nueva","nuevo aqui","nueva aqui","que es esta web","que es saber y hacer","para que sirve","como funciona","bienvenida","que puedo hacer","no se por donde empezar","tutorial","guia"],
-     r:"Saber y Hacer es un foro donde profesionales de Educación, Salud, Inclusión y Nutrición se ayudan entre sí: unos aportan conocimiento (teoría, evidencia) y otros práctica (experiencia real).\n\n"+
+    {id:"inicio", titulo:"Primeros pasos en Compartir para crear",
+     k:["empezar","primeros pasos","soy nuevo","soy nueva","nuevo aqui","nueva aqui","que es esta web","que es saber y hacer","que es compartir para crear","para que sirve","como funciona","bienvenida","que puedo hacer","no se por donde empezar","tutorial","guia"],
+     r:"Compartir para crear es un foro donde profesionales de Educación, Salud, Inclusión y Nutrición se ayudan entre sí: unos aportan conocimiento (teoría, evidencia) y otros práctica (experiencia real).\n\n"+
        "Primeros pasos:\n"+
        "1) Explora sin registrarte: lee el 🗣️ Foro, las 💼 Ofertas y las 📰 Noticias.\n"+
        "2) Crea tu perfil con el botón 👤 Mi perfil (arriba a la derecha) para poder participar.\n"+
@@ -234,7 +234,7 @@ window.SYH_USUARIOS = (function(){
 
     {id:"comunidad", titulo:"Buenas prácticas para gestionar la comunidad (equipo)",
      k:["gestionar la comunidad","gestiono la comunidad","gestionar el foro","gestiono el foro","dinamizar","dinamizar el foro","dinamizar la comunidad","atender a los usuarios","gestionar usuarios","community manager","gestion de comunidad","atencion al cliente","atencion al usuario","soporte","autoservicio","peer to peer","entre iguales","ticket","tickets","omnicanal","omnicanalidad","rapport","fidelizacion","social listening","escucha social","metricas","kpi","tiempo de respuesta","agente","agentes","equipo de soporte"],
-     r:"Claves de la atención al usuario en foros, aplicadas a Saber y Hacer:\n\n"+
+     r:"Claves de la atención al usuario en foros, aplicadas a Compartir para crear:\n\n"+
        "1) Autoservicio primero: la mayoría de las personas prefiere resolver por su cuenta. Aquí lo cubren el buscador, los hilos resueltos y los bots.\n"+
        "2) Ayuda entre iguales: la comunidad responde las dudas habituales y el equipo se centra en los casos complejos. Hay que animar a responder y a marcar los hilos como «Resuelto».\n"+
        "3) Intervenir a tiempo: revisar a diario los hilos sin respuesta (pregúntame «sin respuesta»). Si pasan 48-72 horas sin ayuda, aportar algo o invitar a alguien experto.\n"+
