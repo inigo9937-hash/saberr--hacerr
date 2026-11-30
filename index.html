@@ -236,6 +236,11 @@
   body.a11y-contrast .dept-bot-tag{background:#ffe600;color:#000}
   /* Reducir animaciones */
   body.a11y-reduce *{animation:none!important;transition:none!important}
+  body.a11y-contrast header{background:#000;border-bottom:2px solid #ffe600}
+  body.a11y-contrast input,body.a11y-contrast select,body.a11y-contrast textarea{background:#000;color:#fff;border:2px solid #ffe600}
+  body.a11y-contrast input::placeholder,body.a11y-contrast textarea::placeholder{color:#ffe600}
+  body.a11y-contrast .tab.active{background:#ffe600;color:#000}
+  .stat{min-width:0;overflow-wrap:break-word;hyphens:auto}
   /* ---- Foro compartido, moderación y ajustes móviles ---- */
   .b-demo{background:#f3f4f6;color:#374151;border:1px dashed #9ca3af}
   .b-hidden{background:#fee2e2;color:#991b1b}
@@ -279,6 +284,9 @@
     body{padding-bottom:58px}
     .header-right{width:100%;display:flex;justify-content:flex-end;align-items:center}
   }
+  /* Foro integrado en otra web: usa la barra de accesibilidad de la página que lo contiene */
+  body.embedded-a11y .a11y-bar{display:none}
+  @media (max-width:700px){body.embedded-a11y{padding-bottom:0}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2880,6 +2888,26 @@ if("speechSynthesis" in window){
   window.speechSynthesis.onvoiceschanged=()=>{};
   // Precargar voces tras un breve retardo (Chrome carga las voces con retraso)
   setTimeout(()=>{try{window.speechSynthesis.getVoices();}catch(e){}},200);
+}
+
+// ============ Foro integrado en otras webs (p. ej. Actividad física en Euskadi) ============
+// La página que contiene el foro envía sus ajustes de accesibilidad; se aplican aquí
+// y se oculta la barra propia para que no haya dos barras a la vez.
+const EMBED_ORIGINS=["https://inigo9937-hash.github.io"];
+if(window.top!==window.self){
+  window.addEventListener("message",e=>{
+    if(EMBED_ORIGINS.indexOf(e.origin)<0||!e.data||e.data.type!=="cpc-a11y")return;
+    const d=e.data;
+    document.body.classList.add("embedded-a11y");
+    a11yFontScale=Math.min(1.6,Math.max(0.85,Number(d.scale)||1));
+    document.documentElement.style.fontSize=(a11yFontScale*100)+"%";
+    document.body.classList.toggle("a11y-easy",!!d.easy);
+    document.body.classList.toggle("a11y-contrast",!!d.contrast);
+    document.body.classList.toggle("a11y-reduce",!!d.reduce);
+    updateA11yBtns();
+    if(d.leer)readMainContent();
+  });
+  EMBED_ORIGINS.forEach(o=>{try{window.parent.postMessage({type:"cpc-ready"},o);}catch(e){}});
 }
 
 seed();
