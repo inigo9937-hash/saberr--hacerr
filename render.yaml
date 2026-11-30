@@ -1,16 +1,11 @@
-# Configuración para desplegar en Render (render.com)
-# Render lo detecta automáticamente cuando subes este archivo a tu repositorio.
+# Render (render.com) · la web es un SITIO ESTÁTICO: no necesita servidor.
+# - Las noticias están en news.json (GitHub Actions lo actualiza cada día).
+# - El foro compartido usa Supabase y el contacto usa FormSubmit, desde el navegador.
+# Este archivo solo se usa si creas el servicio como "Blueprint" en Render.
 services:
   - type: web
     name: saber-y-hacer
-    # Plan gratuito para empezar; sube a starter/pro si necesitas más recursos
-    plan: free
-    autoDeploy: true
-    # No hay paso de build (el proyecto es Python puro, sin dependencias de terceros)
+    runtime: static
     buildCommand: ""
-    startCommand: python3 server.py
-    # Comprobación de salud rápida en la web (el servidor responde / al instante).
-    # /api/news también funciona, pero fetchea RSS y puede tardar en el primer inicio.
-    healthCheckPath: /
-    # Render asigna automáticamente la variable PORT; server.py la lee y se
-    # ajusta al puerto que Render le conceda, así que no la fijamos aquí.
+    staticPublishPath: .
+    autoDeploy: true

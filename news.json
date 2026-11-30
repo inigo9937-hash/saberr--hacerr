@@ -1,0 +1,966 @@
+{
+ "updated": "30/11/2026 02:35",
+ "count": 96,
+ "news": [
+  {
+   "id": "n5c8cc7ac73",
+   "sector": "Salud",
+   "title": "El equipo sanitario que lleva a Feijóo a la Presidencia de España",
+   "summary": "Julio García Comesaña, Carmen Fúnez, Elvira Velasco o Enrique Ruiz Escudero figuran entre los perfiles técnicos y orgánicos que han marcado la política sanitaria del líder popular",
+   "source": "Redacción Médica",
+   "iso": "2026-11-30T00:25:38+00:00",
+   "date": "30/11/2026",
+   "url": "https://www.redaccionmedica.com/politica/20261130/el-equipo-sanitario-que-lleva-feijoo-la-presidencia-de-espana/367156_0.html"
+  },
+  {
+   "id": "nbbd64c37fe",
+   "sector": "Salud",
+   "title": "El Congreso 'pierde' músculo sociosanitario pero se refuerza con referentes médicos y exgestores",
+   "summary": "Pese a la entrada de cinco médicos y dos enfermeras, la Cámara Baja pierde 31 representantes vinculados a Sanidad y Derechos Sociales respecto a la última legislatura Y además: La victoria del PP el 29N abre un nuevo ciclo sanitario condicionado a un acuerdo con Vox",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T23:27:30+00:00",
+   "date": "30/11/2026",
+   "url": "https://www.redaccionmedica.com/politica/20261130/el-congreso-pierde-musculo-sociosanitario-pero-se-refuerza-con-referentes-medicos-exgestores/367150_0.html"
+  },
+  {
+   "id": "n94a8aef45e",
+   "sector": "Salud",
+   "title": "Alberto Núñez Feijóo, el gestor que dirigió el Insalud y que será el octavo presidente de la democracia",
+   "summary": "Nacido en Ourense, el hasta el momento líder de la oposición destaca por su posición en diferentes puestos de responsabilidad Y además: Feijóo llama al voto de los sanitarios: \"Necesitamos una sanidad pública con más médicos\"",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T22:12:15+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.redaccionmedica.com/politica/20261129/alberto-nunez-feijoo-el-gestor-que-dirigio-insalud-sera-octavo-presidente-de-la-democracia/366559_0.html"
+  },
+  {
+   "id": "n7497d43f45",
+   "sector": "Salud",
+   "title": "La mayoría absoluta en Sanidad conlleva una gran responsabilidad",
+   "summary": "El Editorial de Redacción Médica",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T22:10:30+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.redaccionmedica.com/opinion/20261129/la-mayoria-absoluta-en-sanidad-conlleva-una-gran-responsabilidad/367154_14.html"
+  },
+  {
+   "id": "n1a653b23ac",
+   "sector": "Salud",
+   "title": "Tarjeta sanitaria única y plan contra listas de espera: la sanidad de una alianza PP-Vox tras el 29N",
+   "summary": "Los dos programas prometen mejorar retribuciones a médicos, revisar las guardias y atraer talento emigrado Y además: Fúnez (PP): \"Toda medida sanitaria que aprobemos llevará una memoria económica y una previsión presupuestaria\"",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T22:09:06+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.redaccionmedica.com/politica/20261129/tarjeta-sanitaria-unica-plan-contra-listas-de-espera-la-sanidad-una-alianza-pp-vox-tras-el/366662_0.html"
+  },
+  {
+   "id": "n8f36ac1e31",
+   "sector": "Salud",
+   "title": "La victoria del PP el 29N abre un nuevo ciclo sanitario condicionado a un acuerdo con Vox",
+   "summary": "El ajuste de escaños obliga a populares y Vox a pactar la gobernabilidad y encajar sus exigencias en materia sanitaria y de estructura ministerial Y además: Sánchez convoca elecciones: los españoles decidirán el futuro de su sanidad el próximo 29 de noviembre",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T21:40:46+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.redaccionmedica.com/politica/20261129/la-victoria-del-pp-el-abre-un-nuevo-ciclo-sanitario-condicionado-acuerdo-con-vox/367151_0.html"
+  },
+  {
+   "id": "nc175b14d04",
+   "sector": "Educación",
+   "title": "Martín Ibarra: «Una beatificación invita a crear cultura viva de santidad»",
+   "summary": "Martín Ibarra, director de las Jornadas Martiriales, anima a mantener el testimonio de los mártires con una cultura que recuerde su ejemplo.",
+   "source": "Magisterio",
+   "iso": "2026-11-29T21:00:57+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.magisnet.com/2026/11/martin-ibarra-una-beatificacion-invita-a-crear-cultura-viva-de-santidad/"
+  },
+  {
+   "id": "n474f4f9fee",
+   "sector": "Salud",
+   "title": "Marc Márquez, un adiós con sonrisa: «La felicidad que siento es inexplicable»",
+   "summary": "La retirada por sorpresa del campeón de motociclismo Marc Márquez porque empezó «a sentir miedo, pero no a la velocidad», sino a las lesiones, vuelve a poner en el foco una realidad habitual en el deporte de élite: a veces no se deja la competición por desgaste o falta de ambición, sino porque el cu",
+   "source": "EFE Salud",
+   "iso": "2026-11-29T17:54:49+00:00",
+   "date": "29/11/2026",
+   "url": "https://efesalud.com/marc-marquez-retirada-lesiones-salud-mental/"
+  },
+  {
+   "id": "nbf0e76a7c3",
+   "sector": "Salud",
+   "title": "El tabaco, un inesperado aliado para abaratar los tratamientos contra el cáncer",
+   "summary": "Investigadores de la Universidad de Copenhague han descifrado la fórmula biológica para producir paclitaxel, un medicamento empleado contra el cáncer de mama, ovario y pulmón.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-29T17:21:17+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.20minutos.es/salud/tabaco-un-inesperado-aliado-para-abaratar-los-tratamientos-contra-cancer_7067273_0.html"
+  },
+  {
+   "id": "n78297712e3",
+   "sector": "Salud",
+   "title": "\"El 2027 puede ser el año del nuevo programa MIR de Medicina Interna\"",
+   "summary": "Redacción Médica entrevista a José Manuel Porcel Pérez, nuevo presidente de la Sociedad Española de Medicina Interna (SEMI), que revela cuáles son las prioridades de su mandato y los principales retos de la especialidad Y además: La inflamación, el enemigo oculto de Interna que dispara el riesgo car",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T17:05:02+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.redaccionmedica.com/profesionales/sociedades-cientificas/20261129/el-puede-ser-el-ano-del-nuevo-programa-mir-de-medicina-interna/366996_0.html"
+  },
+  {
+   "id": "n22418513ee",
+   "sector": "Salud",
+   "title": "El concepto de organización sanitaria integrada exige herramientas de comunicación bidireccional",
+   "summary": "El broche final del XVIII Encuentro Global de Directivos de la Salud reúne a cuatro responsables hospitalarios y de áreas integradas para analizar cómo ganar capacidad resolutiva y superar la fragmentación asistencial Y además: Portugal: la segunda ola reformista de la Atención Primaria e Integrada",
+   "source": "Redacción Médica",
+   "iso": "2026-11-29T16:25:25+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.redaccionmedica.com/politica/20261129/el-concepto-de-organizacion-sanitaria-integrada-exige-herramientas-comunicacion-bidireccional/367073_0.html"
+  },
+  {
+   "id": "nb0b250e8eb",
+   "sector": "Educación",
+   "title": "¿Agotado de dar clase? Estos libros ayudan a combatir el burnout docente",
+   "summary": "Múltiples tareas administrativas, ratios elevadas, alumnado muy diverso… Estas son algunas de las dificultades a la que tiene que hacer frente el profesorado y que produce el síndrome del burnout docente.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-29T11:00:00+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/libros/burnout-docente-libros/"
+  },
+  {
+   "id": "n20dbd143b2",
+   "sector": "Educación",
+   "title": "Qué debería cambiar TikTok para prevenir el uso problemático entre adolescentes",
+   "summary": "La profesora de la UOC Camino López García plantea introducir un cortafuegos conversacional antes del flujo de vídeos para que los adolescentes definan el propósito, los contenidos y la duración de cada sesión. La medida busca devolver capacidad de decisión a los usuarios y reducir la exposición a e",
+   "source": "Magisterio",
+   "iso": "2026-11-29T08:46:25+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.magisnet.com/2026/11/que-deberia-cambiar-tiktok-para-prevenir-el-uso-problematico-entre-adolescentes/"
+  },
+  {
+   "id": "n08c69b7da5",
+   "sector": "Salud",
+   "title": "¿Puede una pareja sobrevivir a diferencias políticas? Lo que dice la psicología",
+   "summary": "Las diferencias ideológicas pueden ir mucho más allá del voto y afectar a la convivencia, las decisiones cotidianas y los proyectos de futuro.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-29T08:05:03+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.20minutos.es/salud/psicologia/puede-pareja-sobrevivir-las-diferencias-politicas-que-dice-psicologia_7061312_0.html"
+  },
+  {
+   "id": "nad2c6dfe16",
+   "sector": "Salud",
+   "title": "Contrarrestar el deterioro de los óvulos por la edad (y la infertilidad), el objetivo de esta investigación",
+   "summary": "El deterioro cromosómico relacionado con la edad es una de las principales causas de la disminución de la fertilidad femenina, lo que contribuye a la infertilidad y al fracaso de los tratamientos de fecundación in vitro. Un nuevo método probado en ratones da un paso que podría ayuda a contrarrestar ",
+   "source": "EFE Salud",
+   "iso": "2026-11-29T08:02:00+00:00",
+   "date": "29/11/2026",
+   "url": "https://efesalud.com/ovulos-edad-infertilidad-investigacion/"
+  },
+  {
+   "id": "n89db05f38d",
+   "sector": "Educación",
+   "title": "Estonia lleva la inteligencia artificial a las aulas para enseñar a pensar, no para dar respuestas",
+   "summary": "Con AI Leap, Estonia impulsa un programa nacional que combina herramientas de IA, formación docente e investigación para integrar esta tecnología en las aulas sin sustituir el pensamiento del alumnado.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-29T08:00:00+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/noticias/estonia-ai-leap-inteligencia-artificial-educacion/"
+  },
+  {
+   "id": "n8b65f6bd17",
+   "sector": "Salud",
+   "title": "¿Te aburres a menudo y descansas mal? La conexión inesperada entre el sueño y el aburrimiento",
+   "summary": "Un nuevo estudio dirigido por investigadores de la Universidad de Waterloo (Canadá) ha encontrado una relación entre una mayor propensión al aburrimiento y una peor calidad del sueño, lo que apunta a que nuestras dificultades para gestionar el aburrimiento también podrían estar vinculadas a cómo des",
+   "source": "Infosalus",
+   "iso": "2026-11-29T07:29:51+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-te-aburres-menudo-descansas-mal-conexion-inesperada-sueno-aburrimiento-20261129082951.html"
+  },
+  {
+   "id": "n992340045f",
+   "sector": "Salud",
+   "title": "¿Puede el tabaco ayudar a fabricar fármacos contra el cáncer más baratos? La ciencia encuentra una nueva vía",
+   "summary": "Investigadores de la Universidad de Copenhague (Dinamarca) han descifrado cómo se produce de forma natural el taxol (paclitaxel), un fármaco oncológico ampliamente utilizado, en un descubrimiento que podría ser fundamental para lograr una producción a gran escala y más económica del fármaco, utiliza",
+   "source": "Infosalus",
+   "iso": "2026-11-29T07:14:53+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-puede-tabaco-ayudar-fabricar-farmacos-contra-cancer-mas-baratos-ciencia-encuentra-nueva-via-20261129081453.html"
+  },
+  {
+   "id": "n6ccb3cb094",
+   "sector": "Salud",
+   "title": "¿Cómo adelgazar sin perder firmeza? Las claves para preservar el músculo y qué funciona realmente contra la flacidez",
+   "summary": "¿Es posible adelgazar sin que aparezca flacidez? ¿Sirve de algo tomar suplementos de colágeno? ¿Y perder peso lentamente evita que la piel quede descolgada? Son algunas de las preguntas que se hacen muchas personas cuando comienzan a adelgazar. Sin embargo, no todas las recomendaciones que circulan ",
+   "source": "Infosalus",
+   "iso": "2026-11-29T06:59:53+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-adelgazar-perder-firmeza-claves-preservar-musculo-funciona-realmente-contra-flacidez-20261129075953.html"
+  },
+  {
+   "id": "nefdeceff4a",
+   "sector": "Salud",
+   "title": "Los errores que cometes entrenando: más muchas veces puede ser menos",
+   "summary": "Por muchas experiencia que tengas, hay una serie de principios básicos a la hora de entrenar para una carrera, sea cual sea.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-29T06:00:00+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.20minutos.es/salud/errores-cometes-entrenando-mas-muchas-veces-puede-ser-menos_7064729_0.html"
+  },
+  {
+   "id": "n7dc7fbde25",
+   "sector": "Salud",
+   "title": "¿Puede hacerte subir de peso trabajar desde casa? Estas son las consecuencias para la salud",
+   "summary": "A pesar de las muchas ventajas del teletrabajo, hay ciertos aspectos que no son tan positivos para la salud, un posible aumento de peso está entre ellos.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-29T06:00:00+00:00",
+   "date": "29/11/2026",
+   "url": "https://www.20minutos.es/salud/trabajar-desde-casa-aumento-peso-consecuencias_7052053_0.html"
+  },
+  {
+   "id": "na64a785cf6",
+   "sector": "Salud",
+   "title": "Un estudio revela que la comida basura afecta negativamente la salud mental y la capacidad cognitiva de los menores",
+   "summary": "La investigación, basada en 17 estudios australianos, relaciona el consumo de ultraprocesados y bebidas azucaradas con un peor rendimiento académico y bienestar emocional.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-28T15:37:30+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.20minutos.es/salud/un-estudio-revela-que-comida-basura-afecta-negativamente-salud-mental-capacidad-cognitiva-los-menores_7067066_0.html"
+  },
+  {
+   "id": "nd012488d87",
+   "sector": "Salud",
+   "title": "Un estudio constata que las mujeres que padecen violencia machista sufren daño cerebral",
+   "summary": "La investigación apunta al deterioro de la memoria y otras funciones cognitivas por el estrés prolongado, los golpes en la cabeza y los intentos de estrangulamiento.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-28T14:30:56+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.20minutos.es/salud/un-estudio-constata-que-las-mujeres-que-padecen-violencia-machista-sufren-dano-cerebral_7067055_0.html"
+  },
+  {
+   "id": "n164d4cf2b1",
+   "sector": "Educación",
+   "title": "Escuelas Católicas reivindica la libertad de enseñanza a un día de las elecciones",
+   "summary": "La clausura del XVIII Congreso de Escuelas Católicas adquirió un marcado tono político a un día de las elecciones generales del 29 de noviembre. Pedro Huerta denunció las normas que, a su juicio, amenazan la pluralidad educativa y defendió el derecho de las familias a elegir centro.",
+   "source": "Magisterio",
+   "iso": "2026-11-28T13:53:17+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.magisnet.com/2026/11/545874/"
+  },
+  {
+   "id": "nbb1a590ae3",
+   "sector": "Educación",
+   "title": "Educación convocará 2.158 plazas para Secundaria, FP y otros cuerpos en 2027",
+   "summary": "La Consejería de Educación y Formación Profesional convocará 2.158 plazas para el cuerpo de Secundaria, Formación Profesional y otros cuerpos en las oposiciones que se celebrarán el próximo año, ha informado la Comunidad Autónoma con motivo de la reunión de la Mesa Sectorial de Educación.",
+   "source": "Magisterio",
+   "iso": "2026-11-28T12:14:55+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.magisnet.com/2026/11/educacion-convocara-2-158-plazas-para-secundaria-fp-y-otros-cuerpos-en-2027/"
+  },
+  {
+   "id": "n3d74b0e383",
+   "sector": "Educación",
+   "title": "¡Cuenta atrás para Navidad! Los mejores calendarios de adviento infantiles",
+   "summary": "Con experimentos científicos, de animales, de dinosaurios o para decorar la casa con toques navideños. Estos calendarios compuestos por 24 casillas son ideales para los más pequeños.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-28T11:00:00+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/familias/calendarios-de-adviento-infantiles/"
+  },
+  {
+   "id": "n3ba2e796e7",
+   "sector": "Salud",
+   "title": "Ejercicio aeróbico y ejercicio anaeróbico: las diferencias entre ellos",
+   "summary": "Descubre en qué se diferencian, qué beneficios tiene cada tipo de ejercicio y por qué combinarlos ayuda a mejorar la salud.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-28T11:00:00+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.20minutos.es/salud/ejercicios/ejercicio-aerobico-ejercicio-anaerobico-las-diferencias-entre-ellos_7049915_0.html"
+  },
+  {
+   "id": "n17afab8816",
+   "sector": "Salud",
+   "title": "La pérdida del cromosoma Y con la edad podría aumentar el riesgo de infarto, cáncer y alzhéimer en los hombres",
+   "summary": "La alteración genética, más frecuente a partir de los 60 años, afecta especialmente a las células sanguíneas y podría influir en el sistema inmunitario.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-28T10:24:34+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.20minutos.es/salud/perdida-cromosoma-con-edad-podria-aumentar-riesgo-infarto-cancer-alzheimer-los-hombres_7066997_0.html"
+  },
+  {
+   "id": "na0f17a200f",
+   "sector": "Educación",
+   "title": "Pequeños científicos exploran la ciencia dentro y fuera del colegio",
+   "summary": "La Facultad de Ciencias de la Universidad de Granada pone en marcha «¡A explorar, pequeños grandes científicos!», un proyecto que llevará talleres y experimentos a las aulas y permitirá al alumnado conocer los laboratorios universitarios para despertar su curiosidad y acercarle la investigación desd",
+   "source": "Magisterio",
+   "iso": "2026-11-28T08:39:58+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.magisnet.com/2026/11/pequenos-cientificos-exploran-la-ciencia-dentro-y-fuera-del-colegio/"
+  },
+  {
+   "id": "n019767d963",
+   "sector": "Educación",
+   "title": "Animales en el aula: beneficios educativos y claves para integrarlos con éxito",
+   "summary": "La Educación Asistida con Animales impulsa el aprendizaje y la comunicación en el aula. Así lo explica Ana Martín López, maestra de Educación Primaria y especialista en Audición y Lenguaje.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-28T08:00:00+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/opinion/educacion-asistida-con-animales-eaa/"
+  },
+  {
+   "id": "n589a7d6f5f",
+   "sector": "Salud",
+   "title": "¿Qué relación tiene la comida basura con la salud mental y el rendimiento escolar de los niños? Alertan de sus efectos",
+   "summary": "Un nuevo estudio dirigido por la Universidad de Flinders (Australia) ha revelado cómo las malas elecciones alimentarias durante la infancia y la adolescencia pueden contribuir a problemas de salud mental y cognitivos, y potencialmente a otras enfermedades.",
+   "source": "Infosalus",
+   "iso": "2026-11-28T07:29:50+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.infosalus.com/nutricion/noticia-relacion-tiene-comida-basura-salud-mental-rendimiento-escolar-ninos-alertan-efectos-20261128082950.html"
+  },
+  {
+   "id": "n3149f77f16",
+   "sector": "Salud",
+   "title": "¿Solo una manía? Morderse las uñas o arrancarse el pelo, causa (y señal) de un malestar que pasa desapercibido",
+   "summary": "Un nuevo estudio ha revelado que comportamientos repetitivos centrados en el cuerpo como arrancarse el pelo, pellizcarse y morderse las uñas pueden ser una fuente importante de angustia, especialmente entre los jóvenes que también han experimentado ansiedad, depresión y acoso escolar.",
+   "source": "Infosalus",
+   "iso": "2026-11-28T07:14:56+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-solo-mania-morderse-arrancarse-pelo-causa-senal-malestar-pasa-desapercibido-20261128081456.html"
+  },
+  {
+   "id": "n458daa09a6",
+   "sector": "Salud",
+   "title": "¿Es realmente necesario ducharse todos los días? Esto es lo que dicen los dermatólogos",
+   "summary": "La 'norma' es ducharse a diario e incluso muchas personas lo hacen más de una vez al día pero, ¿sabías que la frecuencia de la ducha debería depender de cuánto sudamos, de la actividad física, de la época del año, y del tipo de piel? Aunque también importa cómo nos duchamos. El agua muy caliente, lo",
+   "source": "Infosalus",
+   "iso": "2026-11-28T06:59:45+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-realmente-necesario-ducharse-todos-dias-esto-dicen-dermatologos-20261128075945.html"
+  },
+  {
+   "id": "n32923cab00",
+   "sector": "Inclusión",
+   "title": "Abierta la inscripción para 17 empleos públicos dirigidos a personas con discapacidad intelectual",
+   "summary": "TRAGSA han publicado 17 puestos de trabajo para personas con discapacidad intelectual. La entrada Abierta la inscripción para 17 empleos públicos dirigidos a personas con discapacidad intelectual se publicó primero en Plena inclusión .",
+   "source": "Plena inclusión",
+   "iso": "2026-11-28T06:08:00+00:00",
+   "date": "28/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/abierta-la-inscripcion-para-17-empleos-publicos-dirigidos-a-personas-con-discapacidad-intelectual/"
+  },
+  {
+   "id": "n4265dbb832",
+   "sector": "Educación",
+   "title": "Miles de profesores vuelven a llenar las calles de Madrid contra la mano dura de Ayuso: “¡No nos callarán!“",
+   "summary": "Una multitud se manifiesta, un mes y medio después del inicio de la huelga indefinida, para defender la libertad de expresión y exigir una negociación",
+   "source": "El País · Educación",
+   "iso": "2026-11-27T19:08:53+00:00",
+   "date": "27/11/2026",
+   "url": "https://elpais.com/educacion/2026-11-27/los-profesores-de-madrid-vuelven-a-llenar-las-calles-contra-la-mano-dura-de-ayuso-no-nos-callaran.html"
+  },
+  {
+   "id": "n42308bc2eb",
+   "sector": "Educación",
+   "title": "Miles de personas elevan la presión sobre Ayuso con otra marea verde en plena huelga educativa: \"Está jugando con los profesores\"",
+   "summary": "Miles de personas vuelven a salir a la calle para apoyar a los profesores madrileños, que llevan 44 días en huelga, en pleno conflicto con el gobierno regional Almodóvar, Rosa Montero y Bardem: más de 130 personalidades de la cultura respaldan la huelga educativa en Madrid Han pasado 44 días desde q",
+   "source": "elDiario.es · Sociedad",
+   "iso": "2026-11-27T17:52:43+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.eldiario.es/sociedad/miles-personas-elevan-presion-ayuso-marea-verde-plena-huelga-educativa-jugando-profesores_1_13700101.html"
+  },
+  {
+   "id": "nd7bbf42ad7",
+   "sector": "Salud",
+   "title": "La OMS destaca que las muertes por sarampión caen un 91% desde el año 2000, aunque millones de niños siguen sin vacunar",
+   "summary": "La Organización Mundial de la Salud (OMS) ha destacado que las muertes por sarampión en todo el mundo se encuentran en mínimos históricos, con cerca de 72.000 fallecimientos en 2025, lo que supone una reducción del 91 por ciento respecto al año 2000, aunque ha alertado de que el año pasado más de 29",
+   "source": "Infosalus",
+   "iso": "2026-11-27T17:01:51+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-oms-destaca-muertes-sarampion-caen-91-ano-2000-millones-ninos-siguen-vacunar-20261127180151.html"
+  },
+  {
+   "id": "neb0f8c8382",
+   "sector": "Educación",
+   "title": "Cuatro miradas para educar sin correr: de la slow life a la espiritualidad",
+   "summary": "La segunda jornada del XVIII Congreso de Escuelas Católicas ha abordado la necesidad de recuperar un ritmo humano desde cuatro perspectivas: la vida cotidiana, la educación, la tecnología y la espiritualidad. Carl Honoré, Silvia Sánchez, María Zabala y Teresa Gil han coincidido en que vivir despacio",
+   "source": "Magisterio",
+   "iso": "2026-11-27T15:22:25+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.magisnet.com/2026/11/cuatro-miradas-para-educar-sin-correr-de-la-slow-life-a-la-espiritualidad/"
+  },
+  {
+   "id": "nab6e666c1f",
+   "sector": "Educación",
+   "title": "El enfermero de un colegio jesuita de Barcelona niega tocamientos a dos niñas por los que la Fiscalía le pide 20 años",
+   "summary": "Visto para sentencia el juicio contra un religioso por hechos ocurridos en 2000, cuando las denunciantes tenían entre 6 y 7 años",
+   "source": "El País · Sociedad",
+   "iso": "2026-11-27T15:12:46+00:00",
+   "date": "27/11/2026",
+   "url": "https://elpais.com/sociedad/2026-11-27/el-enfermero-de-un-colegio-jesuita-de-barcelona-niega-tocamientos-a-dos-ninas-por-los-que-la-fiscalia-le-pide-20-anos.html"
+  },
+  {
+   "id": "n4075353e3c",
+   "sector": "Salud",
+   "title": "industria | Finaliza el periodo transitorio de RECOPS con más de 340.000 productos sanitarios comunicados",
+   "summary": "industria: Finaliza el periodo transitorio de RECOPS con más de 340.000 productos sanitarios comunicados",
+   "source": "ConSalud",
+   "iso": "2026-11-27T14:01:31+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/industria/finaliza-el-periodo-transitorio-de-recops-con-mas-de-340000-productos-sanitarios-comunicados.html"
+  },
+  {
+   "id": "n443a009d7f",
+   "sector": "Salud",
+   "title": "país vasco | La segunda fase de la OPE 23-24-25 de Osakidetza termina con más de 8.800 personas convocadas",
+   "summary": "país vasco: La segunda fase de la OPE 23-24-25 de Osakidetza termina con más de 8.800 personas convocadas",
+   "source": "ConSalud",
+   "iso": "2026-11-27T13:52:16+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/autonomias/pais-vasco/la-segunda-fase-de-la-ope-23-24-25-de-osakidetza-termina-con-mas-de-8800-personas-convocadas.html"
+  },
+  {
+   "id": "n2704af33d4",
+   "sector": "Salud",
+   "title": "política | Más dinero para las empresas que nacen de la ciencia: Deep Start amplía su financiación",
+   "summary": "política: Más dinero para las empresas que nacen de la ciencia: Deep Start amplía su financiación",
+   "source": "ConSalud",
+   "iso": "2026-11-27T13:51:16+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/politica/el-miciu-y-el-fei-amplian-la-dotacion-del-programa-deep-start-de-innvierte-hasta-los-4707-millones-de-euros.html"
+  },
+  {
+   "id": "n69b3e34084",
+   "sector": "Salud",
+   "title": "canarias | Once migrantes permanecen ingresados en el hospital de El Hierro y cinco en el servicio de Urgencias",
+   "summary": "canarias: Once migrantes permanecen ingresados en el hospital de El Hierro y cinco en el servicio de Urgencias",
+   "source": "ConSalud",
+   "iso": "2026-11-27T13:38:52+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/autonomias/canarias/once-migrantes-permanecen-ingresados-en-el-hospital-de-el-hierro-y-cinco-en-el-servicio-de-urgencias.html"
+  },
+  {
+   "id": "n987ff1138b",
+   "sector": "Salud",
+   "title": "baleares | Baleares frena el uso de antibióticos en los centros de salud por encima de la media nacional",
+   "summary": "baleares: Baleares frena el uso de antibióticos en los centros de salud por encima de la media nacional",
+   "source": "ConSalud",
+   "iso": "2026-11-27T13:38:04+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/autonomias/baleares/baleares-frena-el-uso-de-antibioticos-en-los-centros-de-salud-por-encima-de-la-media-nacional.html"
+  },
+  {
+   "id": "nc00f8a5532",
+   "sector": "Nutrición",
+   "title": "profesionales | La 'Guía Flora' resalta los retos del abordaje de la obesidad en mujeres y propone marco específico de recomendaciones",
+   "summary": "profesionales: La 'Guía Flora' resalta los retos del abordaje de la obesidad en mujeres y propone marco específico de recomendaciones",
+   "source": "ConSalud",
+   "iso": "2026-11-27T13:12:30+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/profesionales/la-guia-flora-resalta-los-retos-del-abordaje-de-la-obesidad-en-mujeres-y-propone-marco-especifico-de-recomendaciones.html"
+  },
+  {
+   "id": "na1c4426787",
+   "sector": "Educación",
+   "title": "«El problema no es que cada alumno sea diferente, sino que llevamos demasiado tiempo intentando que todo el mundo sea igual». Crónica del 2º Congreso de Educación Inclusiva",
+   "summary": "Durante 2 jornadas, Toledo se ha convertido en un gran ágora para la reflexión de la situación presente y futura de la educación inclusiva en nuestro país. Aquí puedes ver una pequeña crónica de lo sucedido en nuestro Congreso Internacional. La entrada «El problema no es que cada alumno sea diferent",
+   "source": "Plena inclusión",
+   "iso": "2026-11-27T12:50:00+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/cronica-del-2o-congreso-internacional-de-educacion-inclusiva-una-sabia-decision/"
+  },
+  {
+   "id": "nbe3ad0757d",
+   "sector": "Educación",
+   "title": "Última llamada para sacarse la ESO online con INAV",
+   "summary": "¿Por qué no aprovechas este Black Friday para otra cosa que no sea hacer colas o tratar de sobrevivir entre hordas de gente? ¿Todavía no tienes tu título de la ESO ? Con INAV , puedes sacártelo online . Y, además, si te matriculas antes del 30 de noviembre , ¡también hay descuentos!",
+   "source": "Magisterio",
+   "iso": "2026-11-27T12:23:31+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.magisnet.com/2026/11/ultima-llamada-para-sacarse-la-eso-online-con-inav/"
+  },
+  {
+   "id": "n3e38bf19dc",
+   "sector": "Inclusión",
+   "title": "Desirée Vila comparte en Pamplona su historia de superación a través de Ganas de vivir, el documental dirigido por El Langui",
+   "summary": "Desirée Vila comparte en Pamplona su historia de superación a través de Ganas de vivir, el documental dirigido por El... La entrada Desirée Vila comparte en Pamplona su historia de superación a través de Ganas de vivir, el documental dirigido por El Langui se publicó primero en Fundacion Adecco .",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-27T12:21:19+00:00",
+   "date": "27/11/2026",
+   "url": "https://fundacionadecco.org/notas-de-prensa/desiree-vila-comparte-en-pamplona-su-historia-de-superacion-a-traves-de-ganas-de-vivir-el-documental-dirigido-por-el-langui/"
+  },
+  {
+   "id": "n8f67a85581",
+   "sector": "Nutrición",
+   "title": "pacientes | España registra 6.140 donantes de tejidos y 51.247 implantes en 2025, con la incorporación de leche materna y microbiota fecal",
+   "summary": "pacientes: España registra 6.140 donantes de tejidos y 51.247 implantes en 2025, con la incorporación de leche materna y microbiota fecal",
+   "source": "ConSalud",
+   "iso": "2026-11-27T12:18:04+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.consalud.es/pacientes/espana-registra-6140-donantes-de-tejidos-y-51247-implantes-en-2025-con-la-incorporacion-de-leche-materna-y-microbiota-fecal.html"
+  },
+  {
+   "id": "n7c9b7ea953",
+   "sector": "Educación",
+   "title": "Educación prepara nuevo protocolo escolar que agilizará la resolución de casos de acoso",
+   "summary": "La Consejería de Educación de Cantabria prepara un nuevo protocolo de convivencia escolar que emana de la ley de autoridad del profesorado, aprobada hace un mes, y aportará a los centros educativos «mayor homogeneidad, mayor seguridad y mayor rapidez» a la hora de resolver los casos de acoso.",
+   "source": "Magisterio",
+   "iso": "2026-11-27T12:09:29+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.magisnet.com/2026/11/educacion-prepara-nuevo-protocolo-escolar-que-agilizara-la-resolucion-de-casos-de-acoso/"
+  },
+  {
+   "id": "n2e4a0207b5",
+   "sector": "Educación",
+   "title": "Los inspectores rechazan la orden de Ayuso contra el “adoctrinamiento” sobre la huelga docente: “No somos una policía ideológica”",
+   "summary": "Los supervisores defienden que no pueden pedir al profesorado que ignore los valores constitucionales ni la formación democrática del alumnado",
+   "source": "El País · Educación",
+   "iso": "2026-11-27T11:21:42+00:00",
+   "date": "27/11/2026",
+   "url": "https://elpais.com/educacion/2026-11-27/los-inspectores-rechazan-la-orden-de-ayuso-contra-el-adoctrinamiento-sobre-la-huelga-docente-no-somos-una-policia-ideologica.html"
+  },
+  {
+   "id": "nd9a74b6262",
+   "sector": "Educación",
+   "title": "La batalla por la Educación Infantil se agita con los cambios del Gobierno: “Las nuevas ratios no son tan locas”",
+   "summary": "Las patronales alertan de cierres mientras las educadoras celebran una medida que divide a las asociaciones de familias",
+   "source": "El País · Educación",
+   "iso": "2026-11-27T09:37:58+00:00",
+   "date": "27/11/2026",
+   "url": "https://elpais.com/educacion/2026-11-27/la-batalla-por-la-educacion-de-0-a-3-anos-se-agita-con-las-medidas-del-gobierno-las-nuevas-ratios-no-son-tan-locas.html"
+  },
+  {
+   "id": "n2604cbdd87",
+   "sector": "Inclusión",
+   "title": "Plena inclusión impulsa manuales en lectura fácil para participar en las mesas electorales del 29-N",
+   "summary": "Los manuales están disponibles en castellano, catalán, euskera, gallego y valenciano en la web Mivotocuenta.es La entrada Plena inclusión impulsa manuales en lectura fácil para participar en las mesas electorales del 29-N se publicó primero en Plena inclusión .",
+   "source": "Plena inclusión",
+   "iso": "2026-11-27T07:34:41+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/plena-inclusion-impulsa-manuales-en-lectura-facil-para-participar-en-las-mesas-electorales-del-29-n/"
+  },
+  {
+   "id": "n3991a0df83",
+   "sector": "Nutrición",
+   "title": "Obesidad y demencia: un nuevo método de evaluación detecta más personas con riesgo",
+   "summary": "MADRID 27 (EUROPA PRESS) Una nueva forma de definir la obesidad que va más allá del índice de masa corporal (IMC) podría identificar a más adultos mayores con un mayor riesgo de demencia que el IMC por sí solo, según expertos de la Universidad de Guangdong en China.",
+   "source": "Infosalus",
+   "iso": "2026-11-27T07:17:49+00:00",
+   "date": "27/11/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-obesidad-demencia-nuevo-metodo-evaluacion-detecta-mas-personas-riesgo-20261127081749.html"
+  },
+  {
+   "id": "nab37a14fac",
+   "sector": "Educación",
+   "title": "El Colegio de Médicos de Madrid se atrinchera en el futuro Museo Cajal: el Ministerio de Ciencia le da 10 días para “entregar las llaves”",
+   "summary": "El Gobierno exige al ultraconservador Manuel Martínez-Sellés que acate las órdenes ministeriales y amenaza con expulsar a la corporación, cuya espectacular sede se dedicará parcialmente a exponer el legado del científico",
+   "source": "El País · Sociedad",
+   "iso": "2026-11-27T04:30:01+00:00",
+   "date": "27/11/2026",
+   "url": "https://elpais.com/ciencia/2026-11-27/el-colegio-de-medicos-de-madrid-se-atrinchera-en-el-futuro-museo-cajal-el-ministerio-de-ciencia-le-da-10-dias-para-entregar-las-llaves.html"
+  },
+  {
+   "id": "n1e72b90e9f",
+   "sector": "Educación",
+   "title": "Almodóvar, Rosa Montero y Bardem: más de 130 personalidades de la cultura respaldan la huelga educativa en Madrid",
+   "summary": "Grandes nombres del cine, la literatura, el teatro o la universidad salen en defensa de las reivindicaciones del profesorado; \"Las personas que pertenecen al ámbito del pensamiento nos respetan, mientras los orates de la administración nos miran con desdén\", contrapone el profesor que ha impulsado e",
+   "source": "elDiario.es · Sociedad",
+   "iso": "2026-11-26T17:34:26+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.eldiario.es/sociedad/almodovar-rosa-montero-bardem-130-personalidades-cultura-respaldan-huelga-educativa-madrid_1_13695615.html"
+  },
+  {
+   "id": "n62e5c46a55",
+   "sector": "Nutrición",
+   "title": "Alimentos ultraprocesados y depresión: una relación mucho más directa de lo que pensábamos",
+   "summary": "Un estudio ha revelado que las personas con un consumo elevado de alimentos de este tipo tienen hasta seis veces más probabilidades de sufrir esta enfermedad mental.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-26T15:26:30+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.20minutos.es/salud/alimentos-ultraprocesados-depresion-una-relacion-mucho-mas-directa-que-pensabamos_7066297_0.html"
+  },
+  {
+   "id": "n17cb1f2309",
+   "sector": "Inclusión",
+   "title": "La Fundación Adecco, premiada por la Generalitat Valenciana por su programa de empleo para mujeres víctimas de violencia de género",
+   "summary": "La Fundación Adecco, premiada por la Generalitat Valenciana por su programa de empleo para mujeres víctimas de violencia de género... La entrada La Fundación Adecco, premiada por la Generalitat Valenciana por su programa de empleo para mujeres víctimas de violencia de género se publicó primero en Fu",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-26T14:33:15+00:00",
+   "date": "26/11/2026",
+   "url": "https://fundacionadecco.org/notas-de-prensa/la-fundacion-adecco-premiada-por-la-generalitat-valenciana-por-su-programa-de-empleo-para-mujeres-victimas-de-violencia-de-genero/"
+  },
+  {
+   "id": "nbf6f4c3c4e",
+   "sector": "Educación",
+   "title": "Booktrailers en el aula: una actividad creativa para enganchar al alumnado a los libros",
+   "summary": "Descubre qué es un booktrailer, qué elementos debe incluir y cómo crear uno en clase para trabajar la comprensión lectora y la competencia digital.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-26T12:00:00+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/recursos/crear-booktrailers-en-el-aula/"
+  },
+  {
+   "id": "neff7bc1ab9",
+   "sector": "Inclusión",
+   "title": "Más de 300 personas se reúnen en Toledo para impulsar una transformación hacia una educación más inclusiva",
+   "summary": "El 2º Congreso Internacional de Educación Inclusiva, organizado por Plena inclusión España y Plena inclusión Castilla-La Mancha bajo el lema 'Una sabia decisión', reúne a cerca de 30 ponentes para compartir conocimientos, experiencias y propuestas que contribuyan a transformar el sistema educativo y",
+   "source": "Plena inclusión",
+   "iso": "2026-11-26T11:40:39+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/mas-de-300-personas-se-reunen-en-toledo-para-impulsar-una-transformacion-hacia-una-educacion-mas-inclusiva/"
+  },
+  {
+   "id": "n107417905b",
+   "sector": "Inclusión",
+   "title": "Los VI Premios IMPULSA IGUALDAD ya tienen a sus ganadores",
+   "summary": "La confederación distingue las mejores iniciativas del tercer sector y rinde homenaje al décimo aniversario […] La entrada Los VI Premios IMPULSA IGUALDAD ya tienen a sus ganadores se publicó primero en Impulsa Igualdad .",
+   "source": "PREDIF",
+   "iso": "2026-11-26T11:04:46+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.impulsaigualdad.org/los-vi-premios-impulsa-igualdad-ya-tienen-a-sus-ganadores/"
+  },
+  {
+   "id": "n4a2909b3b5",
+   "sector": "Inclusión",
+   "title": "La Generalitat Valenciana reconoce a Fundación Adecco por su compromiso con la inclusión laboral de mujeres víctimas de violencia de género",
+   "summary": "Valencia, 26 de noviembre de 2026 – La delegación de Fundación Adecco en la Comunidad Valenciana ha sido distinguida por... La entrada La Generalitat Valenciana reconoce a Fundación Adecco por su compromiso con la inclusión laboral de mujeres víctimas de violencia de género se publicó primero en Fun",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-26T10:07:15+00:00",
+   "date": "26/11/2026",
+   "url": "https://fundacionadecco.org/valencia_noticias/la-generalitat-valenciana-reconoce-a-fundacion-adecco-por-su-compromiso-con-la-inclusion-laboral-de-mujeres-victimas-de-violencia-de-genero/"
+  },
+  {
+   "id": "n86704a33a6",
+   "sector": "Inclusión",
+   "title": "El 51,5% de las personas con discapacidad tendrá en cuenta las propuestas de inclusión laboral al ejercer su voto el 29 de noviembre",
+   "summary": "El 51,5% de las personas con discapacidad tendrá en cuenta las propuestas de inclusión laboral al ejercer su voto el... La entrada El 51,5% de las personas con discapacidad tendrá en cuenta las propuestas de inclusión laboral al ejercer su voto el 29 de noviembre se publicó primero en Fundacion Adec",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-26T09:25:13+00:00",
+   "date": "26/11/2026",
+   "url": "https://fundacionadecco.org/notas-de-prensa/el-515-de-las-personas-con-discapacidad-tendra-en-cuenta-las-propuestas-de-inclusion-laboral-al-ejercer-su-voto-el-29-de-noviembre/"
+  },
+  {
+   "id": "nbc4897748d",
+   "sector": "Educación",
+   "title": "Apuesta por el equilibrio entre tecnología y pedagogía",
+   "summary": "El 92% del profesorado español cree que equilibrar tecnología y enseñanza tradicional mejoraría los resultados académicos, según un informe de Epson, que propone soluciones para lograrlo.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-26T09:00:00+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/noticias/tecnologia-educativa-epson/"
+  },
+  {
+   "id": "n5b417e0d5a",
+   "sector": "Inclusión",
+   "title": "Informe Discapacidad y expectativas de futuro",
+   "summary": "EDICIÓN 2026 El Observatorio de la Vulnerabilidad y el Empleo de la Fundación Adecco, con el apoyo de Smurfit Westrock... La entrada Informe Discapacidad y expectativas de futuro se publicó primero en Fundacion Adecco .",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-26T08:30:36+00:00",
+   "date": "26/11/2026",
+   "url": "https://fundacionadecco.org/informes-y-estudios/discapacidad-expectativas/"
+  },
+  {
+   "id": "nf122fae7bb",
+   "sector": "Inclusión",
+   "title": "COCEMFE CV firma un convenio con Tour & Kids para promover el turismo familiar accesible",
+   "summary": "COCEMFE La Confederación de Personas con Discapacidad Física y Orgánica de la Comunitat Valenciana (COCEMFE CV), ha firmado un convenio de... La noticia COCEMFE CV firma un convenio con Tour & Kids para promover el turismo familiar accesible apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-11-26T07:20:39+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-cv-firma-un-convenio-con-tour-kids-para-promover-el-turismo-familiar-accesible/"
+  },
+  {
+   "id": "n51338c05cd",
+   "sector": "Inclusión",
+   "title": "Esclerosis Múltiple España celebra su 30 aniversario en la XI edición de Link EM",
+   "summary": "COCEMFE Esclerosis Múltiple España (EME), entidad perteneciente a COCEMFE, celebra los días 26 y 27 de noviembre en Madrid la undécima edición... La noticia Esclerosis Múltiple España celebra su 30 aniversario en la XI edición de Link EM apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-11-26T06:56:37+00:00",
+   "date": "26/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/esclerosis-multiple-espana-celebra-su-30-aniversario-en-la-xi-edicion-de-link-em/"
+  },
+  {
+   "id": "nc9c0be1888",
+   "sector": "Educación",
+   "title": "Sylvie Retailleau, exministra de Educación de Francia: “Es muy importante darles la palabra a los jóvenes”",
+   "summary": "La actual presidenta de Universcience, el organismo que agrupa los principales museos científicos de París, defiende el papel de la ciencia y la cultura frente a los desafíos políticos y sociales de Europa",
+   "source": "El País · Educación",
+   "iso": "2026-11-26T04:30:01+00:00",
+   "date": "26/11/2026",
+   "url": "https://elpais.com/ciencia/2026-11-26/sylvie-retailleau-exministra-de-educacion-en-francia-es-muy-importante-darles-la-palabra-a-los-jovenes.html"
+  },
+  {
+   "id": "n817cb5d97e",
+   "sector": "Educación",
+   "title": "ISE 2027, un encuentro profesional donde convergen educación y tecnología",
+   "summary": "El próximo febrero se celebrará de nuevo en Barcelona la feria ISE, un encuentro profesional que mostrará las últimas innovaciones tecnológicas y audiovisuales en torno a la educación.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-25T17:00:00+00:00",
+   "date": "25/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/noticias/feria-ise-2027/"
+  },
+  {
+   "id": "n48cbcf27c2",
+   "sector": "Educación",
+   "title": "El PP se compromete a llegar a un 1% de inversión en universidades, mientras algunos de sus gobiernos reman en contra",
+   "summary": "Los rectores y CCOO reprochan al partido opositor y al Gobierno no haber avanzado en las negociaciones para alcanzar ese objetivo establecido en la LOSU",
+   "source": "El País · Educación",
+   "iso": "2026-11-25T16:32:41+00:00",
+   "date": "25/11/2026",
+   "url": "https://elpais.com/educacion/2026-11-25/el-pp-se-compromete-a-llegar-a-un-1-de-inversion-en-universidades-mientras-algunos-de-sus-gobiernos-reman-en-contra.html"
+  },
+  {
+   "id": "n2c601e8dd2",
+   "sector": "Inclusión",
+   "title": "Fundación Adecco y Velorecicla colaboran por el empleo en Alicante",
+   "summary": "Una bicicleta, nuevas oportunidades: Fundación Adecco y Velorecicla colaboran para facilitar el acceso al empleo En ocasiones, las dificultades para... La entrada Fundación Adecco y Velorecicla colaboran por el empleo en Alicante se publicó primero en Fundacion Adecco .",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-25T15:41:36+00:00",
+   "date": "25/11/2026",
+   "url": "https://fundacionadecco.org/comunidad_valenciana_noticias/fundacion-adecco-velorecicla-bicicleta-empleo/"
+  },
+  {
+   "id": "n993314b095",
+   "sector": "Educación",
+   "title": "Los sindicatos docentes rechazan la subida salarial “trampa” difundida por Ayuso en plena huelga educativa: “Es propaganda barata”",
+   "summary": "La Comunidad de Madrid anuncia un aumento que podría llegar a 400 euros al mes tras 36 años de trabajo, pero que forma parte de otro plan ya anunciado en septiembre y que nada tiene que ver con las exigencias de los profesores",
+   "source": "El País · Educación",
+   "iso": "2026-11-25T15:11:50+00:00",
+   "date": "25/11/2026",
+   "url": "https://elpais.com/espana/madrid/2026-11-25/los-sindicatos-docentes-rechazan-la-subida-salarial-trampa-difundida-por-ayuso-en-plena-huelga-educativa-es-propaganda-barata.html"
+  },
+  {
+   "id": "n5a8a64b699",
+   "sector": "Educación",
+   "title": "Cómo integrar la IA en los centros educativos de forma responsable: ¡apúntate a este webinar gratuito!",
+   "summary": "EDUCACIÓN 3.0 y Turnitin organizan una sesión gratuita el próximo 3 de diciembre para abordar estrategias de uso responsable de la inteligencia artificial, fomentar el pensamiento crítico y proteger la integridad académica.",
+   "source": "Educación 3.0",
+   "iso": "2026-11-25T15:00:00+00:00",
+   "date": "25/11/2026",
+   "url": "https://www.educaciontrespuntocero.com/noticias/webinar-ia-responsable-en-educacion/"
+  },
+  {
+   "id": "nb4b44a7453",
+   "sector": "Inclusión",
+   "title": "Más de 70 empresas de la Comunidad Valenciana se unen para impulsar la inclusión laboral de personas en situación de vulnerabilidad",
+   "summary": "Valencia, 25 de noviembre de 2026 – La colaboración entre empresas y entidades sociales continúa demostrando su capacidad para generar... La entrada Más de 70 empresas de la Comunidad Valenciana se unen para impulsar la inclusión laboral de personas en situación de vulnerabilidad se publicó primero ",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-25T12:29:32+00:00",
+   "date": "25/11/2026",
+   "url": "https://fundacionadecco.org/valencia_noticias/mas-de-70-empresas-de-la-comunidad-valenciana-se-unen-para-impulsar-la-inclusion-laboral-de-personas-en-situacion-de-vulnerabilidad/"
+  },
+  {
+   "id": "n9ede2c905f",
+   "sector": "Inclusión",
+   "title": "La Alianza #CEOPorLaDiversidad apuesta por la diversidad generacional ante el reto demográfico: por cada tres personas que se jubilen, solo una se incorporará al mercado laboral en la próxima década",
+   "summary": "La Alianza #CEOPorLaDiversidad apuesta por la diversidad generacional ante el reto demográfico: por cada tres personas que se jubilen, solo... La entrada La Alianza #CEOPorLaDiversidad apuesta por la diversidad generacional ante el reto demográfico: por cada tres personas que se jubilen, solo una se",
+   "source": "Fundación Adecco",
+   "iso": "2026-11-25T10:47:14+00:00",
+   "date": "25/11/2026",
+   "url": "https://fundacionadecco.org/notas-de-prensa/la-alianza-ceoporladiversidad-apuesta-por-la-diversidad-generacional-ante-el-reto-demografico-por-cada-tres-personas-que-se-jubilen-solo-una-se-incorporara-al-mercado-laboral-en-la-proxima-decada/"
+  },
+  {
+   "id": "n6977978789",
+   "sector": "Educación",
+   "title": "Se reducen las ratios en Educación Infantil y Bachillerato en aulas en las que hay estudiantes con Necesidades Educativas Especiales",
+   "summary": "El Consejo de Ministros ha aprobado la rebaja en el número máximo de estudiantes por aula en Educación Infantil y Bachillerato. Además, establece que el alumnado con necesidades educativas especiales compute como dos plazas en el cálculo de ratios. La entrada Se reducen las ratios en Educación Infan",
+   "source": "Plena inclusión",
+   "iso": "2026-11-25T10:12:30+00:00",
+   "date": "25/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/se-reducen-las-ratios-en-educacion-infantil-y-bachillerato-en-aulas-en-las-que-hay-estudiantes-con-necesidades-educativas-especiales/"
+  },
+  {
+   "id": "n764922e72a",
+   "sector": "Inclusión",
+   "title": "COGAMI promueve la inclusión laboral en el rural gallego con el apoyo de BBVA",
+   "summary": "COCEMFE La Confederación Gallega de Personas con Discapacidad (COGAMI), entidad perteneciente a COCEMFE, ha puesto en marcha un proyecto de inclusión... La noticia COGAMI promueve la inclusión laboral en el rural gallego con el apoyo de BBVA apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-11-25T06:56:42+00:00",
+   "date": "25/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/cogami-promueve-la-inclusion-laboral-en-el-rural-gallego-con-el-apoyo-de-bbva/"
+  },
+  {
+   "id": "na13b32175c",
+   "sector": "Inclusión",
+   "title": "Fekoor celebra diez ediciones de su Open Nacional de Pádel en Silla de Ruedas",
+   "summary": "COCEMFE La Federación Coordinadora de Personas con Discapacidad Física y/u Orgánica de Bizkaia (Fekoor), entidad perteneciente a COCEMFE, celebrará del 27... La noticia Fekoor celebra diez ediciones de su Open Nacional de Pádel en Silla de Ruedas apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-11-25T06:53:04+00:00",
+   "date": "25/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/fekoor-celebra-diez-ediciones-de-su-open-nacional-de-padel-en-silla-de-ruedas/"
+  },
+  {
+   "id": "n7c02d49cc8",
+   "sector": "Inclusión",
+   "title": "COCEMFE Alicante aborda las claves para afrontar una entrevista de trabajo con confianza",
+   "summary": "COCEMFE La Federación Provincial de Personas con Discapacidad Física y Orgánica de Alicante, (COCEMFE Alicante) ha celebrado dos talleres dirigidos a... La noticia COCEMFE Alicante aborda las claves para afrontar una entrevista de trabajo con confianza apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-11-25T06:44:27+00:00",
+   "date": "25/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-alicante-aborda-las-claves-para-afrontar-una-entrevista-de-trabajo-con-confianza/"
+  },
+  {
+   "id": "n6711b2ebaa",
+   "sector": "Educación",
+   "title": "El Gobierno exige a la Comunidad de Madrid que retire las instrucciones de “neutralidad ideológica” por señalar al profesorado y poner en riesgo derechos fundamentales",
+   "summary": "El Ministerio de Educación da un mes al Ejecutivo de Ayuso para eliminar la norma que prohíbe carteles sobre los paros en los centros e invita a delatar a docentes",
+   "source": "El País · Educación",
+   "iso": "2026-11-24T18:21:00+00:00",
+   "date": "24/11/2026",
+   "url": "https://elpais.com/educacion/2026-11-24/el-gobierno-requiere-a-la-comunidad-de-madrid-retirar-las-instrucciones-de-la-neutralidad-ideologica-por-generar-desconfianza-hacia-el-profesorado.html"
+  },
+  {
+   "id": "n89d67e0dca",
+   "sector": "Inclusión",
+   "title": "Plena inclusión impulsa la prevención de la violencia en los servicios de Atención Temprana",
+   "summary": "En un seminario online organizado por Plena inclusión España, la psicóloga Amaya Fernández Carrasco ha ofrecido orientaciones para aplicar la LOPIVI mediante protocolos, formación y canales de comunicación accesibles. La entrada Plena inclusión impulsa la prevención de la violencia en los servicios ",
+   "source": "Plena inclusión",
+   "iso": "2026-11-24T13:45:27+00:00",
+   "date": "24/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/plena-inclusion-impulsa-la-prevencion-de-la-violencia-en-los-servicios-de-atencion-temprana/"
+  },
+  {
+   "id": "n1ece944948",
+   "sector": "Inclusión",
+   "title": "COCEMFE aborda los nuevos retos del voluntariado en su V Encuentro Nacional",
+   "summary": "COCEMFE La Confederación Española de Personas con Discapacidad Física y Orgánica (COCEMFE) ha celebrado los días 13 y 14 de noviembre... La noticia COCEMFE aborda los nuevos retos del voluntariado en su V Encuentro Nacional apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-11-24T10:46:21+00:00",
+   "date": "24/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-aborda-los-nuevos-retos-del-voluntariado-en-su-v-encuentro-nacional/"
+  },
+  {
+   "id": "nd997108180",
+   "sector": "Educación",
+   "title": "El Gobierno aprueba una bajada histórica de las ratios de alumnos en Educación Infantil, Bachillerato y FP",
+   "summary": "El ministerio saca adelante el decreto para acabar con los chiringuitos privados de Formación Profesional, y la normativa que permitirá profesores de asturiano o aragonés",
+   "source": "El País · Educación",
+   "iso": "2026-11-24T09:51:41+00:00",
+   "date": "24/11/2026",
+   "url": "https://elpais.com/educacion/2026-11-24/el-gobierno-aprueba-una-bajada-historica-de-las-ratios-de-alumnos-en-educacion-infantil-bachillerato-y-fp.html"
+  },
+  {
+   "id": "n7ffce2348f",
+   "sector": "Inclusión",
+   "title": "La prevención de la violencia de género debe ser accesible para proteger mejor a las mujeres con discapacidad intelectual y dificultades de comprensión",
+   "summary": "Plena inclusión ofrece en su web 10 materiales fáciles de entender que están disponibles online de forma libre y gratuita. La entrada La prevención de la violencia de género debe ser accesible para proteger mejor a las mujeres con discapacidad intelectual y dificultades de comprensión se publicó pri",
+   "source": "Plena inclusión",
+   "iso": "2026-11-24T07:28:00+00:00",
+   "date": "24/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/la-prevencion-de-la-violencia-contra-las-mujeres-debe-ser-accesible-para-proteger-mejor-a-las-mujeres-con-discapacidad-intelectual-y-dificultades-de-comprension/"
+  },
+  {
+   "id": "n5a09ed0731",
+   "sector": "Inclusión",
+   "title": "El voto de las personas con discapacidad intelectual el 29N: Cómo hacerlo accesible",
+   "summary": "Los medios de comunicación siguen haciéndose eco de la campaña \"Mi voto cuenta\" que está desarrollando Plena inclusión. La entrada El voto de las personas con discapacidad intelectual el 29N: Cómo hacerlo accesible se publicó primero en Plena inclusión .",
+   "source": "Plena inclusión",
+   "iso": "2026-11-23T11:13:41+00:00",
+   "date": "23/11/2026",
+   "url": "https://www.europapress.es/epsocial/igualdad/noticia-voto-personas-discapacidad-intelectual-29n-hacerlo-accesible-20261122113253.html"
+  },
+  {
+   "id": "n209d24dc51",
+   "sector": "Inclusión",
+   "title": "COCEMFE Castilla y León visibiliza la violencia contra las mujeres con discapacidad y la soledad de los cuidados",
+   "summary": "COCEMFE La Confederación de Personas con Discapacidad Física y Orgánica de Castilla y León (COCEMFE Castilla y León) ha celebrado dos iniciativas... La noticia COCEMFE Castilla y León visibiliza la violencia contra las mujeres con discapacidad y la soledad de los cuidados apareció primero en COCEMFE",
+   "source": "COCEMFE",
+   "iso": "2026-11-23T09:03:02+00:00",
+   "date": "23/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-castilla-y-leon-visibiliza-la-violencia-contra-las-mujeres-con-discapacidad-y-la-soledad-de-los-cuidados/"
+  },
+  {
+   "id": "n787ad1a954",
+   "sector": "Inclusión",
+   "title": "COCEMFE CV forma a profesionales de Castellón, Valencia y Alicante sobre jubilación anticipada por discapacidad",
+   "summary": "COCEMFE La Confederación de Personas con Discapacidad Física y Orgánica de la Comunitat Valenciana (COCEMFE CV),ha celebrado tres sesiones formativas sobre... La noticia COCEMFE CV forma a profesionales de Castellón, Valencia y Alicante sobre jubilación anticipada por discapacidad apareció primero e",
+   "source": "COCEMFE",
+   "iso": "2026-11-23T08:29:22+00:00",
+   "date": "23/11/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-cv-forma-a-profesionales-de-castellon-valencia-y-alicante-sobre-jubilacion-anticipada-por-discapacidad/"
+  },
+  {
+   "id": "n818f0cee62",
+   "sector": "Nutrición",
+   "title": "Cocinar y comer en compañía y alejados del móvil y pantallas: hábitos de alimentación para un cerebro sano",
+   "summary": "Una alimentación basada en la dieta mediterránea y prescindir de ultraprocesados y alcohol está científicamente probado que mejora la salud de nuestro cerebro, pero ahora también se han estudiado otros hábitos beneficiosos, como cocinar y comer en compañía y alejados de móviles y pantallas. La Socie",
+   "source": "EFE Salud",
+   "iso": "2026-11-23T07:14:00+00:00",
+   "date": "23/11/2026",
+   "url": "https://efesalud.com/cerebro-alimentacion-dieta-habitos-neurologia/"
+  },
+  {
+   "id": "n35f364b2b7",
+   "sector": "Nutrición",
+   "title": "La vitamina D, un factor a considerar en la evaluación de pacientes con dolor",
+   "summary": "La vitamina D cumple funciones esenciales para la salud ósea, muscular y el funcionamiento del sistema inmunológico, pero también ha despertado interés por su posible participación en los mecanismos relacionados con el dolor, un campo en el que todavía se estudian sus alcances y beneficios clínicos.",
+   "source": "EFE Salud",
+   "iso": "2026-11-20T16:33:06+00:00",
+   "date": "20/11/2026",
+   "url": "https://efesalud.com/vitamina-d-dolor-mecanismos/"
+  },
+  {
+   "id": "ndbfa54ff44",
+   "sector": "Inclusión",
+   "title": "El derecho a la Atención Temprana debe ser accesible, público y gratuito para todas las familias de menores con discapacidad intelectual y del desarrollo sin depender de la comunidad autónoma en la que residan",
+   "summary": "Con motivo del Día Mundial de la Infancia, la confederación Plena inclusión España defiende un modelo centrado en las familias en el que estas decidan junto a los equipos profesionales qué apoyos necesitan y cómo incorporarlos a su vida cotidiana. La entrada El derecho a la Atención Temprana debe se",
+   "source": "Plena inclusión",
+   "iso": "2026-11-20T08:26:13+00:00",
+   "date": "20/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/el-derecho-a-la-atencion-temprana-debe-ser-accesible-publico-y-gratuito-para-todas-las-familias-de-menores-con-discapacidad-intelectual-y-del-desarrollo-sin-depender-de-la-comunidad-autonoma-en-la-qu/"
+  },
+  {
+   "id": "nf024921a0c",
+   "sector": "Nutrición",
+   "title": "La textura de los alimentos también influye en la cantidad que comemos",
+   "summary": "La textura es la respuesta táctil de los alimentos en la boca y contribuye a la forma en que percibimos y disfrutamos los alimentos.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-19T11:00:00+00:00",
+   "date": "19/11/2026",
+   "url": "https://www.20minutos.es/salud/nutricion/como-influye-textura-alimentos-cantidad-comemos_7049741_0.html"
+  },
+  {
+   "id": "nd8bba9c860",
+   "sector": "Inclusión",
+   "title": "Plena inclusión se adelanta al Reglamento de accesibilidad cognitiva y desarrolla proyectos que impulsan este derecho fundamental",
+   "summary": "La jornada ‘Hagámoslo fácil’ ha reunido en Madrid algunas experiencias que van más allá de las condiciones básicas del Reglamento que entrará en vigor el 2 de enero de 2027. La entrada Plena inclusión se adelanta al Reglamento de accesibilidad cognitiva y desarrolla proyectos que impulsan este derec",
+   "source": "Plena inclusión",
+   "iso": "2026-11-19T09:34:59+00:00",
+   "date": "19/11/2026",
+   "url": "https://www.plenainclusion.org/noticias/plena-inclusion-se-adelanta-al-reglamento-de-accesibilidad-cognitiva-y-desarrolla-proyectos-que-impulsan-este-derecho-fundamental/"
+  },
+  {
+   "id": "n3f4dd9e3a4",
+   "sector": "Inclusión",
+   "title": "IMPULSA IGUALDAD SE OPONE A LAS 420 HORAS DE FORMACIÓN PARA ASISTENTES PERSONALES",
+   "summary": "La confederación defiende que el grueso de la formación en asistencia personal debe impartirla la […] La entrada IMPULSA IGUALDAD SE OPONE A LAS 420 HORAS DE FORMACIÓN PARA ASISTENTES PERSONALES se publicó primero en Impulsa Igualdad .",
+   "source": "PREDIF",
+   "iso": "2026-11-19T08:43:13+00:00",
+   "date": "19/11/2026",
+   "url": "https://www.impulsaigualdad.org/impulsa-igualdad-se-opone-a-las-420-horas-de-formacion-para-asistentes-personales/"
+  },
+  {
+   "id": "n1eb6113b71",
+   "sector": "Nutrición",
+   "title": "Del desayuno al post-entreno: Puleva cambia el ritmo de la proteína láctea",
+   "summary": "Puleva Proteína Extra Pro y High Pro trasladan la investigación nutricional a dos momentos concretos: el desayuno en casa y la recuperación tras la actividad deportiva.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-18T04:00:00+00:00",
+   "date": "18/11/2026",
+   "url": "https://www.20minutos.es/bc/puleva-cambia-ritmo-proteina-desayuno-entreno_7062218_5.html"
+  },
+  {
+   "id": "nb050ab408b",
+   "sector": "Nutrición",
+   "title": "Se presenta la nueva «Rueda de los alimentos de la dieta mediterránea»",
+   "summary": "Con motivo del día mundial de la dieta mediterránea se presentó el pasado día 13 de noviembre este nuevo recurso didáctico cuyo objetivo es promover los alimentos esenciales de la dieta más saludable: la dieta mediterránea. Basada en la tradicional «Rueda de los alimentos» esta nueva rueda se ofrece",
+   "source": "SEDCA · Nutrición",
+   "iso": "2026-11-16T19:59:34+00:00",
+   "date": "16/11/2026",
+   "url": "https://nutricion.org/se-presenta-la-nueva-rueda-de-los-alimentos-de-la-dieta-mediterranea/33928/"
+  },
+  {
+   "id": "naae5e045e0",
+   "sector": "Nutrición",
+   "title": "Ismael Galancho, experto en nutrición: \"Un donut no te va a provocar inflamación crónica\"",
+   "summary": "El nutricionista advierte de la desinformación que existe alrededor de la inflamación y explica qué ocurre cuando sentimos hinchazón o gases después de comer.",
+   "source": "20minutos · Salud",
+   "iso": "2026-11-05T04:00:00+00:00",
+   "date": "05/11/2026",
+   "url": "https://www.20minutos.es/salud/nutricion/ismael-galancho-experto-nutricion-un-donut-no-te-va-provocar-inflamacion-cronica_7040014_0.html"
+  }
+ ]
+}

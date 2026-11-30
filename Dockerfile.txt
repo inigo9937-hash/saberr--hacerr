@@ -1,0 +1,7 @@
+# Opcional: ejecutar Saber y Hacer con su servidor Python (sin dependencias externas)
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080
+WORKDIR /app
+COPY index.html logo.svg config.js bot-inclusion.js news.json og-image.png noticias.py server.py ./
+EXPOSE 8080
+CMD ["python3", "server.py"]

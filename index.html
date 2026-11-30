@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <title>Saber y Hacer · Foro colaborativo de especialistas</title>
+<meta name="description" content="Foro colaborativo donde especialistas de Educación, Salud, Inclusión y Nutrición comparten conocimiento y práctica para resolver problemas reales. Noticias del sector actualizadas cada día y ofertas de empleo.">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="canonical" href="https://saberr-hacerr.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Saber y Hacer">
+<meta property="og:title" content="Saber y Hacer · Foro colaborativo de especialistas">
+<meta property="og:description" content="Educación, Salud, Inclusión y Nutrición: el foro donde el conocimiento y la práctica colaboran.">
+<meta property="og:url" content="https://saberr-hacerr.onrender.com/">
+<meta property="og:image" content="https://saberr-hacerr.onrender.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Saber y Hacer · Foro colaborativo de especialistas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saber y Hacer · Foro colaborativo de especialistas">
+<meta name="twitter:description" content="Educación, Salud, Inclusión y Nutrición: el foro donde el conocimiento y la práctica colaboran.">
+<meta name="twitter:image" content="https://saberr-hacerr.onrender.com/og-image.png">
 <style>
   :root{
     --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
@@ -97,8 +114,8 @@
   textarea{min-height:90px;resize:vertical}
   .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;
         justify-content:center;z-index:50;padding:16px}
-  .modal{width:100%;max-width:520px}
-  .hidden{display:none}
+  .modal{width:100%;max-width:520px;max-height:92vh;overflow-y:auto}
+  .hidden{display:none!important}
   .notice{background:#fffbeb;border-left:4px solid #d97706;border-radius:10px;padding:12px 16px;
         font-size:.82rem;color:#78350f;margin-bottom:18px;line-height:1.6}
   .notice b{color:#92400e}
@@ -219,6 +236,40 @@
   body.a11y-contrast .dept-bot-tag{background:#ffe600;color:#000}
   /* Reducir animaciones */
   body.a11y-reduce *{animation:none!important;transition:none!important}
+  /* ---- Foro compartido, moderación y ajustes móviles ---- */
+  .b-demo{background:#f3f4f6;color:#374151;border:1px dashed #9ca3af}
+  .b-hidden{background:#fee2e2;color:#991b1b}
+  .mod-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .mini-btn{cursor:pointer;background:#fff;border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.75rem;color:var(--muted);font-weight:600}
+  .mini-btn:hover,.mini-btn:focus-visible{border-color:var(--brand);color:var(--brand)}
+  .mode-pill{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;margin-right:8px;white-space:nowrap}
+  .mode-pill.off{background:#fef3c7;color:#92400e}
+  .auth-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  .auth-box .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .auth-msg{font-size:.82rem;margin-top:8px;color:var(--muted)}
+  .link-btn{background:none;border:none;color:var(--brand);cursor:pointer;font-size:.8rem;text-decoration:underline;padding:0;margin-top:8px}
+  .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .rep-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.85rem}
+  :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  @media(max-width:640px){
+    header{padding:12px 14px;position:static}
+    .wrap{padding-left:12px;padding-right:12px}
+    .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .tab{flex:0 0 auto;white-space:nowrap}
+    .toolbar{flex-wrap:wrap}
+    .toolbar input,.toolbar select{flex:1 1 100%;min-width:0}
+    .toolbar .btn{flex:1 1 auto}
+    .modal{max-height:92vh;overflow-y:auto}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .stat{padding:6px 6px;font-size:.66rem;line-height:1.25;text-align:center}
+    .stat b{font-size:1.05rem}
+    .a11y-bar{left:0;right:0;bottom:0;flex-direction:row;justify-content:center;gap:6px;padding:6px;border-radius:0;
+      background:rgba(255,255,255,.96);box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+    .a11y-row{flex-direction:row;gap:6px}
+    .a11y-btn{width:40px;height:40px;font-size:1rem}
+    body{padding-bottom:58px}
+    .header-right{width:100%;display:flex;justify-content:flex-end;align-items:center}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -261,6 +312,7 @@
     </div>
   </div>
   <div class="header-right">
+    <span id="mode-pill" class="mode-pill hidden"></span>
     <button class="profile-btn" id="btn-profile" onclick="openProfile()">👤 Mi perfil</button>
   </div>
 </header>
@@ -271,7 +323,7 @@
   <div class="tabs">
     <button class="tab active" onclick="showTab('foro')">🗣️ Foro de colaboración</button>
     <button class="tab" onclick="showTab('ofertas')">💼 Ofertas de empleo</button>
-    <button class="tab" onclick="showTab('noticias')">📰 Noticias semanales</button>
+    <button class="tab" onclick="showTab('noticias')">📰 Noticias</button>
     <button class="tab" onclick="showTab('departamentos')">🏢 Departamentos</button>
     <button class="tab" onclick="showTab('suggestions')">💡 Sugerencias</button>
     <button class="tab" onclick="showTab('contact')">✉️ Contacto</button>
@@ -296,6 +348,7 @@
         <option value="Resuelto">Resuelto</option>
       </select>
       <button class="btn" id="btn-compose">+ Publicar problema</button>
+      <button class="btn ghost hidden" id="btn-mod" onclick="openModPanel()">🛡️ Moderación</button>
       <button class="btn ghost" id="btn-export">Exportar datos</button>
     </div>
     <div class="grid" id="grid"></div>
@@ -333,8 +386,9 @@
   <!-- ============ VISTA NOTICIAS ============ -->
   <div id="view-news" class="hidden">
     <div class="notice">
-      <b>📰 Sección de noticias semanales:</b> resume de la actualidad relevante para los especialistas de Educación, Salud, Inclusión y Nutrición.
-      Se actualiza semanalmente con noticias reales de fuentes oficiales y de referencia. Para una actualización <b>automática</b> se necesita un backend o feed; mientras tanto, el contenido se revisa manualmente cada semana.
+      <b>📰 Noticias del sector:</b> actualidad de los últimos 30 días para especialistas de Educación, Salud, Inclusión y Nutrición.
+      Se actualiza <b>automáticamente cada día</b> a partir de fuentes de referencia (El País, Magisterio, Educación 3.0, Redacción Médica, EFE Salud, Plena inclusión, COCEMFE, PREDIF, Fundación Adecco, SEDCA…).
+      La clasificación por sector es automática: si ves alguna noticia mal clasificada, avísanos en Contacto.
     </div>
     <div class="toolbar">
       <input type="text" id="search-news" placeholder="🔍 Buscar noticias por título o texto...">
@@ -348,7 +402,7 @@
       </select>
       <button class="btn ghost" id="btn-refresh-news">↻ Actualizar noticias</button>
     </div>
-    <div id="news-status" style="font-size:.82rem;color:var(--muted);margin-bottom:14px"></div>
+    <div id="news-status" role="status" aria-live="polite" style="font-size:.82rem;color:var(--muted);margin-bottom:14px"></div>
     <div class="grid" id="news-grid"></div>
   </div>
 
@@ -385,7 +439,7 @@
       <p style="margin:10px 0;line-height:1.7">
         El correo oficial de la web es:<br>
         <b style="font-size:1.1rem;color:var(--brand)">
-        <a href="mailto:contacto@saber-y-hacer.example" id="contact-email-link" style="color:var(--brand);font-weight:700">contacto@saber-y-hacer.example</a></b>
+        <a href="mailto:weblaguntza@gmail.com" id="contact-email-link" style="color:var(--brand);font-weight:700">weblaguntza@gmail.com</a></b>
       </p>
       <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px">
         Puedes escribirnos para: dudas, propuestas de colaboración, corregir algo que veas mal,
@@ -399,8 +453,10 @@
       <input id="c-subject" placeholder="Ej.: Propuesta de colaboración">
       <div class="lbl" for="c-msg">Mensaje <span class="req">*</span></div>
       <textarea id="c-msg" rows="4" placeholder="Escribe tu mensaje..."></textarea>
-      <button class="btn" style="margin-top:14px" onclick="sendContact()">Enviar mensaje</button>
-      <p id="contact-status" style="font-size:.85rem;color:var(--muted);margin-top:10px"></p>
+      <div class="hp-field" aria-hidden="true"><label for="c-hp">No rellenar</label><input id="c-hp" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" id="c-send" style="margin-top:14px" onclick="sendContact()">Enviar mensaje</button>
+      <p id="contact-status" role="status" aria-live="polite" style="font-size:.85rem;color:var(--muted);margin-top:10px"></p>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:6px">Tu mensaje se envía por correo al equipo mediante el servicio FormSubmit. Solo usaremos tu email para responderte.</p>
     </div>
   </div>
 
@@ -501,13 +557,20 @@
     <div class="modal chat-modal" id="chat-modal-content"></div>
   </div>
 
+  <!-- ============ MODAL MODERACIÓN ============ -->
+  <div id="mod-modal" class="modal-back hidden">
+    <div class="modal" style="max-width:640px" id="mod-modal-content"></div>
+  </div>
+
   <!-- ============ MODAL REGISTRO / PERFIL ============ -->
   <div id="profile-modal" class="modal-back hidden">
     <div class="modal" style="max-width:560px">
       <h3 id="p-modal-title">👤 Registro de perfil</h3>
       <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">
-        Tu perfil define cómo apareces en el foro y en las ofertas. Es <b>opcional</b>: puedes navegar y leer sin registrarte,
-        pero para publicar o responder te pediremos un perfil. Los datos se guardan <b>solo en tu navegador</b>.</p>
+        <span id="p-modal-intro">Tu perfil define cómo apareces en el foro y en las ofertas. Es <b>opcional</b>: puedes navegar y leer sin registrarte,
+        pero para publicar o responder te pediremos un perfil. Los datos se guardan <b>solo en tu navegador</b>.</span></p>
+      <div id="auth-box" class="auth-box hidden"></div>
+      <div id="profile-fields">
 
       <label class="lbl" for="u-name">Nombre o apodo <span class="req">*</span></label>
       <input id="u-name" placeholder="Ej.: Ana Ruiz o 'Profe Ana'">
@@ -540,9 +603,10 @@
       <div id="u-aportar" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 
       <label class="check" style="margin-top:12px">
-        <input type="checkbox" id="u-check"> Doy mi consentimiento para que mi nombre, sector y especialidad aparezcan en mis publicaciones dentro de este navegador.</label>
+        <input type="checkbox" id="u-check"> <span id="u-check-text">Doy mi consentimiento para que mi nombre, sector y especialidad aparezcan en mis publicaciones dentro de este navegador.</span></label>
+      </div>
 
-      <div style="display:flex;gap:10px;margin-top:14px">
+      <div style="display:flex;gap:10px;margin-top:14px" id="profile-actions">
         <button class="btn" style="flex:1" onclick="setProfile()">Guardar perfil</button>
         <button class="btn ghost" onclick="document.getElementById('profile-modal').classList.add('hidden')">Cancelar</button>
       </div>
@@ -561,9 +625,11 @@
     <button class="a11y-btn" id="a11y-voice" title="Leer en voz alta" aria-label="Leer en voz alta">🔊</button>
   </div>
 
-  <footer>Saber y Hacer · foro colaborativo · datos guardados localmente en tu navegador · exporta tus datos cuando quieras · <b>accesible para todas las personas</b></footer>
+  <footer id="site-footer">Saber y Hacer · foro colaborativo · datos guardados localmente en tu navegador · exporta tus datos cuando quieras · <b>accesible para todas las personas</b></footer>
 </div>
 
+<script src="config.js"></script>
+<script src="bot-inclusion.js"></script>
 <script>
 const SECTOR_COLORS={Educación:"#0d9488", Salud:"#dc2626", Inclusión:"#7c3aed", Nutrición:"#16a34a", Otro:"#6b7280"};
 const SECTOR_CLASS={Educación:"b-edu", Salud:"b-health", Inclusión:"b-inclusion", Nutrición:"b-nutr", Otro:"b-other"};
@@ -589,10 +655,25 @@ const APORTAR=[
   {id:"difusion",label:"📣 Difusión"}
 ];
 
+// Configuración (archivo config.js). Si no existe, la web funciona en modo local.
+const CFG=window.SYH_CONFIG||{};
 // Email de contacto para que la gente se ponga en contacto con el equipo
-const CONTACT_EMAIL="weblaguntza@gmail.com";
+const CONTACT_EMAIL=(CFG.CONTACT_EMAIL||"weblaguntza@gmail.com").trim();
+// Foro compartido: activo solo si config.js tiene los datos de Supabase
+const SB_URL=(CFG.SUPABASE_URL||"").trim().replace(/\/+$/,"");
+const SB_KEY=(CFG.SUPABASE_KEY||CFG.SUPABASE_ANON_KEY||"").trim();
+const SHARED=!!(SB_URL&&SB_KEY);
 
 let state=JSON.parse(localStorage.getItem("foro_state")||"null")||{profile:null,posts:[],offers:[],suggestions:[]};
+state.posts=state.posts||[];state.offers=state.offers||[];state.suggestions=state.suggestions||[];
+// Limpieza de contenido de demostración de versiones anteriores
+(function migrateDemo(){
+  if(state.profile&&state.profile.name==="Equipo Demo")state.profile=null;
+  state.offers=state.offers.filter(o=>!/^of[123]$/.test(o.id));
+  state.suggestions=state.suggestions.filter(x=>!/^sg[123]$/.test(x.id));
+  state.news=(state.news||[]).filter(n=>!/^n\d{1,2}$/.test(n.id));
+  state.posts.forEach(p=>{if(/^d[123]$/.test(p.id))p.demo=true;});
+})();
 let currentId=null, filters={sector:"",status:"",q:""}, of={sector:"",modality:"",q:""}, newsFilter={sector:"",q:""};
 
 // ============ DEPARTAMENTOS CON BOTS DIRECTORES ============
@@ -646,7 +727,7 @@ const DEPARTMENTS=[
      ]}},
   {id:"inclusion",name:"Inclusión y Accesibilidad",icon:"♿",color:"#0d9488",
    funcion:"Orienta sobre prácticas inclusivas y accesibilidad en todos los ámbitos.",
-   responsabilidades:["Guía sobre inclusión educativa","Accesible y diseño inclusivo","Apoyo a necesidades diversas","Recursos de accesibilidad"],
+   responsabilidades:["Guía sobre inclusión educativa","Accesible y diseño inclusivo","Apoyo a necesidades diversas","Recursos de accesibilidad","DUA y adaptaciones curriculares","Estrategias para TDAH, TEA, dislexia y otras necesidades","Desarrollo socioemocional","Biblioteca de documentos de referencia"],
    bot:{name:"Asesor de Inclusión",icon:"♿",color:"#0d9488",role:"Bot director de Inclusión y Accesibilidad",
      knowledge:"Mi criterio parte de la accesibilidad universal y la inclusión real: adaptar entornos y apoyos en lugar de excluir. Siempre busco soluciones prácticas, legalmente fundamentadas (Ley 4/2026, ajustes razonables) y centradas en la persona, combinando recursos internos de la web con buenas prácticas externas de referencia.",
      resources:[
@@ -657,8 +738,8 @@ const DEPARTMENTS=[
        {label:"Guía WCAG — Accesibilidad web (W3C)",tipo:"externo",url:"https://www.w3.org/WAI/standards-guidelines/wcag/"},
        {label:"Guía de buenas prácticas de inclusión educativa (UNESCO)",tipo:"externo",url:"https://unesdoc.unesco.org/"}
      ],
-     greeting:"Hola, soy el bot director de Inclusión y Accesibilidad ♿. Ayudo a diseñar entornos, recursos y prácticas que incluyan a todas las personas, sin excluir a nadie. ¿En qué puedo ayudarte?",
-     quick:["Inclusión en el aula","Acceso para discapacidad","Apoyo a NESE","Ajustes razonables"],
+     greeting:"Hola, soy el bot director de Inclusión y Accesibilidad ♿. Ayudo a diseñar entornos, recursos y prácticas que incluyan a todas las personas, sin excluir a nadie.\n\nTengo una biblioteca con más de 40 documentos de referencia sobre DUA, adaptaciones curriculares, estrategias para TDAH, TEA, dislexia, discapacidad, altas capacidades y desarrollo socioemocional. Pregúntame por un tema o escribe «biblioteca».",
+     quick:["¿Qué es el DUA?","Adaptaciones curriculares","Alumnado con TDAH","Alumnado con TEA","Dislexia","Metodologías inclusivas","Gestión emocional","📚 Biblioteca"],
      keywords:[
        {k:["aula","colegio","educacion","estudiante","alumno"],r:"La inclusión en el aula se basa en adaptar el entorno y los apoyos, no en excluir. Estrategias: planes individualizados, apoyos visuales, adaptaciones curriculares y trabajo en equipo (docente, orientación, familia). La exclusión nunca es la solución; lo correcto es ajustar el apoyo."},
        {k:["accesible","accesibilidad","discapacidad","visual","motilidad","cognitiva"],r:"La accesibilidad universal cubre lo físico, cognitivo y sensorial: texto alternativo, contraste, lectura fácil, rutas accesibles, formatos adaptables y comunicación alternativa. Es un derecho, no un añadido. La Ley 4/2026 refuerza la accesibilidad universal como derecho."},
@@ -885,7 +966,10 @@ const DEPARTMENTS=[
 
 ];
 
-function save(){localStorage.setItem("foro_state",JSON.stringify(state));}
+function save(){
+  const data=SHARED?{profile:state.profile,news:state.news||[],posts:[],offers:[],suggestions:[]}:state;
+  try{localStorage.setItem("foro_state",JSON.stringify(data));}catch(e){}
+}
 
 function sectorBadge(s){return `<span class="badge ${SECTOR_CLASS[s]||'b-other'}">${s}</span>`;}
 function statusBadge(s){
@@ -1015,102 +1099,33 @@ function updateMicBtn(){
 }
 
 function seed(){
-  if(state.posts.length===0){
-    state.profile={name:"Equipo Demo",sector:"Inclusión",role:"Coordinador de convivencia"};
+  // En modo compartido el contenido viene de la base de datos: no hay ejemplos
+  if(SHARED)return;
+  if(state.posts.length===0&&!localStorage.getItem("foro_seeded")){
+    // Tres conversaciones de EJEMPLO (se marcan como tal) para que se entienda el foro
     state.posts=[
-      {id:"d1",title:"Apoyo a alumno con diabetes tipo 1 en clase de educación física",
+      {id:"d1",demo:true,title:"Apoyo a alumno con diabetes tipo 1 en clase de educación física",
        body:"Tenemos un alumno de 12 años con diabetes tipo 1. Sus niveles de glucosa bajan durante el deporte y la familia pide que no haga ejercicio. ¿Educadores y profesionales de salud: cómo adaptar la actividad sin excluirle?",
        sector:"Salud",priority:"Alta",status:"Abierto",author:{name:"Docente de EFD",sector:"Educación",role:"Profesor de educación física"},
        createdAt:Date.now()-86400000*2,replies:[
          {id:"r1",type:"Conocimiento",body:"La actividad física no debe prohibirse: lo que se recomienda es monitorizar glucosa antes/durante/después, tener carbohidratos rápidos disponibles y ajustar la medicación con el endocrino. La exclusión es la peor opción desde el punto de vista de la inclusión.",author:{name:"Nutricionista",sector:"Nutrición",role:"Nutrición clínica"},createdAt:Date.now()-86400000},
          {id:"r2",type:"Práctica",body:"En mi centro diseñamos un plan en equipo: el alumno mide glucosa antes de la sesión, hace ejercicio en el primer bloque, tiene un compañero 'pareja de vigilancia' y un bote de glucosa en la mochila del docente. Funciona y el alumno participa al igual que los demás.",author:{name:"Tutor 3º ESO",sector:"Educación",role:"Docente de primaria"},createdAt:Date.now()-3600000*20}
        ]},
-      {id:"d2",title:"¿Cómo transmitir a las familias que la inclusión no es 'ponerle trabas' al resto?",
+      {id:"d2",demo:true,title:"¿Cómo transmitir a las familias que la inclusión no es 'ponerle trabas' al resto?",
        body:"En reuniones de aula, algunas familias se quejan de que los recursos para alumnos con Necesidades Educativas Especiales perjudican a los demás. ¿Qué estrategias de comunicación han funcionado para educadores e especialistas en inclusión?",
        sector:"Inclusión",priority:"Media",status:"En curso",author:{name:"Orientadora",sector:"Educación",role:"Orientador/a educativo/a"},
        createdAt:Date.now()-86400000*1,replies:[
          {id:"r3",type:"Conocimiento",body:"La evidencia muestra que las familias responden mejor cuando se muestran datos concretos: mejora académica global, clima de aula, y se explican los beneficios para todo el grupo, no solo para el alumno que recibe apoyo.",author:{name:"Psicóloga educativa",sector:"Inclusión",role:"Psicólogo/a educativo/a"},createdAt:Date.now()-3600000*10}
        ]},
-      {id:"d3",title:"Plan de comedor escolar con intolerancias: ¿cómo asegurar la inclusión alimentaria?",
+      {id:"d3",demo:true,title:"Plan de comedor escolar con intolerancias: ¿cómo asegurar la inclusión alimentaria?",
        body:"Queremos armar un plan de comedor escolar que incluya alumnas y alumnos con alergias alimentarias (celiaquía, intolerancia a la lactosa). ¿Qué criterios de nutrición, sanidad y convivencia deberíamos tener? Busco retroalimentación entre nutricionistas, educadores y personal de cocina.",
        sector:"Nutrición",priority:"Media",status:"Abierto",author:{name:"Nutricionista escolar",sector:"Nutrición",role:"Nutricionista escolar"},
        createdAt:Date.now()-3600000*4,replies:[
          {id:"r4",type:"Conocimiento",body:"Lo primero es protocolizar: listas de alérgenos, sistemas de entrega separada de alimentos, identificación clara de platos y formación del equipo de cocina. La inclusión alimentaria depende en gran parte de la seguridad alimentaria.",author:{name:"Técnico de seguridad alimentaria",sector:"Salud",role:"Técnico/a de salud"},createdAt:Date.now()-3600000*2}
        ]}
     ];
-    state.offers=[
-      {id:"of1",title:"Docente de primaria en centro inclusivo",
-       center:"Colegio Integrado San José",sector:"Educación",location:"Madrid",modality:"Presencial",
-       contract:"Indefinido",salary:"24.000 € brutos anuales",
-       desc:"Buscamos docente de primaria con experiencia en inclusión y manejo de aula diversa. Funciones: planificación inclusiva, atención a NESE, coordinación con orientación.",
-       contact:"rrhh@colegiosanjose.example",author:{name:"Colegio Integrado San José",sector:"Educación",role:"Dirección"},
-       createdAt:Date.now()-86400000},
-      {id:"of2",title:"Enfermera/o escolar",
-       center:"Consorcio de Salud Madrid",sector:"Salud",location:"Madrid",modality:"Presencial",
-       contract:"Indefinido",salary:"28.000 € brutos anuales",
-       desc:"Atención sanitaria escolar, seguimiento de planes individuales de salud, coordinación con familias y equipo docente. Experiencia en atención primaria deseable.",
-       contact:"empleo@consorciosaludmadrid.example",author:{name:"Consorcio de Salud Madrid",sector:"Salud",role:"Recursos humanos"},
-       createdAt:Date.now()-3600000*12},
-      {id:"of3",title:"Terapeuta ocupacional infantil",
-       center:"Asociación Inclusión sin Fronteras",sector:"Inclusión",location:"Madrid (híbrido)",modality:"Híbrido",
-       contract:"Temporal",salary:"22.000 € brutos anuales",
-       desc:"Atención a niños/as con necesidades de apoyo, intervención en entornos naturales, coordinación con escuelas y familias.",
-       contact:"trabajo@inclusionsf.example",author:{name:"Asociación Inclusión sin Fronteras",sector:"Inclusión",role:"Coordinación"},
-       createdAt:Date.now()-3600000*6}
-    ];
-    state.news=[
-      {id:"n1",sector:"Educación",title:"Nuevas ratios en escuelas infantiles: qué se ha aprobado y cuándo entran en vigor",
-       summary:"El Gobierno aprueba bajar las ratios de infantil: en el segundo ciclo será de 20 alumnos por aula y en Bachillerato, 30 estudiantes. La medida prevé entrar en vigor a partir del curso 2027-2028, aunque la patronal del sector denuncia falta de diálogo y de financiación.",
-       source:"RTVE",date:"26/11/2026",url:"https://www.rtve.es/temas/educacion/8130/"},
-      {id:"n2",sector:"Educación",title:"Los docentes madrileños inician su séptima semana de huelga",
-       summary:"Los profesores de la Comunidad de Madrid mantienen la huelga indefinida. La oposición califica el 'modelo de neutralidad' del Gobierno regional de censura, mientras el Ejecutivo insiste que las aulas no son lugares de adoctrinamiento. Cientos de docentes se manifiestan ante la Consejería de Educación.",
-       source:"RTVE",date:"24/11/2026",url:"https://www.rtve.es/temas/educacion/8130/"},
-      {id:"n3",sector:"Educación",title:"Los docentes se manifiestan en Barcelona por salarios dignos y más recursos",
-       summary:"Los educadores exigen elevar la inversión en educación hasta el 6% del PIB, bajar las ratios en las aulas y destinar más recursos a la escuela pública y a la escuela inclusiva.",
-       source:"RTVE",date:"21/11/2026",url:"https://www.rtve.es/temas/educacion/8130/"},
-      {id:"n4",sector:"Salud",title:"La leche humana donada permitió tratar a 4.738 recién nacidos en 2025",
-       summary:"El Ministerio de Sanidad da a conocer el impacto del donación de leche humana en la atención neonatal: en 2025 permitió tratar a 4.738 recién nacidos, una pieza clave en la atención a los primeros días de vida.",
-       source:"Ministerio de Sanidad",date:"27/11/2026",url:"https://www.sanidad.gob.es/gabinete/notasPrensa.do"},
-      {id:"n5",sector:"Salud",title:"El Gobierno aprueba el Plan Estatal de Preparación y Respuesta frente a amenazas graves",
-       summary:"El Consejo de Ministros aprueba el plan que marca el marco de preparación y respuesta del sistema de salud ante amenazas graves, así como el nuevo Estatuto de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).",
-       source:"Ministerio de Sanidad",date:"24/11/2026",url:"https://www.sanidad.gob.es/gabinete/notasPrensa.do"},
-      {id:"n6",sector:"Salud",title:"La obesidad infantil afecta a cerca del 11% de los menores más desfavorecidos",
-       summary:"El Ministerio de Sanidad alerta de la desigualdad en la obesidad infantil: afecta a casi el 11% de los menores más desfavorecidos, tres veces más que en los grupos favorecidos, una brecha con impacto en la salud a largo plazo.",
-       source:"Ministerio de Sanidad",date:"20/11/2026",url:"https://www.sanidad.gob.es/gabinete/notasPrensa.do"},
-      {id:"n7",sector:"Inclusión",title:"La Ley 4/2026 amplía derechos de personas con discapacidad y refuerza la inclusión",
-       summary:"Publicada en el BOE, la Ley 4/2026 refuerza la autonomía, la inclusión y la accesibilidad universal. Equipara los grados de dependencia con porcentajes de discapacidad, reconoce la asistencia personal como servicio y refuerza los ajustes razonables en el empleo.",
-       source:"Iberley",date:"05/10/2026",url:"https://www.iberley.es/noticias/publicada-ley-4-2026-que-amplia-los-derechos-discapacidad-dependencia-37059"},
-      {id:"n8",sector:"Inclusión",title:"El sistema braille, declarado Patrimonio Cultural Inmaterial de España",
-       summary:"El Consejo de Ministros aprueba el Real Decreto que reconoce el sistema de lectoescritura braille como manifestación representativa del patrimonio cultural inmaterial, un paso histórico para la inclusión de las personas ciegas.",
-       source:"Red Inclusiva",date:"14/07/2026",url:"https://redinclusiva.com/actualidad"},
-      {id:"n9",sector:"Inclusión",title:"Reforma de la Ley de Dependencia aprobada: 6.200 millones hasta 2027",
-       summary:"El Congreso aprueba la reforma que refunda el Sistema para la Autonomía y Atención a la Dependencia, ampliando la teleasistencia y la asistencia personal, acortando plazos de resolución y reforzando la vida independiente.",
-       source:"Red Inclusiva",date:"14/07/2026",url:"https://redinclusiva.com/actualidad"},
-      {id:"n10",sector:"Nutrición",title:"Estudio en Nature: España empieza a revertir la tendencia al alza de la obesidad",
-       summary:"El mayor estudio mundial sobre obesidad (datos de 200 países entre 1980 y 2024) confirma que España es uno de los pocos países occidentales donde la prevalencia de obesidad ha comenzado a estabilizarse e incluso descender entre la población adulta.",
-       source:"AdelgazarPro",date:"08/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-08-09-2026/"},
-      {id:"n11",sector:"Nutrición",title:"PREDIMED-Plus: la dieta mediterránea reduce el riesgo de diabetes un 31%",
-       summary:"El ensayo español de referencia, con más de 4.700 participantes, confirma que una dieta mediterránea con restricción calórica moderada y ejercicio reduce el riesgo de desarrollar diabetes tipo 2 hasta un 31%, además de favorecer la pérdida de peso sostenida.",
-       source:"AdelgazarPro",date:"20/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-20-septiembre-2026/"},
-      {id:"n12",sector:"Nutrición",title:"HERMEX alerta: la adherencia a la dieta mediterránea cae por debajo del 50%",
-       summary:"El estudio HERMEX, con 2.833 adultos españoles, alerta de que la adherencia real a la dieta mediterránea está por debajo del 50%, con exceso de ultraprocesados y escaso consumo de frutas, verduras, legumbres y pescado.",
-       source:"AdelgazarPro",date:"06/09/2026",url:"https://adelgazarpro.com/noticias-adelgazar-espana-06-09-2026/"}
-    ];
-    state.suggestions=[
-      {id:"sg1",title:"Añadir un sistema de reputación por contribuciones",cat:"Funcionalidad",
-       body:"Podría ser útil que los especialistas que aportan respuestas de calidad acumularan una reputación visible (medallas o puntuación), para reconocer su colaboración y ayudar a la comunidad a identificar a los más activos.",
-       email:"",author:{name:"Docente de primaria",sector:"Educación",role:"Docente de primaria"},
-       status:"En consideración",votes:6,voted:false,createdAt:Date.now()-86400000*3},
-      {id:"sg2",title:"Subtítulos y transcripción en los contenidos en voz",cat:"Accesibilidad",
-       body:"Cuando se hable de añadir audio o video, sería genial incluir subtítulos sincronizados y transcripción en texto, para que sea accesible para personas con sordera o hipoacusia.",
-       email:"",author:{name:"Trabajadora social",sector:"Inclusión",role:"Técnica de integración social"},
-       status:"Aceptada",votes:4,voted:false,createdAt:Date.now()-86400000*2},
-      {id:"sg3",title:"Mejorar la comunicación entre especialistas de distintos sectores",cat:"Contenido",
-       body:"Propongo ejemplos prácticos de cómo docentes, sanitarios, nutricionistas e inclusivos pueden colaborar en casos concretos, para fomentar la interdisciplinariedad que defiende el foro.",
-       email:"",author:{name:"Nutricionista escolar",sector:"Nutrición",role:"Nutricionista escolar"},
-       status:"Nueva",votes:2,voted:false,createdAt:Date.now()-3600000*10}
-    ];
     save();
+    try{localStorage.setItem("foro_seeded","1");}catch(e){}
   }
 }
 
@@ -1124,7 +1139,7 @@ function renderStats(){
      <div class="stat"><b>${solved}</b>resueltos</div>
      <div class="stat"><b>${sectors.size}</b>sectores en el foro</div>
      <div class="stat"><b>${offers.length}</b>ofertas de empleo</div>
-     <div class="stat"><b>${(state.news||[]).length}</b>noticias semanales</div>
+     <div class="stat"><b>${(state.news||[]).length}</b>noticias recientes</div>
      <div class="stat"><b>${DEPARTMENTS.length}</b>departamentos con bots</div>
      <div class="stat"><b>${(state.suggestions||[]).length}</b>sugerencias</div>`;
 }
@@ -1136,12 +1151,12 @@ function renderBoard(){
     .filter(p=>!q||p.title.toLowerCase().includes(q)||p.body.toLowerCase().includes(q))
     .sort((a,b)=>b.createdAt-a.createdAt);
   const grid=document.getElementById("grid");
-  if(list.length===0){grid.innerHTML='<div class="empty">No hay publicaciones que coincidan con los filtros.</div>';return;}
+  if(list.length===0){grid.innerHTML=state.posts.length?'<div class="empty">No hay publicaciones que coincidan con los filtros.</div>':'<div class="empty">Todavía no hay publicaciones. ¡Plantea el primer problema con «+ Publicar problema»!</div>';return;}
   grid.innerHTML=list.map(p=>`
     <div class="card" role="button" tabindex="0" aria-label="Abrir publicación: ${esc(p.title)}"
          onclick="openPost('${p.id}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPost('${p.id}')}">
-      <div class="badges">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}</div>
+      <div class="badges">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}${extraBadges(p)}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.body)}</p>
       <div class="meta">
@@ -1160,12 +1175,12 @@ function renderOffers(){
     .filter(o=>!q||o.title.toLowerCase().includes(q)||o.center.toLowerCase().includes(q)||(o.location||"").toLowerCase().includes(q))
     .sort((a,b)=>b.createdAt-a.createdAt);
   const grid=document.getElementById("offers-grid");
-  if(list.length===0){grid.innerHTML='<div class="empty">No hay ofertas que coincidan con los filtros.</div>';return;}
+  if(list.length===0){grid.innerHTML=state.offers.length?'<div class="empty">No hay ofertas que coincidan con los filtros.</div>':'<div class="empty">Todavía no hay ofertas publicadas. Si tu centro busca a alguien, pulsa «+ Publicar oferta».</div>';return;}
   grid.innerHTML=list.map(o=>`
     <div class="card" role="button" tabindex="0" aria-label="Abrir oferta: ${esc(o.title)}"
          onclick="openOffer('${o.id}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openOffer('${o.id}')}">
-      <div class="badges">${sectorBadge(o.sector)}${modalityBadge(o.modality)}<span class="badge b-contrato">${esc(o.contract)}</span></div>
+      <div class="badges">${sectorBadge(o.sector)}${modalityBadge(o.modality)}<span class="badge b-contrato">${esc(o.contract)}</span>${extraBadges(o)}</div>
       <h3>${esc(o.title)}</h3>
       <p>${esc(o.desc)}</p>
       <div class="meta">
@@ -1180,18 +1195,19 @@ function renderDetail(){
   const p=state.posts.find(x=>x.id===currentId);
   if(!p){goBoard();return;}
   document.getElementById("detail").innerHTML=`
-    <div class="row">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}</div>
+    <div class="row">${sectorBadge(p.sector)}${statusBadge(p.status)}${prioBadge(p.priority)}${extraBadges(p)}</div>
     <h2>${esc(p.title)}</h2>
     <div class="row"><span class="author"><span class="dot" style="background:${SECTOR_COLORS[p.author.sector]}"></span>
       ${esc(p.author.name)} · ${esc(p.author.role||p.author.sector)} · ${timeAgo(p.createdAt)}</span></div>
     ${p.author.bio?`<div class="author-bio">👤 ${esc(p.author.bio)}</div>`:''}
     <div class="body">${esc(p.body)}</div>
     <div style="margin-top:8px">${makeReadBtn(p.title+". "+p.body)}</div>
-    <div class="status-btns">
+    ${canEdit(p)?`<div class="status-btns">
       <button class="btn ${p.status==='Abierto'?'active':''}" onclick="setStatus('Abierto')">Abierto</button>
       <button class="btn ${p.status==='En curso'?'active':''}" onclick="setStatus('En curso')">En curso</button>
       <button class="btn ${p.status==='Resuelto'?'active':''}" onclick="setStatus('Resuelto')">Resuelto ✅</button>
-    </div>
+    </div>`:''}
+    ${modButtons('posts',p)}
     <h3 style="margin-top:18px">${p.replies.length} respuestas</h3>
     ${p.replies.length===0?'<p style="color:var(--muted);font-size:.88rem">Aún no hay respuestas. Sé el primero en colaborar.</p>':''}
     ${p.replies.map(r=>`
@@ -1204,6 +1220,8 @@ function renderDetail(){
         </div>
         <div class="body">${esc(r.body)}</div>
         <div style="margin-top:6px">${makeReadBtn(r.body)}</div>
+        ${r.hidden?'<span class="badge b-hidden">Oculta por moderación</span>':''}
+        ${modButtons('replies',r)}
       </div>`).join('')}`;
 }
 
@@ -1217,6 +1235,7 @@ function renderOfferDetail(o){
     <div class="body" style="white-space:pre-wrap;margin:10px 0">${esc(o.desc)}</div>
     <div style="margin-bottom:10px">${makeReadBtn(o.title+". "+o.desc)}</div>
     <p style="margin-bottom:12px"><b>Contacto:</b> ${esc(o.contact)}</p>
+    ${modButtons('offers',o)}
     <button class="btn ghost" style="width:100%" onclick="document.getElementById('offer-modal').classList.add('hidden')">Cerrar</button>
   `;
 }
@@ -1226,7 +1245,7 @@ function renderNews(){
   const list=(state.news||[])
     .filter(n=>(!newsFilter.sector||n.sector===newsFilter.sector))
     .filter(n=>!q||n.title.toLowerCase().includes(q)||n.summary.toLowerCase().includes(q))
-    .sort((a,b)=>b.date.localeCompare(a.date));
+    .sort((a,b)=>(b.iso||"").localeCompare(a.iso||""));
   const grid=document.getElementById("news-grid");
   if(list.length===0){grid.innerHTML='<div class="empty">No hay noticias que coincidan con los filtros.</div>';return;}
   grid.innerHTML=list.map(n=>`
@@ -1245,23 +1264,26 @@ function renderNews(){
 }
 
 async function fetchNews(manual){
+  // 1º news.json (lo regenera cada día GitHub Actions) · 2º /api/news (si se usa server.py)
   const status=document.getElementById("news-status");
-  if(manual) status.textContent="🔄 Cargando noticias desde los feeds...";
-  try{
-    const r=await fetch("/api/news",{cache:"no-store"});
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    const data=await r.json();
-    if(data.news && data.news.length){
-      state.news=data.news;
-      save();
-      status.innerHTML=`✅ <b>${data.count}</b> noticias actualizadas <b>${esc(data.updated)}</b> (vía RSS automático)`;
-      renderNews();
-    }else{
-      status.innerHTML=`ℹ️ No se recibieron noticias de los feeds. Mostrando noticias de ejemplo guardadas localmente.`;
-    }
-  }catch(e){
-    status.innerHTML=`⚠️ Servidor de noticias no disponible (${esc(e.message)}). Mostrando noticias guardadas localmente.`;
+  if(manual) status.textContent="🔄 Cargando noticias...";
+  for(const src of ["news.json?t="+Date.now(),"/api/news"]){
+    try{
+      const r=await fetch(src,{cache:"no-store"});
+      if(!r.ok) continue;
+      const data=await r.json();
+      if(data&&data.news&&data.news.length){
+        state.news=data.news;
+        save();
+        status.innerHTML=`✅ <b>${data.news.length}</b> noticias de los últimos 30 días · última actualización: <b>${esc(data.updated||"")}</b>`;
+        renderNews();renderStats();
+        return;
+      }
+    }catch(e){}
   }
+  status.innerHTML=(state.news&&state.news.length)
+    ?"ℹ️ No se ha podido conectar ahora con el servicio de noticias. Se muestran las últimas noticias guardadas."
+    :"ℹ️ No se han podido cargar las noticias en este momento. Vuelve a intentarlo más tarde.";
 }
 
 function renderDepartments(){
@@ -1301,8 +1323,8 @@ function toggleSuggestBox(){
       <select id="s-cat">${SUGG_CATS.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join("")}</select>
       <div class="lbl" for="s-body">Detalle <span class="req">*</span></div>
       <textarea id="s-body" placeholder="Explica tu sugerencia con claro: qué propones y por qué mejoraría la web."></textarea>
-      <div class="lbl" for="s-email">Email (opcional)</div>
-      <input id="s-email" type="email" placeholder="Si quieres que te respondamos">
+      ${SHARED?'':`<div class="lbl" for="s-email">Email (opcional)</div>
+      <input id="s-email" type="email" placeholder="Si quieres que te respondamos">`}
       <div style="display:flex;gap:10px">
         <button class="btn" style="flex:1" onclick="addSuggestion()">Enviar sugerencia</button>
         <button class="btn ghost" onclick="document.getElementById('suggest-box').classList.add('hidden')">Cancelar</button>
@@ -1313,9 +1335,19 @@ function toggleSuggestBox(){
 function addSuggestion(){
   const title=document.getElementById("s-title").value.trim();
   const body=document.getElementById("s-body").value.trim();
-  const email=document.getElementById("s-email").value.trim();
+  const emailEl=document.getElementById("s-email");
+  const email=emailEl?emailEl.value.trim():"";
   if(!title||!body){alert("Completa el título y el detalle.");return;}
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("El email no parece válido.");return;}
+  if(SHARED){
+    if(!canPost()){openProfile();return;}
+    sharedWrite("POST","suggestions",{title,category:document.getElementById("s-cat").value,body}).then(ok=>{
+      if(!ok)return;
+      ["s-title","s-body"].forEach(id=>document.getElementById(id).value="");
+      document.getElementById("suggest-box").classList.add("hidden");
+    });
+    return;
+  }
   if(!state.profile){
     if(!confirm("Para publicar una sugerencia necesitas un perfil. ¿Quieres registrar tu perfil ahora?")){return;}
     openProfile();
@@ -1325,7 +1357,7 @@ function addSuggestion(){
     author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role},
     status:"Nueva",votes:0,voted:false,createdAt:Date.now()});
   save();
-  ["s-title","s-body","s-email"].forEach(id=>document.getElementById(id).value="");
+  ["s-title","s-body","s-email"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
   document.getElementById("suggest-box").classList.add("hidden");
   renderSuggestions();renderStats();
 }
@@ -1333,6 +1365,12 @@ function addSuggestion(){
 function voteSuggestion(id){
   const s=state.suggestions.find(x=>x.id===id);
   if(!s)return;
+  if(SHARED){
+    if(!AUTH.session){alert("Para votar necesitas entrar con tu cuenta.");openProfile();return;}
+    if(s.voted) sharedWrite("DELETE","suggestion_votes?suggestion_id=eq."+id+"&user_id=eq."+AUTH.user.id);
+    else sharedWrite("POST","suggestion_votes",{suggestion_id:id});
+    return;
+  }
   if(s.voted){s.voted=false;s.votes=Math.max(0,s.votes-1);}
   else{s.voted=true;s.votes++;}
   save();renderSuggestions();
@@ -1366,15 +1404,17 @@ function renderSuggestions(){
         <span>${timeAgo(s.createdAt)}</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        ${suggStatusBadge(s.status)}
-        <span style="font-size:.75rem;color:var(--muted)">Estado:</span>
+        ${suggStatusBadge(s.status)}${extraBadges(s)}
+        ${(!SHARED||AUTH.isMod)?`<span style="font-size:.75rem;color:var(--muted)">Estado:</span>
         <select class="status-select" onchange="setSuggStatusFromSelect('${s.id}',this.value)" aria-label="Cambiar estado de la sugerencia">
           ${SUGG_STATUS.map(st=>`<option ${st[0]===s.status?"selected":""}>${st[0]}</option>`).join("")}
-        </select>
+        </select>`:''}
       </div>
+      ${modButtons('suggestions',s)}
     </div>`).join("");
 }
 function setSuggStatusFromSelect(id,val){
+  if(SHARED){sharedWrite("PATCH","suggestions?id=eq."+id,{status:val});return;}
   const s=state.suggestions.find(x=>x.id===id);
   if(s){s.status=val;save();renderSuggestions();}
 }
@@ -1394,26 +1434,42 @@ function renderContact(){
   const link=document.getElementById("contact-email-link");
   if(link){link.href="mailto:"+CONTACT_EMAIL;link.textContent=CONTACT_EMAIL;}
 }
-function sendContact(){
+async function sendContact(){
   const name=document.getElementById("c-name").value.trim();
   const email=document.getElementById("c-email").value.trim();
   const subject=document.getElementById("c-subject").value.trim()||"Mensaje desde Saber y Hacer";
   const msg=document.getElementById("c-msg").value.trim();
   const status=document.getElementById("contact-status");
+  const btn=document.getElementById("c-send");
   if(!name||!email||!msg){status.style.color="#dc2626";status.textContent="⚠️ Completa tu nombre, email y mensaje.";return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.style.color="#dc2626";status.textContent="⚠️ El email no parece válido.";return;}
-  // Construir un correo (mailto) con el mensaje precargado
-  const body="Hola,\n\n"+msg+"\n\n— "+name+" ("+email+")";
-  const mailto="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  window.location.href=mailto;
-  status.style.color="#166534";
-  status.textContent="✅ Mensaje preparado. Se abrirá tu correo con el mensaje. Si no se abre, escribe a "+CONTACT_EMAIL;
+  const hp=document.getElementById("c-hp");
+  if(hp&&hp.value){status.style.color="#166534";status.textContent="✅ Mensaje enviado.";return;} // trampa antispam
+  btn.disabled=true;status.style.color="var(--muted)";status.textContent="⏳ Enviando mensaje...";
+  const target=(CFG.FORMSUBMIT_ALIAS||"").trim()||CONTACT_EMAIL;
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+target,{method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:name,email:email,_replyto:email,_subject:"[Saber y Hacer] "+subject,
+        asunto:subject,mensaje:msg,_template:"table",_captcha:"false"})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||String(d.success)!=="true") throw new Error(d.message||("HTTP "+r.status));
+    status.style.color="#166534";
+    status.textContent="✅ ¡Mensaje enviado! Te responderemos a "+email+" lo antes posible.";
+    ["c-name","c-email","c-subject","c-msg"].forEach(id=>document.getElementById(id).value="");
+  }catch(e){
+    // Alternativa: abrir el programa de correo con el mensaje ya escrito
+    const body="Hola,\n\n"+msg+"\n\n— "+name+" ("+email+")";
+    status.style.color="#92400e";
+    status.textContent="⚠️ No se ha podido enviar desde la web. Se abrirá tu programa de correo con el mensaje preparado. Si no se abre, escribe a "+CONTACT_EMAIL;
+    window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  }finally{btn.disabled=false;}
 }
 
 // ============ LIMPIEZA: borrar datos locales de la web ============
 function clearWebData(){
   if(!confirm("⚠️ Se borrarán todos los datos locales de esta web: publicaciones, perfil, ofertas, sugerencias y chats.\n\nEs irreversible. ¿Quieres continuar?\n\n(Si quieres guardártelos, usa primero el botón 'Exportar datos' del foro.)"))return;
-  try{localStorage.removeItem("foro_state");}catch(e){}
+  try{localStorage.removeItem("foro_state");localStorage.removeItem("syh_session");}catch(e){}
   alert("✅ Datos de la web limpiados. La web se reiniciará.");
   setTimeout(()=>{location.reload();},600);
 }
@@ -1599,7 +1655,7 @@ function renderReputation(text){
 }
 
 // Render: estadísticas (HTML)
-function renderStats(text){
+function renderStatsBot(text){
   const t=(" "+text.toLowerCase()+" ");
   const posts=state.posts||[];
   const replies=posts.reduce((a,p)=>a+(p.replies?p.replies.length:0),0);
@@ -1668,19 +1724,81 @@ function renderChecklist(text){
 function startCompose(){ if(!state.profile){openProfile();return;} document.getElementById("compose-box").classList.remove("hidden"); document.getElementById("compose-box").scrollIntoView({behavior:"smooth"}); }
 function startOffer(){ if(!state.profile){openProfile();return;} document.getElementById("offer-box").classList.remove("hidden"); document.getElementById("offer-box").scrollIntoView({behavior:"smooth"}); }
 
+// ============ ASESOR DE INCLUSIÓN: respuestas con la biblioteca (bot-inclusion.js) ============
+function normTxt(x){return (" "+String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ\/]+/g," ")+" ");}
+function kwScore(t,list){
+  // Cada palabra clave suma; las de varias palabras pesan más. Coincidencia por palabra completa.
+  let s=0;(list||[]).forEach(w=>{const n=normTxt(w);if(n.trim()&&t.includes(n))s+=n.trim().split(" ").length;});return s;
+}
+function libLine(it){return "• "+it.t+" — "+it.a+".\n   "+it.d;}
+function inclusionReply(text){
+  const K=window.SYH_INCLUSION;
+  const t=normTxt(text);
+  // Seguridad primero: señales de riesgo
+  if(/(suicid|quitar(me|se|te) la vida|no quier[eo] vivir|ganas de vivir|quier[eo] morir(me)?|quiere morirse|hacer(me|se) dano|autolesi|se corta|me corto|cortarme|cortarse|matarme|matarse)/.test(t)){
+    return "💛 Lo que cuentas es importante y no tienes por qué pasarlo a solas.\n\n"+
+      "• Si hay peligro inmediato, llama al 112.\n"+
+      "• Línea 024 de atención a la conducta suicida: gratuita, confidencial y disponible las 24 horas.\n"+
+      "• Niñas, niños y adolescentes: Fundación ANAR, 900 20 20 10 (gratuito, 24 horas).\n\n"+
+      "Si es un alumno o alumna quien lo dice, no le dejes solo, escúchale sin juzgar y comunícalo hoy mismo al equipo de orientación y a la familia, siguiendo el protocolo de tu centro.";
+  }
+  if(!K||!K.TEMAS||!K.BIBLIOTECA)return null;
+  const lib={};K.BIBLIOTECA.forEach(x=>lib[x.id]=x);
+  // Biblioteca completa o por eje
+  const wantsLib=/\b(biblioteca|bibliografia|referencias|documentos|lista de recursos|todos los recursos|libros|lecturas)\b/.test(t);
+  if(wantsLib){
+    let ejes=Object.keys(K.EJES);
+    if(/\b(cuaderno|cuadernos|emocional|socioemocional|eje 2|diarios)\b/.test(t))ejes=["cuadernos","diarios"];
+    else if(/\b(dua|adaptacion|adaptaciones)\b/.test(t))ejes=["dua"];
+    else if(/\b(marco|marcos|indicadores|teoric)/.test(t))ejes=["marcos"];
+    else if(/\b(estrategia|estrategias|tdah|tea|dislexia|neae)\b/.test(t))ejes=["estrateg"];
+    const out=ejes.map(e=>{
+      const items=K.BIBLIOTECA.filter(x=>x.eje===e);
+      return "📂 "+K.EJES[e].toUpperCase()+" ("+items.length+")\n"+items.map(x=>"• "+x.t+" — "+x.a).join("\n");
+    }).join("\n\n");
+    return "📚 Biblioteca del Asesor de Inclusión ("+K.BIBLIOTECA.length+" documentos)\n\n"+out+
+      "\n\nPregúntame por un tema (DUA, adaptaciones, TDAH, TEA, dislexia, altas capacidades, metodologías, ansiedad, ira…) y te explico qué hacer y qué documento consultar.";
+  }
+  // Puntuar temas y documentos
+  const temas=K.TEMAS.map(x=>({x,s:kwScore(t,x.k)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  const docs=K.BIBLIOTECA.map(x=>({x,s:kwScore(t,x.k)+kwScore(t,[x.a.split("·")[0]])})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  // Pregunta sobre un documento o autor concreto (más específica que cualquier tema)
+  if(docs.length&&(!temas.length||docs[0].s>=temas[0].s+2)){
+    const it=docs[0].x;
+    const rel=K.TEMAS.filter(tm=>(tm.refs||[]).includes(it.id)).map(tm=>tm.titulo);
+    const otros=docs.slice(1,4).map(o=>"• "+o.x.t+" — "+o.x.a).join("\n");
+    return "📘 "+it.t+"\nAutoría / edición: "+it.a+"\nBloque: "+K.EJES[it.eje]+"\n\n"+it.d+
+      (rel.length?"\n\nTe sirve para: "+rel.join(" · ")+". Pregúntame por cualquiera de esos temas y te doy pautas prácticas.":"")+
+      (otros?"\n\nTambién relacionados:\n"+otros:"");
+  }
+  if(!temas.length)return null;
+  const top=temas[0].x;
+  // Documentos que encajan mucho con la pregunta van primero; luego los recomendados del tema
+  const ids=[...docs.filter(o=>o.s>=2).slice(0,2).map(o=>o.x.id),...(top.refs||[])].filter((v,i,a)=>a.indexOf(v)===i);
+  const refs=ids.map(id=>lib[id]).filter(Boolean).slice(0,4);
+  let r="♿ "+top.titulo+"\n\n"+top.r;
+  if(refs.length)r+="\n\n📚 Para profundizar (biblioteca):\n"+refs.map(libLine).join("\n");
+  const extra=temas.slice(1,3).filter(o=>o.s>=Math.max(1,temas[0].s-1)).map(o=>o.x.titulo);
+  if(extra.length)r+="\n\n🔗 También puede interesarte: "+extra.join(" · ")+" (pregúntame).";
+  r+="\n\nℹ️ Son orientaciones generales: adáptalas a cada persona con el equipo de orientación y la familia. Escribe «biblioteca» para ver todos los documentos.";
+  return r;
+}
+
 function botReply(text){
   const d=currentDept;
   const t=(" "+text.toLowerCase()+" ");
+  // Asesor de Inclusión: primero la biblioteca especializada
+  if(d.id==="inclusion"){const ir=inclusionReply(text);if(ir)return ir;}
 
   // 0) Bot buscador: realizar búsqueda real y devolver resultados HTML
   if(d.bot.html){
     if(d.id==="busqueda") return renderSearch(text);
     if(d.id==="reputacion") return renderReputation(text);
-    if(d.id==="analista") return renderStats(text);
+    if(d.id==="analista") return renderStatsBot(text);
     if(d.id==="checklist") return renderChecklist(text);
   }
   if(/\b(hola|buenas|buenos|buenas tardes|buenos días|hey|hey|que tal|que tal|como estas|qué tal)\b/.test(t)&&t.length<40){
-    return `¡Hola! 😊 Qué gusto tenerte aquí en ${d.name}. Soy ${d.bot.name}. ${d.knowledge.split(".").slice(0,2).join(".")}.`+
+    return `¡Hola! 😊 Qué gusto tenerte aquí en ${d.name}. Soy ${d.bot.name}. ${(d.bot.knowledge||'').split(".").slice(0,2).join(".")}.`+
       `\n\nPuedo ayudarte con ${d.responsabilidades.join(", ")}. ¿Qué te preocupa o en qué puedo orientarte?`+formatResources(d);
   }
   if(/\b(gracias|muchas gracias|ok|vale|perfecto|encantado|genial|resoluto)\b/.test(t)&&t.length<40){
@@ -1693,22 +1811,31 @@ function botReply(text){
   // 3) Emparejar palabras clave específicas (respuestas concretas)
   let best=null,bestScore=0;
   for(const item of d.bot.keywords){
-    const score=item.k.reduce((a,w)=>a+(t.includes(w)?1:0),0);
+    const tn=normTxt(text);
+    const score=item.k.reduce((a,w)=>a+((t.includes(w)||tn.includes(normTxt(w)))?1:0),0);
     if(score>bestScore){bestScore=score;best=item;}
   }
   if(best && bestScore>0){
     let r=best.r;
     // Flexible: si además pide resolver algo, añado criterio de acción
     if(wantsSol && !/\b(Recursos útiles)/.test(r)){
-      r+=`\n\n🔍 Mi criterio para abordarlo: ${d.knowledge} A partir de ahí, oriento hacia la opción más práctica y fundamentada para tu caso.`;
+      r+=`\n\n🔍 Mi criterio para abordarlo: ${d.bot.knowledge||''} A partir de ahí, oriento hacia la opción más práctica y fundamentada para tu caso.`;
     }
     return r+formatResources(d);
+  }
+
+  // Asesor de Inclusión sin coincidencias: orientar hacia lo que sí sabe
+  if(d.id==="inclusion"&&window.SYH_INCLUSION&&window.SYH_INCLUSION.TEMAS){
+    const T=window.SYH_INCLUSION.TEMAS;
+    return "No he encontrado eso en mi biblioteca, pero te puedo ayudar con estos temas:\n\n"+
+      T.map(x=>"• "+x.titulo).join("\n")+
+      "\n\nEscribe el tema que te interese (por ejemplo «TDAH», «adaptaciones» o «ansiedad»), el nombre de una autora o autor, o «biblioteca» para ver todos los documentos. Si tu pregunta es sobre la web, el equipo de Atención al Usuario te ayuda.";
   }
 
   // 4) Respuesta ABIERTA y flexible — demostración de conocimiento + recursos
   if(wantsSol){
     return `Entiendo tu consulta 👍 Como ${d.bot.name} (${d.name}), te ayudo con criterio y flexibilidad.\n\n`+
-      `**Mi perspectiva:** ${d.knowledge}\n\n`+
+      `**Mi perspectiva:** ${d.bot.knowledge||''}\n\n`+
       `Para solucionar tu situación, mi recomendación es: primero identificar el objetivo concreto, luego aplicar el enfoque más adecuado y, si hace falta, apoyarme en recursos útiles (internos de la web o buenas prácticas externas).`+
       formatResources(d)+
       `\n\nSi me das un detalle más de lo que necesitas, te puedo ajustar una respuesta aún más concreta.`;
@@ -1716,7 +1843,7 @@ function botReply(text){
 
   // 5) Pregunta genérica o fuera de tema — respuesta abierta, demostrando conocimiento
   return `Buena pregunta 😊 Como ${d.bot.name} de ${d.name}, te respondo con criterio.\n\n`+
-    `**Mi conocimiento sobre el tema:** ${d.knowledge}\n\n`+
+    `**Mi conocimiento sobre el tema:** ${d.bot.knowledge||''}\n\n`+
     `Puedo ayudarte con ${d.responsabilidades.join(", ")}. Si tu consulta es más específica, explícame un poco más y te oriento con precisión.`+
     formatResources(d);
 }
@@ -1793,11 +1920,23 @@ function openPost(id){currentId=id;
   document.getElementById("view-detail").classList.remove("hidden");
   document.getElementById("compose-box").classList.add("hidden");
   renderDetail();}
-function setStatus(s){const p=state.posts.find(x=>x.id===currentId);if(p){p.status=s;save();renderDetail();renderStats();renderBoard();}}
+function setStatus(s){
+  if(SHARED){sharedWrite("PATCH","posts?id=eq."+currentId,{status:s});return;}
+  const p=state.posts.find(x=>x.id===currentId);if(p){p.status=s;save();renderDetail();renderStats();renderBoard();}}
 function addPost(){
   const title=document.getElementById("p-title").value.trim();
   const body=document.getElementById("p-body").value.trim();
   if(!title||!body){alert("Completa el título y la descripción.");return;}
+  if(!canPost()){openProfile();return;}
+  if(SHARED){
+    sharedWrite("POST","posts",{title,body,sector:document.getElementById("p-sector").value,
+      priority:document.getElementById("p-priority").value}).then(ok=>{
+      if(!ok)return;
+      document.getElementById("p-title").value="";document.getElementById("p-body").value="";
+      document.getElementById("compose-box").classList.add("hidden");
+    });
+    return;
+  }
   state.posts.unshift({id:"p"+Date.now(),title,body,
     sector:document.getElementById("p-sector").value,
     priority:document.getElementById("p-priority").value,
@@ -1813,6 +1952,14 @@ function addReply(){
   const p=state.posts.find(x=>x.id===currentId);
   const text=document.getElementById("reply-text").value.trim();
   if(!text){alert("Escribe tu respuesta.");return;}
+  if(!p)return;
+  if(!canPost()){openProfile();return;}
+  if(SHARED){
+    sharedWrite("POST","replies",{post_id:p.id,type:document.getElementById("reply-type").value,body:text}).then(ok=>{
+      if(ok)document.getElementById("reply-text").value="";
+    });
+    return;
+  }
   p.replies.push({id:"r"+Date.now(),type:document.getElementById("reply-type").value,body:text,
     author:{name:state.profile.name,sector:state.profile.sector,role:state.profile.role,
       email:state.profile.email,bio:state.profile.bio,aportar:state.profile.aportar||[]},createdAt:Date.now()});
@@ -1825,6 +1972,20 @@ function addOffer(){
   const contact=document.getElementById("o-contact").value.trim();
   if(!t||!c||!desc||!contact){alert("Completa título, centro, descripción y contacto.");return;}
   if(!document.getElementById("o-check").checked){alert("Debes confirmar que la oferta es real y legalmente válida.");return;}
+  if(!canPost()){openProfile();return;}
+  if(SHARED){
+    if(desc.length<10){alert("La descripción es demasiado corta.");return;}
+    sharedWrite("POST","offers",{title:t,center:c,sector:document.getElementById("o-sector").value,
+      location:document.getElementById("o-location").value.trim(),modality:document.getElementById("o-modality").value,
+      contract:document.getElementById("o-contract").value,salary:document.getElementById("o-salary").value.trim(),
+      description:desc,contact}).then(ok=>{
+      if(!ok)return;
+      ["o-title","o-center","o-location","o-salary","o-desc","o-contact"].forEach(id=>document.getElementById(id).value="");
+      document.getElementById("o-check").checked=false;
+      document.getElementById("offer-box").classList.add("hidden");
+    });
+    return;
+  }
   state.offers.unshift({id:"of"+Date.now(),title:t,center:c,
     sector:document.getElementById("o-sector").value,
     location:document.getElementById("o-location").value.trim(),
@@ -1866,6 +2027,13 @@ function renderProfileBadge(){
   const btn=document.getElementById("btn-profile");
   if(!btn)return;
   const p=state.profile;
+  updateModeUI();
+  if(SHARED&&AUTH.session&&!(p&&p.name)){
+    btn.classList.remove("is-profile");btn.innerHTML="👤 Completar perfil";return;
+  }
+  if(SHARED&&!AUTH.session){
+    btn.classList.remove("is-profile");btn.innerHTML="👤 Entrar / Registrarse";return;
+  }
   if(p&&p.name){
     btn.classList.add("is-profile");
     const ini=(p.name||"?").trim().charAt(0).toUpperCase();
@@ -1884,9 +2052,10 @@ function openProfile(){
   document.getElementById("u-role").value=p?p.role:"";
   document.getElementById("u-email").value=p?(p.email||""):"";
   document.getElementById("u-bio").value=p?(p.bio||""):"";
-  document.getElementById("u-check").checked=true;
+  document.getElementById("u-check").checked=!!p;
   populateRoles();
   populateAportar();
+  renderAuthBox();
   document.getElementById("profile-modal").classList.remove("hidden");
 }
 
@@ -1901,6 +2070,7 @@ function setProfile(){
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("El email no parece válido. Revisalo o déjalo vacío.");return;}
   if(!document.getElementById("u-check").checked){alert("Debes confirmar que aceptas que tus datos aparezcan en tus publicaciones.");return;}
   const aportar=state.profile&&state.profile.aportar?state.profile.aportar:[];
+  if(SHARED){saveSharedProfile({name,sector,role,bio,aportar});return;}
   state.profile={name,sector,role,email,bio,aportar};
   save();
   document.getElementById("profile-modal").classList.add("hidden");
@@ -1913,14 +2083,361 @@ function populateRoles(){
     ROLES[sector].map(r=>`<option value="${r}">`).join("");
 }
 
+// ============ FORO COMPARTIDO (Supabase) · registro, sincronización y moderación ============
+// Solo se activa si config.js tiene SUPABASE_URL y SUPABASE_ANON_KEY. Si no, todo funciona en local como antes.
+var AUTH={session:null,user:null,isMod:false};
+var SYNC={busy:false,again:false,ok:null,timer:null};
+
+// ---- Utilidades de permisos e insignias (se usan también en modo local) ----
+function isMine(x){return !!(SHARED&&AUTH.user&&x&&x.author_id===AUTH.user.id);}
+function canEdit(x){return !SHARED||isMine(x)||AUTH.isMod;}
+function canPost(){return SHARED?!!(AUTH.session&&state.profile&&state.profile.name):!!state.profile;}
+function extraBadges(x){
+  return (x&&x.demo?'<span class="badge b-demo" title="Conversación de ejemplo para mostrar cómo funciona el foro">Ejemplo</span>':'')+
+         (x&&x.hidden?'<span class="badge b-hidden">Oculto</span>':'');
+}
+function modButtons(table,x){
+  if(!SHARED||!AUTH.session||!x)return "";
+  const id=esc(x.id);let h="";
+  if(!isMine(x))h+=`<button class="mini-btn" onclick="event.stopPropagation();modAction('report','${table}','${id}')" aria-label="Denunciar contenido">🚩 Denunciar</button>`;
+  if(AUTH.isMod)h+=`<button class="mini-btn" onclick="event.stopPropagation();modAction('${x.hidden?"show":"hide"}','${table}','${id}')">${x.hidden?"👁️ Mostrar":"🙈 Ocultar"}</button>`;
+  if(isMine(x)||AUTH.isMod)h+=`<button class="mini-btn" onclick="event.stopPropagation();modAction('delete','${table}','${id}')">🗑️ Borrar</button>`;
+  return h?`<div class="mod-row">${h}</div>`:"";
+}
+
+// ---- Sesión ----
+function loadSession(){
+  try{const s=JSON.parse(localStorage.getItem("syh_session")||"null");if(s&&s.access_token){AUTH.session=s;AUTH.user=s.user||null;}}catch(e){}
+}
+function storeSession(s){
+  AUTH.session=s||null;AUTH.user=s&&s.user?s.user:null;
+  try{if(s)localStorage.setItem("syh_session",JSON.stringify(s));else localStorage.removeItem("syh_session");}catch(e){}
+}
+function sessionFrom(d){
+  return {access_token:d.access_token,refresh_token:d.refresh_token,
+    expires_at:Math.floor(Date.now()/1000)+(+d.expires_in||3600),
+    user:d.user?{id:d.user.id,email:d.user.email}:null};
+}
+function siteUrl(){return location.origin+location.pathname;}
+function authMsg(d){
+  const m=String((d&&(d.msg||d.error_description||d.message||d.error))||"Error de conexión");
+  if(/Invalid login credentials/i.test(m))return "Email o contraseña incorrectos.";
+  if(/Email not confirmed/i.test(m))return "Todavía no has confirmado tu email. Busca el correo de confirmación (mira también en spam).";
+  if(/already registered|already been registered/i.test(m))return "Ya existe una cuenta con ese email. Usa «Entrar».";
+  if(/Password should be/i.test(m))return "La contraseña es demasiado corta (mínimo 8 caracteres).";
+  if(/rate limit|security purposes/i.test(m))return "Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.";
+  if(/Unable to validate email|invalid format/i.test(m))return "El email no parece válido.";
+  return m;
+}
+async function sbAuth(path,body,token,method){
+  const h={"apikey":SB_KEY,"Content-Type":"application/json"};
+  if(token)h["Authorization"]="Bearer "+token;
+  const r=await fetch(SB_URL+"/auth/v1/"+path,{method:method||"POST",headers:h,body:JSON.stringify(body||{})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(authMsg(d));
+  return d;
+}
+async function validToken(){
+  const s=AUTH.session;if(!s)return null;
+  if((s.expires_at||0)-60>Date.now()/1000)return s.access_token;
+  try{
+    const d=await sbAuth("token?grant_type=refresh_token",{refresh_token:s.refresh_token});
+    const ns=sessionFrom(d);if(!ns.user)ns.user=s.user;storeSession(ns);return ns.access_token;
+  }catch(e){storeSession(null);AUTH.isMod=false;state.profile=null;renderProfileBadge();return null;}
+}
+
+// ---- Base de datos (API REST de Supabase) ----
+function dbMsg(d,status){
+  const m=String((d&&(d.message||d.hint||d.msg))||("HTTP "+status));
+  if(status===401||/JWT/i.test(m))return "Tu sesión ha caducado. Vuelve a entrar desde «Mi perfil».";
+  if(/check constraint/i.test(m))return "Algún campo es demasiado corto o demasiado largo.";
+  if(/row-level security|permission denied/i.test(m))return "No tienes permiso para hacer esto.";
+  if(/Failed to fetch|NetworkError/i.test(m))return "Sin conexión con el servidor. Comprueba tu conexión a internet.";
+  return m;
+}
+async function sb(method,path,body){
+  const token=await validToken();
+  // La clave pública va SIEMPRE en "apikey"; "Authorization" solo lleva el token de la persona conectada
+  const h={"apikey":SB_KEY};
+  if(token)h["Authorization"]="Bearer "+token;
+  if(body!==undefined)h["Content-Type"]="application/json";
+  if(method!=="GET")h["Prefer"]="return=minimal"; // (las denuncias no son legibles por quien las crea)
+  let r;
+  try{r=await fetch(SB_URL+"/rest/v1/"+path,{method,headers:h,cache:"no-store",body:body!==undefined?JSON.stringify(body):undefined});}
+  catch(e){throw new Error(dbMsg({message:e.message},0));}
+  const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null;}catch(e){}
+  if(!r.ok)throw new Error(dbMsg(d,r.status));
+  return d;
+}
+async function sharedWrite(method,path,body){
+  if(!AUTH.session){openProfile();return false;}
+  try{await sb(method,path,body);await syncShared();return true;}
+  catch(e){alert("⚠️ No se ha podido guardar: "+e.message);return false;}
+}
+
+// ---- Sincronización: trae publicaciones, respuestas, ofertas y sugerencias de la base de datos ----
+function normAuthor(a){a=a||{};return {name:a.name||"Anónimo",sector:a.sector||"Otro",role:a.role||"",bio:a.bio||""};}
+async function syncShared(){
+  if(SYNC.busy){SYNC.again=true;return;}
+  SYNC.busy=true;
+  try{
+    const [posts,replies,offers,suggs,votes]=await Promise.all([
+      sb("GET","posts?select=*&order=created_at.desc&limit=500"),
+      sb("GET","replies?select=*&order=created_at.asc&limit=5000"),
+      sb("GET","offers?select=*&order=created_at.desc&limit=300"),
+      sb("GET","suggestions?select=*&order=created_at.desc&limit=300"),
+      sb("GET","suggestion_votes?select=suggestion_id,user_id&limit=20000")
+    ]);
+    const ts=x=>Date.parse(x.created_at)||Date.now();
+    const byPost={};
+    (replies||[]).forEach(r=>{(byPost[r.post_id]=byPost[r.post_id]||[]).push({id:r.id,type:r.type,body:r.body,
+      author:normAuthor(r.author),author_id:r.author_id,hidden:r.hidden,createdAt:ts(r)});});
+    state.posts=(posts||[]).map(p=>({id:p.id,title:p.title,body:p.body,sector:p.sector,priority:p.priority,status:p.status,
+      author:normAuthor(p.author),author_id:p.author_id,hidden:p.hidden,createdAt:ts(p),replies:byPost[p.id]||[]}));
+    state.offers=(offers||[]).map(o=>({id:o.id,title:o.title,center:o.center,sector:o.sector,location:o.location,
+      modality:o.modality,contract:o.contract,salary:o.salary,desc:o.description,contact:o.contact,
+      author:{name:o.center,sector:o.sector,role:"Empleo"},author_id:o.author_id,hidden:o.hidden,createdAt:ts(o)}));
+    const uid=AUTH.user&&AUTH.user.id;
+    state.suggestions=(suggs||[]).map(x=>{const v=(votes||[]).filter(y=>y.suggestion_id===x.id);
+      return {id:x.id,title:x.title,cat:x.category,body:x.body,status:x.status,author:normAuthor(x.author),
+        author_id:x.author_id,hidden:x.hidden,votes:v.length,voted:!!uid&&v.some(y=>y.user_id===uid),createdAt:ts(x)};});
+    SYNC.ok=true;
+    rerenderShared();
+  }catch(e){SYNC.ok=false;SYNC.err=e.message;}
+  finally{
+    SYNC.busy=false;updateModeUI();
+    if(SYNC.again){SYNC.again=false;syncShared();}
+  }
+}
+function rerenderShared(){
+  renderStats();renderBoard();renderOffers();renderSuggestions();
+  const det=document.getElementById("view-detail");
+  if(currentId&&det&&!det.classList.contains("hidden"))renderDetail();
+}
+
+// ---- Moderación ----
+const MOD_TYPES={posts:"post",replies:"reply",offers:"offer",suggestions:"suggestion"};
+async function modAction(kind,table,id){
+  if(!AUTH.session){openProfile();return;}
+  try{
+    if(kind==="report"){
+      const reason=prompt("¿Por qué denuncias este contenido? (spam, ofensivo, datos personales, información falsa...)");
+      if(reason===null)return;
+      await sb("POST","reports",{target_type:MOD_TYPES[table],target_id:id,reason:reason.trim().slice(0,500)});
+      alert("✅ Gracias. El equipo de moderación lo revisará.");return;
+    }
+    if(kind==="delete"){
+      if(!confirm("¿Borrar definitivamente este contenido? No se puede deshacer."))return;
+      await sb("DELETE",table+"?id=eq."+id);
+      if(table==="posts"&&currentId===id){currentId=null;goBoard();}
+      if(table==="offers")document.getElementById("offer-modal").classList.add("hidden");
+    }else{
+      await sb("PATCH",table+"?id=eq."+id,{hidden:kind==="hide"});
+    }
+    await syncShared();
+    if(!document.getElementById("mod-modal").classList.contains("hidden"))openModPanel();
+  }catch(e){alert("⚠️ "+e.message);}
+}
+function findReported(t,id){
+  if(t==="post"){const p=state.posts.find(x=>x.id===id);return p?{text:p.title,postId:p.id,hidden:p.hidden,table:"posts"}:null;}
+  if(t==="offer"){const o=state.offers.find(x=>x.id===id);return o?{text:o.title+" · "+o.center,hidden:o.hidden,table:"offers"}:null;}
+  if(t==="suggestion"){const s=state.suggestions.find(x=>x.id===id);return s?{text:s.title,hidden:s.hidden,table:"suggestions"}:null;}
+  for(const p of state.posts){const r=p.replies.find(x=>x.id===id);if(r)return {text:r.body.slice(0,160),postId:p.id,hidden:r.hidden,table:"replies"};}
+  return null;
+}
+async function openModPanel(){
+  if(!AUTH.isMod)return;
+  const box=document.getElementById("mod-modal-content");
+  let reps=[];
+  try{reps=await sb("GET","reports?select=*&order=created_at.desc&limit=200")||[];}
+  catch(e){alert("⚠️ "+e.message);return;}
+  const label={post:"Publicación",reply:"Respuesta",offer:"Oferta",suggestion:"Sugerencia"};
+  box.innerHTML=`<h3 style="margin-bottom:6px">🛡️ Moderación · denuncias pendientes (${reps.length})</h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Ocultar retira el contenido de la vista pública (se puede deshacer). «Descartar» cierra la denuncia sin tocar el contenido.</p>
+    ${reps.length===0?'<div class="empty">No hay denuncias pendientes. 🎉</div>':reps.map(r=>{
+      const it=findReported(r.target_type,r.target_id);
+      return `<div class="rep-item">
+        <b>${label[r.target_type]||r.target_type}</b> · <span style="color:var(--muted)">${timeAgo(Date.parse(r.created_at))}</span>
+        <div style="margin:4px 0">${it?esc(it.text):'<i>(contenido ya borrado)</i>'}${it&&it.hidden?' <span class="badge b-hidden">Oculto</span>':''}</div>
+        <div style="color:#92400e">Motivo: ${esc(r.reason||"(sin motivo)")}</div>
+        <div class="mod-row">
+          ${it&&it.postId?`<button class="mini-btn" onclick="document.getElementById('mod-modal').classList.add('hidden');showTab('foro');openPost('${esc(it.postId)}')">Abrir</button>`:''}
+          ${it?`<button class="mini-btn" onclick="modAction('${it.hidden?"show":"hide"}','${it.table}','${esc(r.target_id)}')">${it.hidden?"👁️ Mostrar":"🙈 Ocultar"}</button>`:''}
+          <button class="mini-btn" onclick="dismissReport('${esc(r.id)}')">✔️ Descartar</button>
+        </div></div>`;}).join("")}
+    <button class="btn ghost" style="width:100%;margin-top:6px" onclick="document.getElementById('mod-modal').classList.add('hidden')">Cerrar</button>`;
+  document.getElementById("mod-modal").classList.remove("hidden");
+}
+async function dismissReport(id){
+  try{await sb("DELETE","reports?id=eq."+id);openModPanel();}catch(e){alert("⚠️ "+e.message);}
+}
+
+// ---- Cuenta: entrar, registrarse, recuperar contraseña ----
+function authMsgShow(t,color){const el=document.getElementById("auth-msg");if(el){el.style.color=color||"var(--muted)";el.textContent=t;}}
+function renderAuthBox(){
+  const box=document.getElementById("auth-box"),fields=document.getElementById("profile-fields"),actions=document.getElementById("profile-actions");
+  if(!box)return;
+  if(!SHARED){box.classList.add("hidden");return;}
+  box.classList.remove("hidden");
+  const logged=!!AUTH.session;
+  fields.classList.toggle("hidden",!logged);
+  actions.querySelector(".btn").classList.toggle("hidden",!logged);
+  document.getElementById("p-modal-title").textContent=logged?(state.profile?"👤 Editar mi perfil":"👤 Completa tu perfil"):"👤 Entrar o crear cuenta";
+  if(logged){
+    box.innerHTML=`✅ Has entrado como <b>${esc(AUTH.user?AUTH.user.email:"")}</b>${AUTH.isMod?' · <span class="badge b-know">🛡️ Moderación</span>':''}
+      <div class="row-btns"><button class="btn ghost" onclick="doLogout()">Cerrar sesión</button></div>
+      <div class="auth-msg" id="auth-msg">${state.profile?"":"Último paso: rellena tu perfil público y pulsa «Guardar perfil»."}</div>`;
+  }else{
+    box.innerHTML=`<label class="lbl" for="a-email">Email</label>
+      <input id="a-email" type="email" autocomplete="email" placeholder="tu@email.com">
+      <label class="lbl" for="a-pass">Contraseña</label>
+      <input id="a-pass" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres">
+      <div class="row-btns">
+        <button class="btn" style="flex:1" onclick="doLogin()">Entrar</button>
+        <button class="btn ghost" style="flex:1" onclick="doSignup()">Crear cuenta</button>
+      </div>
+      <button class="link-btn" onclick="doRecover()">He olvidado mi contraseña</button>
+      <div class="auth-msg" id="auth-msg" role="status" aria-live="polite">Puedes leer sin cuenta. Para publicar, responder o votar, entra o crea una cuenta gratis.</div>`;
+  }
+}
+function authInputs(){
+  const email=(document.getElementById("a-email").value||"").trim(),pass=document.getElementById("a-pass").value||"";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authMsgShow("⚠️ Escribe un email válido.","#dc2626");return null;}
+  return {email,pass};
+}
+async function doLogin(){
+  const v=authInputs();if(!v)return;
+  if(!v.pass){authMsgShow("⚠️ Escribe tu contraseña.","#dc2626");return;}
+  authMsgShow("⏳ Entrando...");
+  try{
+    const d=await sbAuth("token?grant_type=password",{email:v.email,password:v.pass});
+    storeSession(sessionFrom(d));
+    await loadMyProfile();
+    afterAuthChange();
+    if(state.profile){document.getElementById("profile-modal").classList.add("hidden");}
+    else{openProfile();}
+  }catch(e){authMsgShow("⚠️ "+e.message,"#dc2626");}
+}
+async function doSignup(){
+  const v=authInputs();if(!v)return;
+  if(v.pass.length<8){authMsgShow("⚠️ La contraseña debe tener al menos 8 caracteres.","#dc2626");return;}
+  authMsgShow("⏳ Creando tu cuenta...");
+  try{
+    const d=await sbAuth("signup?redirect_to="+encodeURIComponent(siteUrl()),{email:v.email,password:v.pass});
+    if(d.access_token){storeSession(sessionFrom(d));afterAuthChange();openProfile();}
+    else authMsgShow("📧 ¡Casi listo! Te hemos enviado un email a "+v.email+". Abre el enlace de confirmación y volverás aquí con la sesión iniciada. (Mira también en spam.)","#166534");
+  }catch(e){authMsgShow("⚠️ "+e.message,"#dc2626");}
+}
+async function doRecover(){
+  const email=(document.getElementById("a-email").value||"").trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authMsgShow("⚠️ Escribe arriba tu email y vuelve a pulsar «He olvidado mi contraseña».","#dc2626");return;}
+  try{await sbAuth("recover?redirect_to="+encodeURIComponent(siteUrl()),{email});
+    authMsgShow("📧 Si existe una cuenta con ese email, te llegará un enlace para crear una contraseña nueva.","#166534");}
+  catch(e){authMsgShow("⚠️ "+e.message,"#dc2626");}
+}
+async function doLogout(){
+  const t=AUTH.session&&AUTH.session.access_token;
+  if(t){try{await sbAuth("logout",{},t);}catch(e){}}
+  storeSession(null);AUTH.isMod=false;state.profile=null;save();
+  afterAuthChange();
+  document.getElementById("profile-modal").classList.add("hidden");
+}
+async function askNewPassword(){
+  const p=prompt("Escribe tu NUEVA contraseña (mínimo 8 caracteres):");
+  if(!p)return;
+  if(p.length<8){alert("La contraseña debe tener al menos 8 caracteres.");return askNewPassword();}
+  try{await sbAuth("user",{password:p},await validToken(),"PUT");alert("✅ Contraseña cambiada. Ya has entrado con tu cuenta.");}
+  catch(e){alert("⚠️ "+e.message);}
+}
+async function loadMyProfile(){
+  if(!AUTH.session)return;
+  if(!AUTH.user){
+    const r=await fetch(SB_URL+"/auth/v1/user",{headers:{"apikey":SB_KEY,"Authorization":"Bearer "+await validToken()}});
+    if(!r.ok){storeSession(null);return;}
+    const u=await r.json();AUTH.session.user={id:u.id,email:u.email};storeSession(AUTH.session);
+  }
+  const rows=await sb("GET","profiles?select=*&id=eq."+AUTH.user.id);
+  const p=rows&&rows[0];
+  AUTH.isMod=!!(p&&p.is_mod);
+  state.profile=p?{name:p.name,sector:p.sector,role:p.role,bio:p.bio||"",aportar:Array.isArray(p.aportar)?p.aportar:[]}:null;
+  save();
+}
+async function saveSharedProfile(row){
+  if(!AUTH.session){alert("Primero entra o crea tu cuenta.");return;}
+  if(row.name.length<2){alert("El nombre debe tener al menos 2 caracteres.");return;}
+  try{
+    const ex=await sb("GET","profiles?select=id&id=eq."+AUTH.user.id);
+    if(ex&&ex.length)await sb("PATCH","profiles?id=eq."+AUTH.user.id,row);
+    else await sb("POST","profiles",Object.assign({id:AUTH.user.id},row));
+    state.profile=Object.assign({},row);save();
+    document.getElementById("profile-modal").classList.add("hidden");
+    afterAuthChange();
+  }catch(e){alert("⚠️ No se ha podido guardar el perfil: "+e.message);}
+}
+function afterAuthChange(){
+  renderProfileBadge();renderAuthBox();
+  if(SHARED)syncShared();
+}
+function handleAuthHash(){
+  if(!SHARED||!location.hash||location.hash.length<2)return null;
+  const h=new URLSearchParams(location.hash.slice(1));
+  const clean=()=>history.replaceState(null,"",location.pathname+location.search);
+  if(h.get("error_description")){clean();alert("⚠️ "+h.get("error_description").replace(/\+/g," "));return null;}
+  if(!h.get("access_token"))return null;
+  storeSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),
+    expires_at:+h.get("expires_at")||Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600),user:null});
+  clean();
+  return h.get("type")||"login";
+}
+
+// ---- Textos e indicadores según el modo (local / compartido) ----
+function updateModeUI(){
+  const pill=document.getElementById("mode-pill");
+  if(pill){
+    if(!SHARED){pill.classList.add("hidden");}
+    else{
+      pill.classList.remove("hidden");
+      pill.classList.toggle("off",SYNC.ok===false);
+      pill.textContent=SYNC.ok===false?"⚠️ Sin conexión":"🌐 Foro compartido";
+      pill.title=SYNC.ok===false?("No se pudo conectar con la base de datos: "+(SYNC.err||"")):"Todo lo que se publica lo ve toda la comunidad";
+    }
+  }
+  const mod=document.getElementById("btn-mod");
+  if(mod)mod.classList.toggle("hidden",!(SHARED&&AUTH.isMod));
+}
+function applyModeTexts(){
+  if(!SHARED)return;
+  const f=document.getElementById("site-footer");
+  if(f)f.innerHTML="Saber y Hacer · foro colaborativo · las publicaciones son <b>públicas y compartidas</b> con toda la comunidad · contenido moderado · <b>accesible para todas las personas</b>";
+  const intro=document.getElementById("p-modal-intro");
+  if(intro)intro.innerHTML="Puedes leer todo sin cuenta. Para <b>publicar, responder o votar</b> necesitas una cuenta gratuita. Tu nombre, sector, especialidad y presentación serán <b>visibles para toda la comunidad</b>; tu email <b>nunca</b> se muestra.";
+  const ct=document.getElementById("u-check-text");
+  if(ct)ct.textContent="Acepto que mi nombre, sector, especialidad y presentación aparezcan públicamente junto a mis publicaciones, y me comprometo a respetar las normas del foro (respeto, sin datos personales de terceros ni publicidad).";
+  const em=document.getElementById("u-email"),eml=document.querySelector('label[for="u-email"]');
+  if(em)em.classList.add("hidden");if(eml)eml.classList.add("hidden");
+  const ex=document.getElementById("btn-export");if(ex)ex.classList.add("hidden");
+}
+async function initShared(){
+  loadSession();
+  const type=handleAuthHash();
+  if(!AUTH.session){state.profile=null;}
+  try{await loadMyProfile();}catch(e){}
+  renderProfileBadge();
+  if(type==="recovery")askNewPassword();
+  else if(type&&AUTH.session&&!state.profile)openProfile();
+  await syncShared();
+  SYNC.timer=setInterval(()=>{if(document.visibilityState==="visible")syncShared();},60000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncShared();});
+}
+
 document.getElementById("u-sector").addEventListener("change",populateRoles);
 document.getElementById("btn-compose").addEventListener("click",()=>{
-  if(!state.profile){openProfile();return;}
+  if(!canPost()){openProfile();return;}
   document.getElementById("compose-box").classList.remove("hidden");
   document.getElementById("compose-box").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("btn-offer").addEventListener("click",()=>{
-  if(!state.profile){openProfile();return;}
+  if(!canPost()){openProfile();return;}
   document.getElementById("offer-box").classList.remove("hidden");
   document.getElementById("offer-box").scrollIntoView({behavior:"smooth"});
 });
@@ -1945,6 +2462,13 @@ document.getElementById("btn-export").addEventListener("click",()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="foro-colaborativo-datos.json";a.click();
 });
+document.getElementById("mod-modal").addEventListener("click",e=>{
+  if(e.target.id==="mod-modal")document.getElementById("mod-modal").classList.add("hidden");
+});
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  ["news-modal","offer-modal","mod-modal","profile-modal"].forEach(id=>{const m=document.getElementById(id);if(m)m.classList.add("hidden");});
+});
 document.getElementById("offer-modal").addEventListener("click",e=>{
   if(e.target.id==="offer-modal")document.getElementById("offer-modal").classList.add("hidden");
 });
@@ -1967,9 +2491,11 @@ if("speechSynthesis" in window){
 
 seed();
 populateRoles();
+applyModeTexts();
 renderProfileBadge();
-if(!state.profile)openProfile();
 renderStats();renderBoard();renderOffers();renderNews();renderDepartments();renderSuggestions();
+fetchNews(false);
+if(SHARED)initShared();
 </script>
 </body>
 </html>

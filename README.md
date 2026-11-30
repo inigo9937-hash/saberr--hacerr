@@ -1,137 +1,61 @@
-# Saber y Hacer — Foro Colaborativo
+# Saber y Hacer · Foro colaborativo de especialistas
 
-Foro colaborativo multidisciplinar para especialistas de **Educación, Salud, Inclusión y Nutrición**, con:
-- **Foro** de problemas y respuestas (etiquetadas como *Conocimiento* o *Práctica*).
-- **Sección de ofertas de empleo** con controles de ofertas reales y lícitas.
-- **Noticias semanales automáticas** (fetch de RSS en vivo, clasificación por sector).
-- Marca **«Saber y Hacer»**, logotipo y **capa de seguridad** (CSP, cabeceras, sanitización de enlaces).
+Foro multidisciplinar para profesionales de **Educación, Salud, Inclusión y Nutrición**, donde el conocimiento (*qué dice la evidencia*) y la práctica (*qué ha funcionado en el aula, la consulta o el comedor*) colaboran para resolver problemas reales.
 
----
+🌐 **Web:** https://saberr-hacerr.onrender.com/
 
-## Estructura del proyecto
+## Qué incluye
+
+| Sección | Qué hace |
+|---|---|
+| 🗣️ **Foro** | Problemas y respuestas etiquetadas como *Conocimiento* o *Práctica*, con estados Abierto / En curso / Resuelto. |
+| 💼 **Ofertas de empleo** | Ofertas reales del sector, con aviso legal (RD 1796/2010). |
+| 📰 **Noticias** | Noticias de los últimos 30 días clasificadas por sector. **Se actualizan solas cada día.** |
+| 🏢 **Departamentos** | Bots asistentes que orientan sobre cada área de la web. |
+| 💡 **Sugerencias** | Propuestas de mejora con votos y estados. |
+| ✉️ **Contacto** | Formulario que **envía el mensaje por email** al equipo. |
+| ♿ **Accesibilidad** | Tamaño de texto, lectura fácil, alto contraste, sin animaciones y lectura en voz alta. |
+
+## Cómo funciona (sin servidor)
+
+La web es un **sitio estático**: se puede alojar gratis en Render (Static Site) o en GitHub Pages.
+
+- **Noticias automáticas:** `noticias.py` lee fuentes RSS de referencia (El País, Magisterio, Educación 3.0, Redacción Médica, EFE Salud, Infosalus, Plena inclusión, COCEMFE, PREDIF, Fundación Adecco, SEDCA…), las clasifica por sector y guarda `news.json`. El workflow `.github/workflows/noticias.yml` lo ejecuta **cada día** y guarda el resultado en el repositorio.
+- **Foro compartido (opcional):** si en `config.js` se ponen los datos de un proyecto gratuito de [Supabase](https://supabase.com), el foro pasa a ser **común para todo el mundo**, con cuentas (email y contraseña), denuncias y panel de moderación. La base de datos se crea con `supabase.sql`. Si `config.js` está vacío, la web funciona en **modo local**: cada persona ve solo lo que publica en su navegador.
+- **Asesor de Inclusión entrenado:** el bot del departamento de Inclusión responde con pautas prácticas y recomienda documentos de una biblioteca de 41 referencias (DUA, adaptaciones curriculares, TDAH, TEA, dislexia, discapacidad, altas capacidades, desarrollo socioemocional). Para ampliarlo basta con editar `bot-inclusion.js`.
+- **Contacto:** el formulario envía los mensajes con [FormSubmit](https://formsubmit.co) al correo de `config.js`. La primera vez llega un email de activación. Si el envío falla, se abre el programa de correo como alternativa.
+
+## Archivos
 
 ```
-foro-colaborativo/
-├── index.html        # Web (HTML/CSS/JS)
-├── logo.svg          # Logótipo
-├── server.py         # Servidor Python: archivos estáticos + API /api/news
-├── requirements.txt  # (sin dependencias de terceros, solo stdlib)
-├── Dockerfile        # Imagen Docker
-├── docker-compose.yml# Lanzar con Docker
-├── render.yaml       # Despliegue en Render
-├── Procfile          # Despliegue en Railway
-└── README.md         # Estas instrucciones
+index.html          La web (HTML, CSS y JavaScript)
+config.js           ⚙️ Configuración: Supabase y correo de contacto (lo único que hay que editar)
+bot-inclusion.js    ♿ Biblioteca y respuestas del Asesor de Inclusión (DUA, adaptaciones, TDAH, TEA, emociones…)
+logo.svg            Logotipo (también es el icono de la pestaña)
+og-image.png        Imagen que aparece al compartir el enlace en WhatsApp, redes, etc.
+news.json           Noticias (se regenera solo cada día)
+noticias.py         Script que descarga y clasifica las noticias (solo librería estándar de Python)
+supabase.sql        Base de datos del foro compartido (tablas, seguridad RLS y moderación)
+.github/workflows/noticias.yml   Tarea diaria que actualiza news.json
+server.py           Servidor opcional (Docker/Railway/pruebas): web + /api/news en vivo
+Dockerfile, docker-compose.yml, Procfile, render.yaml   Opciones de despliegue
 ```
 
-**Requisitos:** Python 3.8+ (el servidor usa solo la librería estándar, no hay dependencias que instalar).
+## Seguridad del foro compartido
 
----
+- Todas las tablas tienen **Row Level Security**: cualquiera puede leer lo público, pero solo las personas registradas publican, y cada una solo puede editar o borrar lo suyo.
+- El autor de cada publicación lo fija la base de datos: **nadie puede publicar en nombre de otra persona**.
+- Nadie puede hacerse moderador/a desde la web; se asigna desde el panel de Supabase.
+- Antispam: límite de 15 publicaciones por hora y persona, longitudes máximas y campo trampa en el formulario de contacto.
+- La clave de `config.js` es la clave **pública** (publishable / anon). No subas nunca la clave *secret* ni la *service_role*.
 
-## Opción 1 — Desplegar en Render (recomendado para empezar rápido)
-
-1. **Sube el código a un repositorio de Git** (GitHub, GitLab, etc.). El archivo `render.yaml` ya está incluido, Render lo detectará.
-2. En [render.com](https://render.com), crea una nueva **Web Service** conectando tu repositorio.
-3. Render leerá `render.yaml` automáticamente. Confirmar:
-   - **Start command:** `python3 server.py`
-   - **Build command:** vacío (sin dependencias).
-4. Render asignará una URL `https://saber-y-hacer.onrender.com` con **HTTPS automático**.
-5. **Listo.** La web estará en línea, segura y con HTTPS sin configurar nada más.
-
-> Nota: el plan `free` tiene reinicios periódicos y puede tardar unos segundos en responder. Si necesitas disponibilidad 100%, sube a plan `starter` o usar un VPS.
-
----
-
-## Opción 2 — Desplegar en Railway
-
-1. **Sube el código a un repositorio de Git.**
-2. En [railway.com](https://railway.com), crea un nuevo proyecto y conecta el repositorio.
-3. Railway detectará Python y usará el **Procfile** (`web: python3 server.py`).
-4. Espera a que termine la deployment. Railway dará una URL `https://saber-y-hacer.up.railway.app` con **HTTPS**.
-5. **Listo.**
-
-> Si Railway no detecta Python, sube manualmente un `Procfile` con `web: python3 server.py`.
-
----
-
-## Opción 3 — Desplegar en un VPS (más control, más económico a largo plazo)
-
-### A) Con Docker (recomendado)
-1. En el VPS, instalado **Docker**:
-   ```bash
-   sudo apt update && sudo apt install -y docker.io docker-compose-plugin
-   ```
-2. Copia este directorio al VPS y lanza:
-   ```bash
-   docker compose up -d --build
-   ```
-3. La web queda en `http://tu_ip:8080`.
-
-### B) Directo con Python + systemd
-1. Instala Python 3 y copia los archivos a `/opt/saber-y-hacer`.
-2. Crea un servicio systemd `/etc/systemd/system/saber-y-hacer.service`:
-   ```ini
-   [Unit]
-   Description=Saber y Hacer web
-   After=network.target
-
-   [Service]
-   WorkingDirectory=/opt/saber-y-hacer
-   ExecStart=/usr/bin/python3 server.py
-   Restart=always
-   Environment=PORT=8080
-
-   [Install]
-   WantedBy=multi-user.target
-   ```
-3. Activar:
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now saber-y-hacer
-   ```
-
-### C) HTTPS con Nginx + Certbot (obligatorio en producción)
-1. Instala Nginx y Certbot, y crea un reverse proxy:
-   ```nginx
-   server {
-       listen 80;
-       server_name tu_dominio.com;
-       location / {
-           proxy_pass http://127.0.0.1:8080;
-           proxy_set_header Host $host;
-           proxy_set_header X-Real-IP $remote_addr;
-       }
-   }
-   ```
-2. Obtén el certificado:
-   ```bash
-   sudo certbot --nginx -d tu_dominio.com
-   ```
-3. Ahora tu web está en `https://tu_dominio.com` con **HTTPS encriptado**.
-
----
-
-## Sobre la seguridad (ya implementada)
-
-El servidor ya aplica, en **todas** las respuestas:
-- **Content-Security-Policy** (solo carga recursos propios, bloquea scripts/estilos/conexiones externas).
-- **X-Content-Type-Options: nosniff**, **X-XSS-Protection**, **Referrer-Policy**, **Cross-Origin-Resource-Policy**.
-- Solo sirve archivos permitidos (`index.html`, `logo.svg`) — el código del servidor no es accesible.
-- Las URL externas de las noticias se **sanimizan** (solo `http`/`https`).
-
-Para producción, **HTTPS** (automático en Render/Railway, o con Nginx+Certbot en VPS) encripta la conexión y es lo que hace que el antivirus no interfiera.
-
----
-
-## Cómo funcionan las noticias automáticas
-
-`server.py` fetchea feeds RSS reales (20minutos general, salud, ciencia, actualidad), los parsea, los **clasifica por sector** (Educación/Salud/Inclusión/Nutrición) y sirve un JSON en `/api/news`. La web lo consume al abrir la pestaña de noticias, con cache de 30 min. Para añadir o cambiar fuentes, editas la lista `FEEDS` y el clasificador `SECTOR_KEYWORDS` en `server.py`.
-
----
-
-## Local para probar (sin desplegar)
+## Probar en tu ordenador
 
 ```bash
-cd foro-colaborativo
-python3 server.py
-# Abrir http://localhost:8080
+python3 noticias.py      # actualiza news.json
+python3 server.py        # abre http://localhost:8080
 ```
+
+## Licencia
+
+Contenido y código © Saber y Hacer. Las noticias enlazan a sus medios de origen, que conservan todos sus derechos.
