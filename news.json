@@ -1,276 +1,536 @@
 {
- "updated": "03/12/2026 08:39",
- "count": 93,
+ "updated": "04/12/2026 07:19",
+ "count": 97,
  "news": [
   {
-   "id": "ne5ce936957",
+   "id": "n965179c342",
    "sector": "Salud",
-   "title": "Los 6 mitos de la salud masculina: desde el tacto rectal hasta la testosterona",
-   "summary": "Muchos hombres todavía tienen dudas sobre cómo se detecta el cáncer de próstata, la gravedad de un bulto testicular o el uso de testosterona, todas ellas cuestiones de gran relevancia para la salud masculina y que merecen atención o consulta del especialista en urólogía. Por este motivo, el Institut",
+   "title": "¿Por qué reaccionamos casi de inmediato ante un grito? La respuesta está en un «atajo neuronal»",
+   "summary": "¿Por qué reaccionamos casi de inmediato cuando escuchamos un grito o una alarma? Una investigación liderada por la Universidad de Barcelona (UB) ha identificado por primera vez en humanos una conexión cerebral, una especie de «atajo neuronal», que podría explicar cómo procesamos rápidamente los soni",
    "source": "EFE Salud",
-   "iso": "2026-12-03T07:14:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://efesalud.com/salud-masculina-prostata-urologia/"
+   "iso": "2026-12-04T06:14:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://efesalud.com/grito-reaccion-cerebro-miedo-investigacion/"
   },
   {
-   "id": "ne92b9f9254",
+   "id": "n29a1acc9b6",
    "sector": "Salud",
-   "title": "Ignasi Riera: \"La IA en salud solo triunfará si ayuda a gestionar la ola de demanda sociosanitaria\"",
-   "summary": "El vicepresidente de la Societat Catalana de Gestió Sanitària analiza los retos del sistema en el marco del III Congrés Català de Gestió Clínica i Sanitària El encuentro reúne a más de 1.300 personas, más de 40 expertos en mesas redondas y se presentarán 430 experiencias innovadoras Y además: El com",
-   "source": "Redacción Médica",
-   "iso": "2026-12-03T04:13:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261203/ignasi-riera-la-ia-en-salud-solo-triunfara-si-ayuda-gestionar-la-ola-de-demanda-sociosanitaria/367349_0.html"
-  },
-  {
-   "id": "nac55af737f",
-   "sector": "Salud",
-   "title": "La facultad de Medicina con mejores notas en el examen MIR está en Madrid: es la única que supera los 400 puntos de media",
-   "summary": "La Universidad Autónoma de Madrid encabeza el informe de Sanidad y supera en 44 puntos a la media de las facultades españolas La UAM logra 403,84 puntos de media en el MIR 2026 y el 89,5% de sus presentados obtiene plaza Y además: Entrar en el MIR: estas son las universidades donde más médicos consi",
-   "source": "Redacción Médica",
-   "iso": "2026-12-03T04:07:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/formacion/mir/20261203/la-facultad-de-medicina-con-mejores-notas-en-el-examen-mir-esta-madrid-es-la-unica-que-supera-los-puntos-media/367438_0.html"
-  },
-  {
-   "id": "n729d5406ce",
-   "sector": "Salud",
-   "title": "El gran polo sanitario catalán para capitanear la medicina personalizada a escala europea",
-   "summary": "El nuevo Bioclúster aspira a conectar investigación, tecnología e industria para impulsar avances clínicos Y además : Vall d’Hebron contará en 2028 con un polo de radiofármacos y PET-TAC de cuerpo completo único en el sur de Europa",
-   "source": "Redacción Médica",
-   "iso": "2026-12-03T04:03:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261203/el-gran-polo-sanitario-catalan-para-capitanear-la-medicina-personalizada-escala-europea/366464_0.html"
-  },
-  {
-   "id": "nf3df1ab95b",
-   "sector": "Salud",
-   "title": "\"El tratamiento farmacológico junto con asesoramiento psicológico es el más eficaz contra el tabaquismo\"",
-   "summary": "Maribel Cristóbal, psicóloga y coordinadora del Área de Tabaquismo de Separ, desgrana en Redacción Médica los principales retos del sistema sanitario para avanzar en la lucha contra la adicción al tabaco Y además : Cataluña trabaja en una ley antitabaco propia para bajar el consumo al 15%",
-   "source": "Redacción Médica",
-   "iso": "2026-12-03T04:02:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/profesionales/sociedades-cientificas/20261203/el-tratamiento-farmacologico-junto-con-asesoramiento-psicologico-es-el-mas-eficaz-contra-tabaquismo/366438_0.html"
-  },
-  {
-   "id": "n29ac0a5247",
-   "sector": "Salud",
-   "title": "Redacción Médica inaugura este jueves su sede en Barcelona y la versión .cat enfocada en la sanidad catalana",
-   "summary": "Este jueves 3 de diciembre, la cabecera más leída del sector profesional de la salud celebra la presentación de estas novedades en el CaixaForum de Barcelona en un acto que se podrá seguir por streaming",
-   "source": "Redacción Médica",
-   "iso": "2026-12-03T04:01:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261125/redaccion-medica-apuesta-por-cataluna-inaugurando-sede-en-barcelona-con-la-version-cat-enfocada-sanidad-catalana/366489_0.html"
-  },
-  {
-   "id": "n0e155abdae",
-   "sector": "Salud",
-   "title": "La pandemia silenciosa que estamos alimentando: la resistencia a los antibióticos",
-   "summary": "Cuanto más utilizamos los fármacos, especialmente cuando lo hacemos de forma inadecuada, más favorecemos la aparición de microorganismos capaces de sobrevivir a ellos.",
+   "title": "¿Por qué algunos gases huelen peor que otros? Lo que tu intestino puede estar intentando decirte",
+   "summary": "La alimentación, el estreñimiento o las alteraciones de la microbiota intestinal pueden estar detrás de las flatulencias más desagradables.",
    "source": "20minutos · Salud",
-   "iso": "2026-12-03T04:00:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.20minutos.es/salud/pandemia-silenciosa-que-estamos-alimentando-resistencia-los-antibioticos_7068036_0.html"
+   "iso": "2026-12-04T05:00:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://www.20minutos.es/salud/por-que-algunos-gases-huelen-peor-que-otros-que-tu-intestino-puede-estar-intentando-decirte_7069134_0.html"
   },
   {
-   "id": "n134f9b4f76",
+   "id": "n37f33d2ea4",
    "sector": "Salud",
-   "title": "Así funciona la teragnosis: el tratamiento contra el cáncer de próstata que localiza el tumor y lo trata desde dentro",
-   "summary": "Este tratamiento supone un gran avance porque permite eliminar con precisión las células dañadas sin afectar a células sanas.",
-   "source": "20minutos · Salud",
-   "iso": "2026-12-03T04:00:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.20minutos.es/salud/teragnosis-tratamiento-cancer-prostata-avanzado-como-funciona_7053489_0.html"
-  },
-  {
-   "id": "n9149339637",
-   "sector": "Salud",
-   "title": "Profesionalizar la gestión sanitaria sin dejar fuera a las enfermeras",
-   "summary": "Mar Rocha Martínez, directora adjunta a la Presidencia del Colegio Oficial de Enfermería de Madrid (Codem)",
+   "title": "Dominio de la universidad pública en el FIR: sus egresados concentran el 95% de las plazas adjudicadas en 2026",
+   "summary": "La tasa de éxito entre presentados y adjudicatarios duplica a los alumnos de estos centros frente a los privados, con una alta competencia por las plazas que permitió lograr su objetivo a menos de tres de cada diez aspirantes Y además : Conseguir plaza PIR: el 14% de quien lo logró no pasó todos los",
    "source": "Redacción Médica",
-   "iso": "2026-12-03T04:00:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/opinion/20261203/profesionalizar-la-gestion-sanitaria-sin-dejar-fuera-las-enfermeras/367461_0.html"
+   "iso": "2026-12-04T04:10:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://www.redaccionmedica.com/formacion/fse/20261204/dominio-de-la-universidad-publica-en-el-fir-sus-egresados-concentran-las-plazas-adjudicadas/367202_0.html"
   },
   {
-   "id": "na304429fe9",
-   "sector": "Salud",
-   "title": "Guía para preparar el EIR: cuándo empezar, cómo estudiar y medir los avances",
-   "summary": "Julia Yusto, coordinadora académica del curso EIR de MIR Asturias, explica cómo elegir la duración de la preparación, organizar el estudio y aprovechar los simulacros para mejorar los resultados",
+   "id": "n19620e4b1f",
+   "sector": "Nutrición",
+   "title": "Un estudio sobre Mounjaro confirma una pérdida media de 14 kg a los seis meses en pacientes con obesidad",
+   "summary": "Lilly detalla las claves de un análisis sobre las personas que conviven con sobrepeso en hospitales públicos y privados La sanidad pública ya financia este 'competidor' de Ozempic en España Y además: Mounjaro será financiado por la sanidad pública pero solo para esta patología",
    "source": "Redacción Médica",
-   "iso": "2026-12-03T04:00:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/formacion/fse/20261203/guia-para-preparar-el-eir-cuando-empezar-como-estudiar-medir-los-avances/366601_0.html"
+   "iso": "2026-12-04T04:08:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://www.redaccionmedica.com/empresas/industria-farmaceutica/20261204/un-estudio-sobre-mounjaro-confirma-una-perdida-media-de-kg-los-seis-meses-en-pacientes-con-obesidad/367550_0.html"
   },
   {
-   "id": "nc5f27b5e3b",
+   "id": "nbbc96617eb",
    "sector": "Salud",
-   "title": "De descartar el EIR a Budapest para cumplir su sueño de ser matronas: \"La sanidad española le da mil vueltas\"",
-   "summary": "Marta y Aurora dejaron España para especializarse en Hungría, donde han descubierto otras formas de atender el parto y esperan adquirir nuevas herramientas antes de regresar para ejercer como matronas Y además: Judith, la EIR que renunció a su plaza para perseguir un sueño familiar: \"No pasa nada si",
+   "title": "Las guardias MIR de 17h obligan al hospital a diseñar nuevos calendarios o turnos para una atención continuada",
+   "summary": "La organización identifica la reforma como un reto organizativo para el SNS También plantea oportunidades para ampliar financiación antes de septiembre de 2027 Y además: Jara: \"El gran reto de la sanidad es la sostenibilidad social y organizativa\"",
    "source": "Redacción Médica",
-   "iso": "2026-12-03T04:00:00+00:00",
-   "date": "03/12/2026",
-   "url": "https://www.redaccionmedica.com/formacion/estudiantes/20261203/de-descartar-el-eir-budapest-para-cumplir-su-sueno-de-ser-matronas-la-sanidad-espanola-le-da-mil-vueltas/363680_0.html"
+   "iso": "2026-12-04T04:05:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://www.redaccionmedica.com/politica/sanidad-hoy/20261204/las-guardias-mir-de-obligan-al-hospital-disenar-nuevos-calendarios-turnos-para-una-atencion-continuada/367529_0.html"
   },
   {
-   "id": "n7fdb97f68b",
+   "id": "n0136247dea",
    "sector": "Salud",
-   "title": "Las células que ayudan al cáncer a esconderse podrían ser la clave para regenerar los huesos",
-   "summary": "Una investigación de Harvard y apoyada por CRIS Contra el Cáncer demuestra que es posible aprovechar el sistema inmunitario para estimular la formación de nuevo tejido óseo.",
-   "source": "20minutos · Salud",
-   "iso": "2026-12-02T17:48:54+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.20minutos.es/salud/las-celulas-que-ayudan-cancer-esconderse-podrian-ser-clave-para-regenerar-los-huesos_7068812_0.html"
+   "title": "Alejandro, el médico que se presenta por cuarta vez al MIR: \"O consigo Pediatría o me voy a Irlanda\"",
+   "summary": "Después de abandonar dos veces la residencia de Medicina de Familia, este facultativo ha cambiado su metodología de estudio y ha incorporado la Inteligencia Artificial para mejorar el resultado del examen Y además : Hazel, la médica que repetirá el examen MIR tras localizar su \"gran error\": \"Estoy y",
+   "source": "Redacción Médica",
+   "iso": "2026-12-04T04:02:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://www.redaccionmedica.com/formacion/mir/20261204/alejandro-el-medico-que-se-presenta-por-cuarta-vez-al-mir-consigo-pediatria-me-voy-irlanda/367436_0.html"
   },
   {
-   "id": "n344d6a04a7",
+   "id": "n8ea7d49d12",
    "sector": "Salud",
-   "title": "medicina | Semergen y las CC.AA. acuerdan 12 medidas para impulsar la investigación en Primaria: “Trae retorno para profesionales y pacientes”",
-   "summary": "medicina: Semergen y las CC.AA. acuerdan 12 medidas para impulsar la investigación en Primaria: “Trae retorno para profesionales y pacientes”",
-   "source": "ConSalud",
-   "iso": "2026-12-02T17:18:01+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/profesionales/medicina/semergen-y-las-comunidades-autonomas-acuerdan-doce-medidas-para-impulsar-la-investigacion-en-primaria-trae-retorno-para-profesionales-y-pacientes.html"
+   "title": "La competencia nutricional se diluye en la inmensidad de la formación médica",
+   "summary": "Los estudiantes de Medicina abordan la nutrición clínica en los últimos temas de la asignatura de Endocrinología. El alumnado de Enfermería y Farmacia también cuenta con asignaturas específicas sobre este aspecto del bienestar humano. Y además: Menos impuestos en alimentos y refuerzo de los suminist",
+   "source": "Redacción Médica",
+   "iso": "2026-12-04T04:01:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://www.redaccionmedica.com/nutricion/20261204/la-competencia-nutricional-se-diluye-en-la-inmensidad-de-formacion-medica/367448_0.html"
   },
   {
-   "id": "n3d139d0daf",
-   "sector": "Salud",
-   "title": "pacientes | Ascienden a 897.259 las personas en lista de espera quirúrgica a final de junio, 64.500 más que hace un año",
-   "summary": "pacientes: Ascienden a 897.259 las personas en lista de espera quirúrgica a final de junio, 64.500 más que hace un año",
-   "source": "ConSalud",
-   "iso": "2026-12-02T17:16:33+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/pacientes/ascienden-a-897259-las-personas-en-lista-de-espera-quirurgica-a-final-de-junio-64500-mas-que-hace-un-ano.html"
-  },
-  {
-   "id": "n96df08c676",
-   "sector": "Salud",
-   "title": "Ascienden a 897.259 las personas en lista de espera quirúrgica a final de junio, 64.500 más que un año antes",
-   "summary": "Un total de 897.259 personas se encontraban a la espera de una intervención quirúrgica a 30 de junio, 64.500 más que un año antes, lo que supone un incremento del 7,7 por ciento, según recoge el informe del Sistema de Información sobre Listas de Espera en el Sistema Nacional de Salud, publicado este",
-   "source": "Infosalus",
-   "iso": "2026-12-02T17:08:35+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/asistencia/noticia-ascienden-897259-personas-lista-espera-quirurgica-final-junio-64500-mas-ano-antes-20261202180835.html"
-  },
-  {
-   "id": "n25c04bb6ae",
-   "sector": "Salud",
-   "title": "c. valenciana | Valencia reúne a más de 200 agentes en una jornada de Fenin y La Fe para acelerar la innovación en tecnología sanitaria",
-   "summary": "c. valenciana: Valencia reúne a más de 200 agentes en una jornada de Fenin y La Fe para acelerar la innovación en tecnología sanitaria",
-   "source": "ConSalud",
-   "iso": "2026-12-02T17:02:56+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/autonomias/c-valenciana/valencia-reune-a-mas-de-200-agentes-en-una-jornada-de-fenin-y-la-fe-para-acelerar-la-innovacion-en-tecnologia-sanitaria.html"
-  },
-  {
-   "id": "n53e1dbcf9d",
-   "sector": "Salud",
-   "title": "profesionales | Sedisa reúne en Sevilla a gestores, clínicos y pacientes para impulsar la gestión basada en valor en esclerosis múltiple",
-   "summary": "profesionales: Sedisa reúne en Sevilla a gestores, clínicos y pacientes para impulsar la gestión basada en valor en esclerosis múltiple",
-   "source": "ConSalud",
-   "iso": "2026-12-02T16:45:16+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/profesionales/sedisa-reune-en-sevilla-a-gestores-clinicos-y-pacientes-para-impulsar-la-gestion-basada-en-valor-en-esclerosis-multiple.html"
-  },
-  {
-   "id": "n8b1a603906",
-   "sector": "Salud",
-   "title": "c. valenciana | La Comunidad Valenciana incorporará 65 psicólogos generales sanitarios a la sanidad pública",
-   "summary": "c. valenciana: La Comunidad Valenciana incorporará 65 psicólogos generales sanitarios a la sanidad pública",
-   "source": "ConSalud",
-   "iso": "2026-12-02T16:42:06+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/autonomias/c-valenciana/la-comunidad-valenciana-incorporara-65-psicologos-generales-sanitarios-a-la-sanidad-publica.html"
-  },
-  {
-   "id": "n302e6bad64",
-   "sector": "Salud",
-   "title": "Un estudio confirma las barreras estructurales en el acceso al sistema sanitario que sufre la población migrante",
-   "summary": "La burocracia, la falta de mediadores e intérpretes y las prácticas discriminatorias son las dificultades principales que encuentra la población migrante cuando accede al Sistema Nacional de Salud español (SNS) y que hacen que persista la brecha entre el compromiso de una sanidad universal y su acce",
-   "source": "Infosalus",
-   "iso": "2026-12-02T16:40:36+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/asistencia/noticia-estudio-confirma-barreras-estructurales-acceso-sistema-sanitario-sufre-poblacion-migrante-20261202174036.html"
-  },
-  {
-   "id": "nb0ca26466e",
-   "sector": "Salud",
-   "title": "galicia | Galicia impulsa una reforma de la Atención Primaria dotada con más de 320 millones de euros y 644 nuevas plazas hasta 2030",
-   "summary": "galicia: Galicia impulsa una reforma de la Atención Primaria dotada con más de 320 millones de euros y 644 nuevas plazas hasta 2030",
-   "source": "ConSalud",
-   "iso": "2026-12-02T16:18:27+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/autonomias/galicia/galicia-impulsa-una-reforma-de-la-atencion-primaria-dotada-con-mas-de-320-millones-de-euros-y-644-nuevas-plazas-hasta-2030.html"
-  },
-  {
-   "id": "n7812f560ab",
-   "sector": "Salud",
-   "title": "cataluña | Cataluña aprueba la primera ley de cuidados paliativos pediátricos integrales en España con 122 votos a favor",
-   "summary": "cataluña: Cataluña aprueba la primera ley de cuidados paliativos pediátricos integrales en España con 122 votos a favor",
-   "source": "ConSalud",
-   "iso": "2026-12-02T16:16:16+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/autonomias/cataluna/cataluna-aprueba-la-primera-ley-de-cuidados-paliativos-pediatricos-integrales-en-espana-con-122-votos-a-favor.html"
-  },
-  {
-   "id": "n1de4639547",
-   "sector": "Salud",
-   "title": "Comunidad Madrid | Ayuso inaugura un centro de salud en Pozuelo para 18.000 vecinos: “Tenemos una sanidad pública de primer orden”",
-   "summary": "Comunidad Madrid: Ayuso inaugura un centro de salud en Pozuelo para 18.000 vecinos: “Tenemos una sanidad pública de primer orden”",
-   "source": "ConSalud",
-   "iso": "2026-12-02T16:12:57+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.consalud.es/autonomias/c-madrid/con-25-consultas-y-unidad-bucodental-asi-es-el-cuarto-centro-de-salud-publico-inaugurado-por-ayuso-en-pozuelo-de-alarcon.html"
-  },
-  {
-   "id": "n23100f68f4",
-   "sector": "Salud",
-   "title": "Dolor de cabeza, mareos y náuseas: así avisa tu cuerpo de una intoxicación por monóxido de carbono",
-   "summary": "La muerte de tres personas en Lleida en menos de 24 horas pone el foco en los riesgos de un gas incoloro e inodoro que puede acumularse en el interior de las viviendas.",
-   "source": "20minutos · Salud",
-   "iso": "2026-12-02T15:23:23+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.20minutos.es/salud/dolor-cabeza-mareos-nauseas-asi-avisa-tu-cuerpo-una-intoxicacion-por-monoxido-carbono_7068799_0.html"
-  },
-  {
-   "id": "ne8e89bfb14",
-   "sector": "Salud",
-   "title": "El 90,6% de personas con discapacidad sitúa el empleo y la salud como prioridades para la legislatura",
-   "summary": "El acceso al empleo y la atención sanitaria encabezan las prioridades para la próxima legislatura de las personas con discapacidad en edad laboral, con un 90,6% que las sitúa entre los aspectos más importantes.",
-   "source": "Infosalus",
-   "iso": "2026-12-02T14:17:03+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/actualidad/noticia-906-personas-discapacidad-situa-empleo-salud-prioridades-legislatura-20261202151703.html"
-  },
-  {
-   "id": "n4032e644e8",
-   "sector": "Salud",
-   "title": "SEMERGEN propone reservar parte de la jornada laboral de los médicos de Atención Primaria a la investigación",
-   "summary": "La Sociedad Española de Médicos de Atención Primaria (SEMERGEN) ha presentado este miércoles un documento para fomentar la investigación clínica en Atención Primaria, que plantea reservar parte de la jornada laboral de los médicos a esta actividad y reconocerla en el desarrollo profesional.",
-   "source": "Infosalus",
-   "iso": "2026-12-02T14:15:24+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/actualidad/noticia-semergen-propone-reservar-parte-jornada-laboral-medicos-atencion-primaria-investigacion-20261202151524.html"
-  },
-  {
-   "id": "nfc13bfc9ce",
+   "id": "ne55e77bfe2",
    "sector": "Educación",
-   "title": "El mapa del capital extranjero en los colegios españoles: 82 centros bajo diez grupos",
-   "summary": "Los grandes operadores internacionales ya reúnen decenas de colegios privados y concertados en España. Esta crónica ofrece una fotografía verificada a 1 de diciembre de 2026, distingue colegios de campus y repasa las últimas operaciones confirmadas, desde Escuela IDEO y Atalaya hasta Peleteiro y Lic",
-   "source": "Magisterio",
-   "iso": "2026-12-02T13:59:17+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/el-mapa-del-capital-extranjero-en-los-colegios-espanoles-82-centros-bajo-diez-grupos/"
+   "title": "Los adolescentes pasan hasta 11 horas diarias frente a las pantallas: “Una partida más y ya está”",
+   "summary": "Las recomendaciones personalizadas y el ‘scroll’ infinito dificultan que los menores desconecten digitalmente, según el último informe de Educo",
+   "source": "El País · Educación",
+   "iso": "2026-12-04T00:00:00+00:00",
+   "date": "04/12/2026",
+   "url": "https://elpais.com/educacion/2026-12-04/los-adolescentes-pasan-hasta-11-horas-diarias-frente-a-las-pantallas-una-partida-mas-y-ya-esta.html"
   },
   {
-   "id": "na9db96cd61",
+   "id": "n4e8622fe96",
    "sector": "Educación",
-   "title": "¿Tiene sentido seguir haciendo exámenes de una hora? Repensando la evaluación en Matemáticas",
-   "summary": "El examen tradicional de una hora sigue siendo una de las herramientas más habituales para evaluar Matemáticas en ESO y Bachillerato. Es rápido de aplicar, permite comparar resultados y ofrece una imagen clara del rendimiento del alumno en un momento concreto. Pero en un contexto educativo que habla",
+   "title": "Los sindicatos que apoyan la huelga indefinida de profesores en Madrid barren en las elecciones",
+   "summary": "Los comicios sindicales marcan un giro a la izquierda en pleno pulso con el Ejecutivo regional del PP. CGT da un salto y se sitúa como primer sindicato",
+   "source": "El País · Educación",
+   "iso": "2026-12-03T20:18:45+00:00",
+   "date": "03/12/2026",
+   "url": "https://elpais.com/educacion/2026-12-03/los-sindicatos-que-apoyan-la-huelga-indefinida-de-profesores-en-madrid-barren-en-las-elecciones.html"
+  },
+  {
+   "id": "na131d94f8f",
+   "sector": "Educación",
+   "title": "Giro a la izquierda en las elecciones en la educación madrileña: CGT gana y los sindicatos en huelga suman el 70%",
+   "summary": "La elección de representantes sindicales en los centros educativos madrileños dispara a la izquierda y las organizaciones que convocan el paro, que tendrán mayoría en el órgano oficial de negociación con la Comunidad; \"Señora Zarzalejo, siéntese a negociar o ceda el testigo\", exigen desde STEM a la ",
+   "source": "elDiario.es · Sociedad",
+   "iso": "2026-12-03T19:55:09+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.eldiario.es/sociedad/giro-izquierda-elecciones-educacion-madrilena-cgt-gana-sindicatos-huelga-suman-70_1_13714674.html"
+  },
+  {
+   "id": "n635cdeb97f",
+   "sector": "Salud",
+   "title": "Olga Pané: \"El primer nivel de atención sanitaria debe ser el domiciliario\"",
+   "summary": "La consellera de Salut ha puesto el foco en la importancia de acercar los servicios a los domicilios para que \"la gente pueda seguir viviendo ahí el mayor tiempo posible\" Además, ha señalado que pruebas piloto de la integración social y sanitaria han mostrado una reducción del 20% de los ingresos en",
+   "source": "Redacción Médica",
+   "iso": "2026-12-03T19:39:58+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261203/olga-pane-el-primer-nivel-de-atencion-sanitaria-debe-ser-el-domiciliario/367592_0.html"
+  },
+  {
+   "id": "nea70912541",
+   "sector": "Salud",
+   "title": "\"Redacción Médica es indispensable para canalizar lo que sucede en el sector sanitario catalán\"",
+   "summary": "Olga Pané destaca el papel de los medios especializados para fortalecer el sistema y contribuir a su mejora La nueva sede busca reforzar la conexión con el ecosistema sanitario catalán y dar visibilidad a los principales retos Y además : Cataluña busca liderar la Oncología mundial con más equidad, m",
+   "source": "Redacción Médica",
+   "iso": "2026-12-03T19:31:51+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261203/redaccion-medica-es-indispensable-para-canalizar-lo-que-sucede-en-el-sector-sanitario-catalan/367661_0.html"
+  },
+  {
+   "id": "n674d2756a0",
+   "sector": "Salud",
+   "title": "\"Si no somos capaces de crear un circuito rápido de innovación sanitaria, la que hayamos incorporado quedará obsoleta\"",
+   "summary": "La consellera de Salut, Olga Pané, admite que Cataluña \"va tarde\" en inteligencia artificial La consellera ha participado en el Café de Redacción de este jueves en Barcelona Y además: Pané: \"La IA se ocupará de la enfermedad y los médicos de los pacientes\"",
+   "source": "Redacción Médica",
+   "iso": "2026-12-03T19:30:08+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261203/si-no-somos-capaces-de-crear-un-circuito-rapido-innovacion-sanitaria-la-que-hayamos-incorporado-quedara-obsoleta/367684_0.html"
+  },
+  {
+   "id": "neee7fc43f1",
+   "sector": "Salud",
+   "title": "Pané: \"Yo incorporaría el turno de tarde para eliminar las guardias médicas de 24 horas\"",
+   "summary": "La consellera de Salut de Cataluña califica las jornadas de atención continuada de un día como una \"anomalía\" Pané, con una larga trayectoria como médica y gerente, apunta que los sindicatos no han apoyado la medida hasta el momento Y además: Cataluña crea un grupo de trabajo para negociar las guard",
+   "source": "Redacción Médica",
+   "iso": "2026-12-03T19:29:29+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.redaccionmedica.com/autonomias/catalunya/20261203/pane-yo-incorporaria-el-turno-de-tarde-para-eliminar-las-guardias-medicas-horas/367594_0.html"
+  },
+  {
+   "id": "n776763fc7a",
+   "sector": "Educación",
+   "title": "Arqueólogos de la Universidad de Granada descubren en Egipto recipientes intactos de hace más de 2.600 años",
+   "summary": "Algunos de los recipientes conservan intactos los sedimentos de su interior, lo que permitirá estudiar los hábitos alimentarios del antiguo Egipto.",
+   "source": "20minutos · Ciencia",
+   "iso": "2026-12-03T18:48:49+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/ciencia/arqueologos-universidad-granada-descubren-egipto-recipientes-intactos-hace-mas-2-600-anos_7069501_0.html"
+  },
+  {
+   "id": "n201ee29b90",
+   "sector": "Salud",
+   "title": "profesionales | Defensa convoca nuevas plazas fijas para médicos en el Gómez Ulla: estas son las especialidades y requisitos",
+   "summary": "profesionales: Defensa convoca nuevas plazas fijas para médicos en el Gómez Ulla: estas son las especialidades y requisitos",
+   "source": "ConSalud",
+   "iso": "2026-12-03T17:31:31+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/profesionales/defensa-convoca-nuevas-plazas-fijas-para-medicos-en-el-gomez-ulla-estas-son-las-especialidades-y-requisitos.html"
+  },
+  {
+   "id": "nc83d4169aa",
+   "sector": "Salud",
+   "title": "farmacéutica | La versión de Wegovy 7,2 mg en pluma monodosis ya está disponible en España",
+   "summary": "farmacéutica: La versión de Wegovy 7,2 mg en pluma monodosis ya está disponible en España",
+   "source": "ConSalud",
+   "iso": "2026-12-03T17:12:22+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/industria/farmaceutica/la-version-de-wegovy-72-mg-en-pluma-monodosis-ya-esta-disponible-en-espana.html"
+  },
+  {
+   "id": "n6ffca6207a",
+   "sector": "Nutrición",
+   "title": "Un esperanzador hallazgo sobre la ELA: identifican una proteína clave para evitar la muerte de las neuronas",
+   "summary": "Una investigación publicada en la revista científica Neuron identifica una proteína que podría convertirse en una nueva diana terapéutica para combatir esta enfermedad.",
+   "source": "20minutos · Salud",
+   "iso": "2026-12-03T17:08:01+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/salud/un-esperanzador-hallazgo-sobre-ela-identifican-una-proteina-clave-para-evitar-muerte-las-neuronas_7069450_0.html"
+  },
+  {
+   "id": "n59c53db30d",
+   "sector": "Salud",
+   "title": "cataluña | El Parlament reclama al Govern negociar \"inmediatamente\" con los sindicatos médicos en huelga",
+   "summary": "cataluña: El Parlament reclama al Govern negociar \"inmediatamente\" con los sindicatos médicos en huelga",
+   "source": "ConSalud",
+   "iso": "2026-12-03T16:48:31+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/autonomias/cataluna/el-parlament-reclama-al-govern-negociar-inmediatamente-con-los-sindicatos-medicos-en-huelga.html"
+  },
+  {
+   "id": "n67bed5ff4a",
+   "sector": "Salud",
+   "title": "Sanidad aplaza la creación de un MIR de enfermedades infecciosas: “Si no se hace en tres meses, no habrá especialistas hasta 2040″",
+   "summary": "Sucesivos ministerios se han comprometido a crear la especialidad, que la sociedad médica lleva décadas reclamando",
+   "source": "El País · Sociedad",
+   "iso": "2026-12-03T16:47:11+00:00",
+   "date": "03/12/2026",
+   "url": "https://elpais.com/sociedad/2026-12-03/sanidad-aplaza-la-creacion-de-un-mir-de-enfermedades-infecciosas-si-no-se-hace-en-tres-meses-no-habra-especialistas-hasta-2040.html"
+  },
+  {
+   "id": "naa034a0eca",
+   "sector": "Salud",
+   "title": "Personas con glaucoma y familiares piden \"comprensión, reconocimiento y ayuda\" para esta \"ceguera invisible\"",
+   "summary": "El presidente de la Asociación de Glaucoma para Afectados y Familiares (AGAF), Joaquín Carratalá, ha pedido \"comprensión, reconocimiento y ayuda\" para las personas afectadas por esta \"ceguera invisible\", insistiendo en la necesidad de que se entienda que la discapacidad visual no se limita a la cegu",
+   "source": "Infosalus",
+   "iso": "2026-12-03T16:36:05+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.infosalus.com/asistencia/noticia-personas-glucoma-familiares-piden-comprension-reconocimiento-ayuda-ceguera-invisible-20261203173605.html"
+  },
+  {
+   "id": "nc3754a6b75",
+   "sector": "Salud",
+   "title": "profesionales | Un informe legislativo propone 15 medidas para garantizar la transición asistencial de pediatría a adultos en enfermedades raras",
+   "summary": "profesionales: Un informe legislativo propone 15 medidas para garantizar la transición asistencial de pediatría a adultos en enfermedades raras",
+   "source": "ConSalud",
+   "iso": "2026-12-03T15:56:25+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/profesionales/un-informe-legislativo-propone-15-medidas-para-garantizar-la-transicion-asistencial-de-pediatria-a-adultos-en-enfermedades-raras.html"
+  },
+  {
+   "id": "n14da06fda6",
+   "sector": "Salud",
+   "title": "lupa sanitaria | Los Reyes inaugurarán el nuevo Hospital de Puertollano a principios de 2027",
+   "summary": "lupa sanitaria: Los Reyes inaugurarán el nuevo Hospital de Puertollano a principios de 2027",
+   "source": "ConSalud",
+   "iso": "2026-12-03T15:56:02+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/lupa-sanitaria/los-reyes-inauguraran-el-nuevo-hospital-de-puertollano-a-principios-de-2027.html"
+  },
+  {
+   "id": "n813bddaecb",
+   "sector": "Salud",
+   "title": "medicina | Sanidad prorroga otra vez el plazo para aprobar la especialidad de Infecciosas: si en marzo no ha salido, vuelta a empezar",
+   "summary": "medicina: Sanidad prorroga otra vez el plazo para aprobar la especialidad de Infecciosas: si en marzo no ha salido, vuelta a empezar",
+   "source": "ConSalud",
+   "iso": "2026-12-03T15:36:26+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/profesionales/medicina/sanidad-prorroga-otra-vez-el-plazo-para-aprobar-la-especialidad-de-infecciosas-si-en-marzo-no-ha-salido-vuelta-a-empezar.html"
+  },
+  {
+   "id": "n73b645ceda",
+   "sector": "Salud",
+   "title": "pacientes | Los psicólogos alertan del impacto de la menopausia en la salud mental: los síntomas afectan hasta al 50% de las mujeres",
+   "summary": "pacientes: Los psicólogos alertan del impacto de la menopausia en la salud mental: los síntomas afectan hasta al 50% de las mujeres",
+   "source": "ConSalud",
+   "iso": "2026-12-03T15:35:42+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/pacientes/los-psicologos-alertan-del-impacto-de-la-menopausia-en-la-salud-mental-los-sintomas-afectan-hasta-al-50-de-las-mujeres.html"
+  },
+  {
+   "id": "n1ab2dd8c09",
+   "sector": "Educación",
+   "title": "Andalucía defiende la constitucionalidad de su ley universitaria ante el recurso del Gobierno",
+   "summary": "El consejero de Universidad de la Junta de Andalucía, Jorge Paradela, expresa su sorpresa por el momento elegido por el Gobierno de España, ya en funciones, para recurrir ante el Tribunal Constitucional nueve preceptos de la ley universitaria andaluza.",
    "source": "Magisterio",
-   "iso": "2026-12-02T13:32:06+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/tiene-sentido-seguir-haciendo-examenes-de-una-hora-repensando-la-evaluacion-en-matematicas/"
+   "iso": "2026-12-03T15:15:44+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/andalucia-defiende-la-constitucionalidad-de-su-ley-universitaria-ante-el-recurso-del-gobierno/"
+  },
+  {
+   "id": "n2cb8419093",
+   "sector": "Salud",
+   "title": "castilla y león | Castilla y León destina 1,2 millones para la prueba del talón que alcanza 29 enfermedades congénitas, ocho nuevas",
+   "summary": "castilla y león: Castilla y León destina 1,2 millones para la prueba del talón que alcanza 29 enfermedades congénitas, ocho nuevas",
+   "source": "ConSalud",
+   "iso": "2026-12-03T15:03:38+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/autonomias/castilla-y-leon/castilla-y-leon-destina-12-millones-para-la-prueba-del-talon-que-alcanza-29-enfermedades-congenitas-ocho-nuevas.html"
+  },
+  {
+   "id": "n16623a5a1c",
+   "sector": "Educación",
+   "title": "CONFAPA Madrid pide anular la circular educativa sobre el deber de neutralidad",
+   "summary": "CONFAPA Madrid y la Koordinadora de Familias solicitan al Tribunal Superior de Justicia de Madrid la nulidad de las instrucciones de la Consejería de Educación, al entender que restringen sin cobertura legal derechos constitucionales de alumnado, docentes y familias.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T14:45:48+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/confapa-madrid-pide-anular-la-circular-educativa-sobre-el-deber-de-neutralidad/"
+  },
+  {
+   "id": "n543eb00239",
+   "sector": "Educación",
+   "title": "Educación reduce la burocracia con certificados académicos automatizados",
+   "summary": "Las familias de la Comunidad Valenciana pueden solicitar desde el 1 de diciembre los certificados académicos oficiales de ESO y Bachillerato por vía telemática. Los centros ya no tendrán que elaborar manualmente estos documentos y se limitarán a comprobar los datos y validar la petición en ITACA.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T14:34:57+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/educacion-reduce-la-burocracia-con-certificados-academicos-automatizados/"
+  },
+  {
+   "id": "n46892b2250",
+   "sector": "Educación",
+   "title": "Madrid reparte los primeros 10 millones de financiación por objetivos entre sus universidades públicas",
+   "summary": "La Comunidad de Madrid distribuye los primeros 10 millones de euros vinculados al cumplimiento de indicadores entre sus seis universidades públicas. La Politécnica y la Carlos III recibirán las mayores cantidades de este fondo, que crecerá hasta los 25 millones el próximo año.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T14:31:45+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/madrid-reparte-los-primeros-10-millones-de-financiacion-por-objetivos-entre-sus-universidades-publicas/"
+  },
+  {
+   "id": "nde6c1630a8",
+   "sector": "Salud",
+   "title": "Identifican rasgos genéticos que reducen el riesgo de desarrollar cáncer de páncreas",
+   "summary": "Un nuevo estudio del Centro Nacional de Investigaciones Oncológicas (CNIO), publicado en 'The Lancet Oncology', ha identificado rasgos genéticos que reducen el riesgo de desarrollar cáncer de páncreas o que, en caso de que el tumor aparezca, aumenta las posibilidades de supervivencia.",
+   "source": "Infosalus",
+   "iso": "2026-12-03T14:12:46+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-identifican-rasgos-geneticos-reducen-riesgo-desarrollar-cancer-pancreas-20261203151246.html"
+  },
+  {
+   "id": "n10b5bea24f",
+   "sector": "Inclusión",
+   "title": "El actor Javi Martín, diagnosticado con trastorno bipolar, promueve la inclusión laboral de las personas con discapacidad en una jornada en el IES de Alcúdia",
+   "summary": "El actor Javi Martín promueve la inclusión laboral de las personas con discapacidad en una jornada en el IES de... La entrada El actor Javi Martín, diagnosticado con trastorno bipolar, promueve la inclusión laboral de las personas con discapacidad en una jornada en el IES de Alcúdia se publicó prime",
+   "source": "Fundación Adecco",
+   "iso": "2026-12-03T14:07:22+00:00",
+   "date": "03/12/2026",
+   "url": "https://fundacionadecco.org/notas-de-prensa/el-actor-javi-martin-diagnosticado-con-trastorno-bipolar-promueve-la-inclusion-laboral-de-las-personas-con-discapacidad-en-una-jornada-en-el-ies-de-alcudia/"
+  },
+  {
+   "id": "n1133c8b261",
+   "sector": "Salud",
+   "title": "La fiebre por Ozempic alerta a Europa, que vigila su creciente uso fuera de las indicaciones autorizadas",
+   "summary": "Un estudio de la red europea de investigación DARWIN EU constata el auge de los medicamentos para adelgazar y examina su utilización al margen de las indicaciones médicas.",
+   "source": "20minutos · Salud",
+   "iso": "2026-12-03T13:43:51+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/salud/fiebre-por-ozempic-alerta-europa-que-vigila-su-creciente-uso-fuera-las-indicaciones-autorizadas_7069320_0.html"
+  },
+  {
+   "id": "nbf19c8e3cb",
+   "sector": "Salud",
+   "title": "El Hospital HM Sanchinarro realiza la primera cirugía robótica de tiroides con 'Da Vinci SP' en España",
+   "summary": "El Hospital Universitario HM Sanchinarro de Madrid ha realizado, por primera vez en España, una cirugía robótica de tiroides con la plataforma 'Da Vinci Single Port (SP)', mediante la técnica 'START', la cual evita la cicatriz en el cuello y sitúa al centro de HM Hospitales entre los primeros europe",
+   "source": "Infosalus",
+   "iso": "2026-12-03T13:40:28+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.infosalus.com/asistencia/noticia-hospital-hm-sanchinarro-realiza-primera-cirugia-robotica-tiroides-da-vinci-sp-espana-20261203144028.html"
+  },
+  {
+   "id": "n2e66f5dd2a",
+   "sector": "Inclusión",
+   "title": "Quedarse en el pueblo también es un derecho: casi un millón de personas con discapacidad vive en el medio rural",
+   "summary": "COCEMFE En el Día Internacional de las Personas con Discapacidad, La Confederación Española de Personas con Discapacidad Física y Orgánica recuerda... La noticia Quedarse en el pueblo también es un derecho: casi un millón de personas con discapacidad vive en el medio rural apareció primero en COCEMF",
+   "source": "COCEMFE",
+   "iso": "2026-12-03T13:00:06+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/quedarse-en-el-pueblo-tambien-es-un-derecho-casi-un-millon-de-personas-con-discapacidad-vive-en-el-medio-rural/"
+  },
+  {
+   "id": "nadda14545a",
+   "sector": "Salud",
+   "title": "Las infecciones respiratorias y la positividad de VRS suben ligeramente, mientras la de gripe cae medio punto porcentual",
+   "summary": "La tasa de infecciones respiratorias agudas (IRAs) ha repuntado ligeramente en España, según los últimos datos ofrecidos por el Sistema de Vigilancia de Infección Respiratoria Aguda (SiVIRA) y publicados por el Instituto de Salud Carlos III (ISCIII), que muestran que en la semana del 23 al 29 de nov",
+   "source": "Infosalus",
+   "iso": "2026-12-03T12:59:45+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-infecciones-respiratorias-positividad-vrs-suben-ligeramente-mientras-gripe-cae-medio-punto-porcentual-20261203135945.html"
+  },
+  {
+   "id": "nbfa3c92428",
+   "sector": "Educación",
+   "title": "Europa en primera persona: un concurso escolar transforma la historia compartida en trabajo en equipo y convivencia",
+   "summary": "Cinco colegios de Educación Primaria de Campoo Los Valles participaron en la tercera edición del certamen «¿Qué sabes de la UE?», una jornada dinámica celebrada en Reinosa para acercar la Unión Europea a las aulas y fomentar la cooperación.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T12:41:37+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/europa-en-primera-persona-un-concurso-escolar-transforma-la-historia-compartida-en-trabajo-en-equipo-y-convivencia/"
+  },
+  {
+   "id": "ncfacd3ff86",
+   "sector": "Salud",
+   "title": "Qué es el 'polvo de mono', la droga que ya ha causado 130 intoxicaciones atendidas en el Clínic de Barcelona",
+   "summary": "El jefe del área de toxicología del centro, el doctor Emilio Salgado, advierte que en 2026 la cifra ya ha subido a 130 ingresos.",
+   "source": "20minutos · Salud",
+   "iso": "2026-12-03T12:40:45+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/salud/que-es-polvo-mono-nueva-droga-dispara-intoxicaciones-urgencias-hospital-clinic-barcelona_7061531_0.html"
+  },
+  {
+   "id": "ne1336eabd3",
+   "sector": "Inclusión",
+   "title": "c. valenciana | La Generalitat impulsará espacios terapéuticos para personas con TDAH en los parques inundables",
+   "summary": "c. valenciana: La Generalitat impulsará espacios terapéuticos para personas con TDAH en los parques inundables",
+   "source": "ConSalud",
+   "iso": "2026-12-03T12:35:40+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.consalud.es/autonomias/c-valenciana/la-generalitat-impulsara-espacios-terapeuticos-para-personas-con-tdah-en-los-parques-inundables.html"
+  },
+  {
+   "id": "n5105c2a692",
+   "sector": "Inclusión",
+   "title": "Fekoor propone reforzar las políticas de vida independiente en Euskadi",
+   "summary": "COCEMFE La Federación Coordinadora de Personas con Discapacidad Física y/u Orgánica de Bizkaia (Fekoor), entidad perteneciente a COCEMFE, ha planteado a... La noticia Fekoor propone reforzar las políticas de vida independiente en Euskadi apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-12-03T11:51:33+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/fekoor-propone-reforzar-las-politicas-de-vida-independiente-en-euskadi/"
+  },
+  {
+   "id": "nfe056f0fd3",
+   "sector": "Educación",
+   "title": "¿Cómo evaluamos a nuestros alumnos?",
+   "summary": "Una reflexión sobre la evaluación y nuestro compromiso con el aprendizaje.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T11:30:51+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/como-evaluamos-a-nuestros-alumnos/"
+  },
+  {
+   "id": "na403d5a0f7",
+   "sector": "Salud",
+   "title": "Una cirugía histórica: el doctor Diego González Rivas opera desde China a una paciente en Madrid",
+   "summary": "El cirujano extirpó un tumor mediastínico mediante tecnología robótica de última generación.",
+   "source": "20minutos · Salud",
+   "iso": "2026-12-03T11:27:50+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/salud/una-cirugia-historica-doctor-diego-gonzalez-rivas-opera-desde-china-una-paciente-madrid_7069223_0.html"
+  },
+  {
+   "id": "nf7abedbc6b",
+   "sector": "Salud",
+   "title": "¿Tienes la tensión entre 120-139/70-89 mmHg? Aunque no es hipertensión, puede afectar a tu salud cardiovascular",
+   "summary": "La presión arterial elevada se asocia a daño en las arterias incluso antes de alcanzar niveles propios de hipertensión, según ha constatado un estudio llevado a cabo por un equipo de científicos del Centro Nacional de Investigaciones Cardiovasculares (CNIC).",
+   "source": "Infosalus",
+   "iso": "2026-12-03T11:19:14+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.infosalus.com/salud-investigacion/noticia-tienes-tension-120-139-70-89-mmhg-no-hipertension-puede-afectar-salud-cardiovascular-20261203121914.html"
+  },
+  {
+   "id": "n08f8bdfcc7",
+   "sector": "Salud",
+   "title": "China comienza a restringir la venta de nuez de areca, carcinógeno de gran riesgo y consumido por los 'cara cortada'",
+   "summary": "Este fruto estimulante es adictivo y su consumo continuado puede ser incluso mortal.",
+   "source": "20minutos · Salud",
+   "iso": "2026-12-03T11:12:15+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/salud/china-comienza-restringir-venta-nuez-areca-carcinogenos-gran-riesgo-consumido-por-los-cara-cortada_7069205_0.html"
+  },
+  {
+   "id": "nc029574abb",
+   "sector": "Salud",
+   "title": "Ana Prados, psicóloga: \"Si quieres que tu relación dure, aplica la herramienta 3-3-3\"",
+   "summary": "Según la psicóloga Ana Prados, estas son las citas anuales, mensuales y semanales que debes tener con tu pareja para mantener fuerte el vínculo.",
+   "source": "20minutos · Salud",
+   "iso": "2026-12-03T11:00:00+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.20minutos.es/salud/psicologia/ana-prados-psicologa-si-quieres-que-tu-relacion-dure-aplica-herramienta-3-3-3_7037083_0.html"
+  },
+  {
+   "id": "nea735201d1",
+   "sector": "Inclusión",
+   "title": "CLM Inclusiva defiende una inteligencia artificial accesible con una marcha solidaria",
+   "summary": "COCEMFE La Confederación de Entidades de Personas con Discapacidad Física y Orgánica de Castilla-La Mancha, (CLM Inclusiva COCEMFE), ha celebrado en Toledo... La noticia CLM Inclusiva defiende una inteligencia artificial accesible con una marcha solidaria apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-12-03T10:58:42+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/clm-inclusiva-defiende-una-inteligencia-artificial-accesible-con-una-marcha-solidaria/"
+  },
+  {
+   "id": "n7e5d37307c",
+   "sector": "Salud",
+   "title": "Diego González Rivas realiza desde Shanghái una telecirugía transcontinental pionera a una paciente en Madrid",
+   "summary": "El cirujano torácico español Diego González Rivas ha realizado la primera cirugía robótica intercontinental 'single port' entre China y España, concretamente desde Shanghái (China), al extirpar a distancia un tumor mediastínico a una paciente que se encontraba en el Hospital Memorial Publio Cordón, ",
+   "source": "Infosalus",
+   "iso": "2026-12-03T10:50:48+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.infosalus.com/asistencia/noticia-diego-gonzalez-rivas-realiza-shanghai-telecirugia-transcontinental-pionera-paciente-madrid-20261203115048.html"
+  },
+  {
+   "id": "na831d97d21",
+   "sector": "Inclusión",
+   "title": "FAMMA propone un plan regional de asistencia personal y vida independiente",
+   "summary": "COCEMFE La Federación de Asociaciones de Personas con Discapacidad Física y Orgánica de la Comunidad de Madrid (FAMMA-Cocemfe Madrid) propone, con... La noticia FAMMA propone un plan regional de asistencia personal y vida independiente apareció primero en COCEMFE .",
+   "source": "COCEMFE",
+   "iso": "2026-12-03T10:38:49+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.cocemfe.es/informate/noticias/famma-propone-un-plan-regional-de-asistencia-personal-y-vida-independiente/"
+  },
+  {
+   "id": "ndafdf744e7",
+   "sector": "Educación",
+   "title": "Finlandia más allá de Papá Noel: cinco experiencias para vivir la Navidad",
+   "summary": "Saunas entre puestos de madera, pistas de hielo urbanas, gachas dulces, alojamientos con techos de cristal y paseos en trineo componen una propuesta navideña que combina las tradiciones finlandesas con la naturaleza del Ártico.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T09:39:53+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/finlandia-mas-alla-de-papa-noel-cinco-experiencias-para-vivir-la-navidad/"
+  },
+  {
+   "id": "nb960347745",
+   "sector": "Inclusión",
+   "title": "3 de diciembre de 2026, Día Internacional y Europeo de las Personas con Discapacidad. Por una inteligencia artificial con enfoque social. El progreso tecnológico se mide en derechos",
+   "summary": "Con motivo del Día Internacional y Europeo de las Personas con Discapacidad, que cada año […] La entrada 3 de diciembre de 2026, Día Internacional y Europeo de las Personas con Discapacidad. Por una inteligencia artificial con enfoque social. El progreso tecnológico se mide en derechos se publicó pr",
+   "source": "PREDIF",
+   "iso": "2026-12-03T09:36:15+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.impulsaigualdad.org/3-diciembre-por-una-inteligencia-artificial-con-enfoque-social/"
+  },
+  {
+   "id": "n342beca138",
+   "sector": "Educación",
+   "title": "La IA ya está en las aulas. ¿Quién debe liderarla?",
+   "summary": "El uso descoordinado de esta tecnología plantea nuevos retos de seguridad, evaluación y organización. Para responder a ellos, surge la figura del experto en IA: un docente formado para establecer criterios comunes y acompañar a toda la comunidad educativa en su integración. Maite Llorente, directora",
+   "source": "Educación 3.0",
+   "iso": "2026-12-03T09:00:00+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.educaciontrespuntocero.com/noticias/experto-en-ia-en-educacion/"
+  },
+  {
+   "id": "n8e1b080727",
+   "sector": "Educación",
+   "title": "Estudiar y trabajar impulsan la nueva movilidad de la juventud africana",
+   "summary": "La Encuesta sobre la Juventud Africana 2026 refleja un descenso de la intención de emigrar y un cambio en las expectativas de quienes desean hacerlo: la mayoría concibe la salida como una etapa temporal para estudiar, trabajar y adquirir experiencia antes de regresar.",
+   "source": "Magisterio",
+   "iso": "2026-12-03T08:45:31+00:00",
+   "date": "03/12/2026",
+   "url": "https://www.magisnet.com/2026/12/estudiar-y-trabajar-impulsan-la-nueva-movilidad-de-la-juventud-africana/"
+  },
+  {
+   "id": "necc9166c6f",
+   "sector": "Educación",
+   "title": "Una petición al nuevo Gobierno: mantengan el Ministerio de Ciencia",
+   "summary": "Seis propuestas para situar la investigación, el conocimiento y la tecnología en el centro de la política económica del país",
+   "source": "El País · Educación",
+   "iso": "2026-12-03T06:51:52+00:00",
+   "date": "03/12/2026",
+   "url": "https://elpais.com/ciencia/2026-12-03/una-peticion-al-nuevo-gobierno-mantengan-el-ministerio-de-ciencia.html"
   },
   {
    "id": "nd99f600c1e",
@@ -293,74 +553,24 @@
    "url": "https://www.educaciontrespuntocero.com/recursos/recursos-ia-iboomto-ai/"
   },
   {
-   "id": "n5df791c7c7",
-   "sector": "Salud",
-   "title": "Ni la edad ni el peso: el hábito alimentario que puede estar debilitando tus músculos",
-   "summary": "El estudio científico ha analizado los datos de 3.214 personas con una edad media de 61,2 años.",
+   "id": "n467404f08e",
+   "sector": "Educación",
+   "title": "24 institutos de Madrid recogen denuncias de familias sobre el “deber de neutralidad” impuesto por el Gobierno de Ayuso",
+   "summary": "El PSOE presentará el jueves que viene una iniciativa en la Asamblea en la que exige la inmediata retirada del formulario de denuncia",
+   "source": "El País · Educación",
+   "iso": "2026-12-02T11:08:42+00:00",
+   "date": "02/12/2026",
+   "url": "https://elpais.com/espana/madrid/2026-12-02/24-institutos-de-madrid-recogen-denuncias-de-familias-sobre-el-deber-de-neutralidad-impuesto-por-el-gobierno-de-ayuso.html"
+  },
+  {
+   "id": "n264dcf8bea",
+   "sector": "Nutrición",
+   "title": "La moda de la proteína llega a los niños: ¿A partir de qué edad se puede tomar suplementación?",
+   "summary": "Los jóvenes deberían obtener todos los nutrientes que necesitan para crecer sanos y fuertes a través de una dieta equilibrada y variada.",
    "source": "20minutos · Salud",
-   "iso": "2026-12-02T11:56:15+00:00",
+   "iso": "2026-12-02T11:00:00+00:00",
    "date": "02/12/2026",
-   "url": "https://www.20minutos.es/salud/ni-edad-ni-peso-habito-alimentario-que-puede-estar-debilitando-tus-musculos_7068673_0.html"
-  },
-  {
-   "id": "n2f6cb53a43",
-   "sector": "Educación",
-   "title": "Miriam Reyes Oliva, nueva emprendedora social de Ashoka con Escuelas Visuales",
-   "summary": "La organización incorpora a Miriam Reyes Oliva, fundadora de Escuelas Visuales, a su red internacional de emprendedores sociales. Su proyecto promueve el aprendizaje visual y la accesibilidad cognitiva para facilitar la inclusión de todo el alumnado.",
-   "source": "Magisterio",
-   "iso": "2026-12-02T11:12:22+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/miriam-reyes-oliva-nueva-emprendedora-social-de-ashoka-con-escuelas-visuales/"
-  },
-  {
-   "id": "neb21d870cd",
-   "sector": "Educación",
-   "title": "Beatriz Martínez: «La depresión adolescente suele manifestarse mediante la irritabilidad»",
-   "summary": "Beatriz Martínez, psiquiatra infantil y de la adolescencia del Hospital Infantil Universitario Niño Jesús, aborda en La charleta educativa el deterioro de la salud mental adolescente, las señales que deben alertar a familias y docentes y cómo la depresión en esta etapa puede expresarse menos como de",
-   "source": "Magisterio",
-   "iso": "2026-12-02T11:11:06+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/beatriz-martinez-la-depresion-adolescente-suele-manifestarse-mediante-la-irritabilidad/"
-  },
-  {
-   "id": "n3c3203c94f",
-   "sector": "Salud",
-   "title": "Casi la mitad de españoles confunde primeros signos de Alzheimer con envejecimiento normal, según encuesta de Lilly",
-   "summary": "El miembro de la Unidad de Trastornos Cognitivos y del Comportamiento del Servicio de Neurología del Hospital Universitario La Paz de Madrid, el doctor Ángel Martín Montes, ha ofrecido las pautas para diferenciar los primeros signos de Alzheimer del envejecimiento normal, aspectos que son confundido",
-   "source": "Infosalus",
-   "iso": "2026-12-02T11:09:10+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/salud-investigacion/noticia-casi-mitad-espanoles-confunde-primeros-signos-alzheimer-envejecimiento-normal-encuesta-lilly-20261202120910.html"
-  },
-  {
-   "id": "nd3bf45505a",
-   "sector": "Salud",
-   "title": "SEMES alerta del peligro de desarrollar secuelas neurológicas tardías tras una intoxicación por monóxido de carbono",
-   "summary": "La Sociedad Española de Medicina de Urgencias y Emergencias (SEMES) ha alertado con motivo de la llegada del invierno sobre la necesidad de mejorar la prevención y detección de las intoxicaciones por monóxido de carbono, así como el seguimiento posterior de los pacientes que puedan desarrollar compl",
-   "source": "Infosalus",
-   "iso": "2026-12-02T10:56:52+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/salud-investigacion/noticia-semes-alerta-peligro-desarrollar-secuelas-neurologicas-tardias-intoxicacion-monoxido-carbono-20261202115652.html"
-  },
-  {
-   "id": "nb102fc7c84",
-   "sector": "Educación",
-   "title": "La violencia doméstica aumenta un 7,4% y alcanza las 9.513 víctimas en España",
-   "summary": "España registró 9.513 víctimas de violencia doméstica con medidas judiciales en 2025, un 7,4% más que el año anterior. El informe del Instituto de Política Social alerta especialmente de la violencia ejercida por hijos contra sus progenitores, del aumento de menores afectados y de la vulnerabilidad ",
-   "source": "Magisterio",
-   "iso": "2026-12-02T10:56:51+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/la-violencia-domestica-aumenta-un-74-y-alcanza-las-9-513-victimas-en-espana/"
-  },
-  {
-   "id": "n6d17d1bd73",
-   "sector": "Salud",
-   "title": "CSIF denuncia la pérdida de 45.400 empleos en la sanidad desde agosto ante el repunte de virus respiratorios",
-   "summary": "La Central Sindical Independiente y de Funcionarios (CSIF) ha denunciado la destrucción de 45.409 puestos de trabajo en el sector sanitario desde el pasado mes de agosto, una situación que ha calificado de \"irresponsable\" en pleno ascenso de los virus respiratorios y a las puertas de la epidemia de ",
-   "source": "Infosalus",
-   "iso": "2026-12-02T10:30:23+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/actualidad/noticia-csif-denuncia-perdida-45400-empleos-sanidad-agosto-repunte-virus-respiratorios-20261202113023.html"
+   "url": "https://www.20minutos.es/salud/nutricion/suplementos-proteina-edad-adecuada-ninos-adolescentes_7053445_0.html"
   },
   {
    "id": "n306f9fd6e2",
@@ -373,16 +583,6 @@
    "url": "https://fundacionadecco.org/andalucia-noticias/fundacion-adecco-prepara-jovenes-entrevistas-de-trabajo/"
   },
   {
-   "id": "ndd27d7f48d",
-   "sector": "Educación",
-   "title": "Cambiar la mirada social hacia las altas capacidades: el reto tras diez años de ACAACI",
-   "summary": "Más de 400 personas, entre docentes, familias, investigadores y jóvenes, se han dado cita en Santander para exigir que la normativa educativa se traduzca por fin en detección temprana y acompañamiento diario.",
-   "source": "Magisterio",
-   "iso": "2026-12-02T10:03:04+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/cambiar-la-mirada-social-hacia-las-altas-capacidades-el-reto-tras-diez-anos-de-acaaci/"
-  },
-  {
    "id": "n02a5889591",
    "sector": "Educación",
    "title": "Manualidades de Navidad para hacer en el aula de Infantil y Primaria",
@@ -391,16 +591,6 @@
    "iso": "2026-12-02T10:00:00+00:00",
    "date": "02/12/2026",
    "url": "https://www.educaciontrespuntocero.com/recursos/manualidades-navidenas/"
-  },
-  {
-   "id": "nc5078de368",
-   "sector": "Educación",
-   "title": "160 años de Magisterio: una historia que también es tuya",
-   "summary": "Con motivo de su 160 aniversario y coincidiendo con la celebración de los XVIII Premios Magisterio, el periódico invita a sus lectores a compartir sus recuerdos, experiencias y felicitaciones a través de un libro de firmas conmemorativo.",
-   "source": "Magisterio",
-   "iso": "2026-12-02T09:43:10+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/160-anos-de-magisterio-una-historia-que-tambien-es-tuya/"
   },
   {
    "id": "n807d33d3b9",
@@ -433,26 +623,6 @@
    "url": "https://www.educaciontrespuntocero.com/formacion-docente/actualizar-cursos-con-ia-edugenia/"
   },
   {
-   "id": "nf23b96c8e1",
-   "sector": "Educación",
-   "title": "La Navidad no es un escenario",
-   "summary": "Cada diciembre, muchas escuelas infantiles comienzan a preparar sus festivales de Navidad. Aparecen los disfraces, los villancicos, los ensayos y los decorados. Las familias esperan ese día con ilusión, preparan sus móviles y buscan un buen sitio desde el que no perderse nada.",
-   "source": "Magisterio",
-   "iso": "2026-12-02T08:48:06+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.magisnet.com/2026/12/la-navidad-no-es-un-escenario/"
-  },
-  {
-   "id": "n18dff9492a",
-   "sector": "Salud",
-   "title": "La lucha contra el VIH continúa: toca diagnosticar antes y vivir mejor",
-   "summary": "En España se notificaron más de 3.000 nuevos diagnósticos de VIH en 2025.",
-   "source": "20minutos · Salud",
-   "iso": "2026-12-02T07:54:37+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.20minutos.es/salud/lucha-contra-vih-sida-continua-toca-diagnosticar-antes-vivir-mejor_7068257_0.html"
-  },
-  {
    "id": "n51b1f7fc84",
    "sector": "Inclusión",
    "title": "Plena inclusión pide al nuevo Gobierno que prosiga el despliegue de la Convención de Naciones Unidas de Derechos de las Personas con Discapacidad",
@@ -471,26 +641,6 @@
    "iso": "2026-12-02T07:28:00+00:00",
    "date": "02/12/2026",
    "url": "https://www.cocemfe.es/informate/noticias/cocemfe-cv-consigue-que-valencia-apruebe-medidas-para-mejorar-la-atencion-a-las-personas-con-discapacidad-no-visible/"
-  },
-  {
-   "id": "n3ddca4984f",
-   "sector": "Nutrición",
-   "title": "Dieta rica en grasas: cómo puede afectar al intestino y al riesgo de cáncer de colon",
-   "summary": "Investigadores de la Universidad Estatal de Arizona, en Estados Unidos, han descubierto que una dieta rica en grasas deja cambios duraderos en las células madre intestinales, lo que podría aumentar el riesgo de desarrollar tumores.",
-   "source": "Infosalus",
-   "iso": "2026-12-02T07:13:47+00:00",
-   "date": "02/12/2026",
-   "url": "https://www.infosalus.com/nutricion/noticia-dieta-rica-grasas-puede-afectar-intestino-riesgo-cancer-colon-20261202081347.html"
-  },
-  {
-   "id": "n52a540245f",
-   "sector": "Educación",
-   "title": "TikTok sigue ofreciendo vídeos de abuso sexual infantil tras el inicio de la investigación judicial",
-   "summary": "La mayoría de términos de búsqueda de material pedófilo en la red social que encontró Maldita.es en su investigación siguen activos",
-   "source": "El País · Sociedad",
-   "iso": "2026-12-02T04:30:01+00:00",
-   "date": "02/12/2026",
-   "url": "https://elpais.com/tecnologia/2026-12-02/tiktok-sigue-ofreciendo-videos-de-abuso-sexual-infantil-tras-el-inicio-de-la-investigacion-judicial.html"
   },
   {
    "id": "ndd8bc600ba",
@@ -531,16 +681,6 @@
    "iso": "2026-12-01T14:16:14+00:00",
    "date": "01/12/2026",
    "url": "https://elpais.com/educacion/2026-12-01/los-profesores-de-madrid-en-huelga-tinen-vallecas-de-verde-y-piden-la-renuncia-de-la-consejera-zarzalejo.html"
-  },
-  {
-   "id": "nab4fc66713",
-   "sector": "Educación",
-   "title": "La policía detiene a un adolescente en Torrent (Valencia) por amenazar con un rifle en un vídeo a sus compañeros de instituto",
-   "summary": "El centro educativo ha sufrido un conato de incendio en otro suceso no relacionado con el arresto",
-   "source": "El País · Educación",
-   "iso": "2026-12-01T13:43:06+00:00",
-   "date": "01/12/2026",
-   "url": "https://elpais.com/educacion/2026-12-01/la-policia-detiene-a-un-adolescente-en-torrent-valencia-por-amenazar-con-un-rifle-en-un-video-a-sus-companeros-de-instituto.html"
   },
   {
    "id": "n067db0a293",
@@ -591,16 +731,6 @@
    "iso": "2026-12-01T08:43:17+00:00",
    "date": "01/12/2026",
    "url": "https://www.cocemfe.es/informate/noticias/esclerosis-multiple-espana-reconoce-con-sus-premios-m-de-plata-a-siete-referentes-en-su-30-aniversario/"
-  },
-  {
-   "id": "ne21c1a74ea",
-   "sector": "Inclusión",
-   "title": "COCEMFE CV defiende una Consejería de Servicios Sociales independiente y unas Fallas accesibles",
-   "summary": "COCEMFE La Confederación de Personas con Discapacidad Física y Orgánica de la Comunitat Valenciana (COCEMFE CV), ha celebrado su Consejo Autonómico... La noticia COCEMFE CV defiende una Consejería de Servicios Sociales independiente y unas Fallas accesibles apareció primero en COCEMFE .",
-   "source": "COCEMFE",
-   "iso": "2026-12-01T07:16:00+00:00",
-   "date": "01/12/2026",
-   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-cv-defiende-una-consejeria-de-servicios-sociales-independiente-y-unas-fallas-accesibles/"
   },
   {
    "id": "n90b7bb7f37",
@@ -663,16 +793,6 @@
    "url": "https://www.plenainclusion.org/noticias/a-traves-de-una-nueva-infografia-la-red-todos-somos-todas-te-propone-recursos-para-apoyar-a-tu-familiar-con-discapacidad-intelectual-o-del-desarrollo-si-tiene-dificultades-de-comunicacion/"
   },
   {
-   "id": "nb0b250e8eb",
-   "sector": "Educación",
-   "title": "¿Agotado de dar clase? Estos libros ayudan a combatir el burnout docente",
-   "summary": "Múltiples tareas administrativas, ratios elevadas, alumnado muy diverso… Estas son algunas de las dificultades a la que tiene que hacer frente el profesorado y que produce el síndrome del burnout docente.",
-   "source": "Educación 3.0",
-   "iso": "2026-11-29T11:00:00+00:00",
-   "date": "29/11/2026",
-   "url": "https://www.educaciontrespuntocero.com/libros/burnout-docente-libros/"
-  },
-  {
    "id": "n32923cab00",
    "sector": "Inclusión",
    "title": "Abierta la inscripción para 17 empleos públicos dirigidos a personas con discapacidad intelectual",
@@ -681,26 +801,6 @@
    "iso": "2026-11-28T06:08:00+00:00",
    "date": "28/11/2026",
    "url": "https://www.plenainclusion.org/noticias/abierta-la-inscripcion-para-17-empleos-publicos-dirigidos-a-personas-con-discapacidad-intelectual/"
-  },
-  {
-   "id": "n4265dbb832",
-   "sector": "Educación",
-   "title": "Miles de profesores vuelven a llenar las calles de Madrid contra la mano dura de Ayuso: “¡No nos callarán!“",
-   "summary": "Una multitud se manifiesta, un mes y medio después del inicio de la huelga indefinida, para defender la libertad de expresión y exigir una negociación",
-   "source": "El País · Educación",
-   "iso": "2026-11-27T19:08:53+00:00",
-   "date": "27/11/2026",
-   "url": "https://elpais.com/educacion/2026-11-27/los-profesores-de-madrid-vuelven-a-llenar-las-calles-contra-la-mano-dura-de-ayuso-no-nos-callaran.html"
-  },
-  {
-   "id": "n42308bc2eb",
-   "sector": "Educación",
-   "title": "Miles de personas elevan la presión sobre Ayuso con otra marea verde en plena huelga educativa: \"Está jugando con los profesores\"",
-   "summary": "Miles de personas vuelven a salir a la calle para apoyar a los profesores madrileños, que llevan 44 días en huelga, en pleno conflicto con el gobierno regional Almodóvar, Rosa Montero y Bardem: más de 130 personalidades de la cultura respaldan la huelga educativa en Madrid Han pasado 44 días desde q",
-   "source": "elDiario.es · Sociedad",
-   "iso": "2026-11-27T17:52:43+00:00",
-   "date": "27/11/2026",
-   "url": "https://www.eldiario.es/sociedad/miles-personas-elevan-presion-ayuso-marea-verde-plena-huelga-educativa-jugando-profesores_1_13700101.html"
   },
   {
    "id": "na1c4426787",
@@ -721,26 +821,6 @@
    "iso": "2026-11-27T12:21:19+00:00",
    "date": "27/11/2026",
    "url": "https://fundacionadecco.org/notas-de-prensa/desiree-vila-comparte-en-pamplona-su-historia-de-superacion-a-traves-de-ganas-de-vivir-el-documental-dirigido-por-el-langui/"
-  },
-  {
-   "id": "n2e4a0207b5",
-   "sector": "Educación",
-   "title": "Los inspectores rechazan la orden de Ayuso contra el “adoctrinamiento” sobre la huelga docente: “No somos una policía ideológica”",
-   "summary": "Los supervisores defienden que no pueden pedir al profesorado que ignore los valores constitucionales ni la formación democrática del alumnado",
-   "source": "El País · Educación",
-   "iso": "2026-11-27T11:21:42+00:00",
-   "date": "27/11/2026",
-   "url": "https://elpais.com/educacion/2026-11-27/los-inspectores-rechazan-la-orden-de-ayuso-contra-el-adoctrinamiento-sobre-la-huelga-docente-no-somos-una-policia-ideologica.html"
-  },
-  {
-   "id": "nd9a74b6262",
-   "sector": "Educación",
-   "title": "La batalla por la Educación Infantil se agita con los cambios del Gobierno: “Las nuevas ratios no son tan locas”",
-   "summary": "Las patronales alertan de cierres mientras las educadoras celebran una medida que divide a las asociaciones de familias",
-   "source": "El País · Educación",
-   "iso": "2026-11-27T09:37:58+00:00",
-   "date": "27/11/2026",
-   "url": "https://elpais.com/educacion/2026-11-27/la-batalla-por-la-educacion-de-0-a-3-anos-se-agita-con-las-medidas-del-gobierno-las-nuevas-ratios-no-son-tan-locas.html"
   },
   {
    "id": "n2604cbdd87",
@@ -811,46 +891,6 @@
    "iso": "2026-11-26T09:25:13+00:00",
    "date": "26/11/2026",
    "url": "https://fundacionadecco.org/notas-de-prensa/el-515-de-las-personas-con-discapacidad-tendra-en-cuenta-las-propuestas-de-inclusion-laboral-al-ejercer-su-voto-el-29-de-noviembre/"
-  },
-  {
-   "id": "n5b417e0d5a",
-   "sector": "Inclusión",
-   "title": "Informe Discapacidad y expectativas de futuro",
-   "summary": "EDICIÓN 2026 El Observatorio de la Vulnerabilidad y el Empleo de la Fundación Adecco, con el apoyo de Smurfit Westrock... La entrada Informe Discapacidad y expectativas de futuro se publicó primero en Fundacion Adecco .",
-   "source": "Fundación Adecco",
-   "iso": "2026-11-26T08:30:36+00:00",
-   "date": "26/11/2026",
-   "url": "https://fundacionadecco.org/informes-y-estudios/discapacidad-expectativas/"
-  },
-  {
-   "id": "nff5883a847",
-   "sector": "Inclusión",
-   "title": "COCEMFE exige una inteligencia artificial inclusiva que garantice los derechos de las personas con discapacidad",
-   "summary": "COCEMFE La Confederación Española de Personas con Discapacidad Física y Orgánica (COCEMFE) reivindica, con motivo del Día Internacional y Europeo de... La noticia COCEMFE exige una inteligencia artificial inclusiva que garantice los derechos de las personas con discapacidad apareció primero en COCEM",
-   "source": "COCEMFE",
-   "iso": "2026-11-26T07:52:54+00:00",
-   "date": "26/11/2026",
-   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-exige-una-inteligencia-artificial-inclusiva/"
-  },
-  {
-   "id": "n51338c05cd",
-   "sector": "Inclusión",
-   "title": "Esclerosis Múltiple España celebra su 30 aniversario en la XI edición de Link EM",
-   "summary": "COCEMFE Esclerosis Múltiple España (EME), entidad perteneciente a COCEMFE, celebra los días 26 y 27 de noviembre en Madrid la undécima edición... La noticia Esclerosis Múltiple España celebra su 30 aniversario en la XI edición de Link EM apareció primero en COCEMFE .",
-   "source": "COCEMFE",
-   "iso": "2026-11-26T06:56:37+00:00",
-   "date": "26/11/2026",
-   "url": "https://www.cocemfe.es/informate/noticias/esclerosis-multiple-espana-celebra-su-30-aniversario-en-la-xi-edicion-de-link-em/"
-  },
-  {
-   "id": "nf122fae7bb",
-   "sector": "Inclusión",
-   "title": "COCEMFE CV firma un convenio con Tour & Kids para promover el turismo familiar accesible",
-   "summary": "COCEMFE La Confederación de Personas con Discapacidad Física y Orgánica de la Comunitat Valenciana (COCEMFE CV), ha firmado un convenio de... La noticia COCEMFE CV firma un convenio con Tour & Kids para promover el turismo familiar accesible apareció primero en COCEMFE .",
-   "source": "COCEMFE",
-   "iso": "2026-11-26T06:05:00+00:00",
-   "date": "26/11/2026",
-   "url": "https://www.cocemfe.es/informate/noticias/cocemfe-cv-firma-un-convenio-con-tour-kids-para-promover-el-turismo-familiar-accesible/"
   },
   {
    "id": "n6977978789",
